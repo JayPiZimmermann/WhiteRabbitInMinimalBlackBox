@@ -25,3 +25,20 @@ training inputs have zero error, while the thin correction strip contains
 the red query. This is one explicit illustrative instance of the checked
 construction; the surfaces are direct formula evaluations, not a numerical
 fit or proof.
+
+Figure 06 — Values, sample gradients, and one unseen query jet.
+For a fixed architecture, imposing correct input gradients at the sampled
+inputs shrinks the value-only empirical fiber from E0 to E1, while prescribing
+an output and input gradient at an unseen query intersects either fiber with
+Q(z,o,g). The square records only these set inclusions. The checked (4,2)
+MAX4 result is stronger than mere nonemptiness: for every finite sample of
+unique-winner inputs, E1 contains an embedded copy of
+(-infinity,B] x (R_{>0})^6. Its threshold coordinate changes the realized
+function and its six positive rescaling coordinates preserve it. In the
+(6,3) architecture, E1 intersect Q(z,o,g) is nonempty for an off-sample query
+with at most two maximizing coordinates, every prescribed gradient g, and
+every output o different from MAX4(z); the construction agrees with MAX4 on a
+neighborhood of every sampled input. A further checked theorem keeps this
+query jet fixed while attaining every Gaussian mean squared error R > 0. The box
+shapes and areas are schematic and assert nothing about the complete fibers'
+shape, components, or quotient topology.

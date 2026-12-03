@@ -34,4 +34,10 @@ This is a coordinate picture of a constructed subset inside the 33-parameter spa
 
 The input slice is \(x=(1+u,v,-1,-2)\). At the red query, MAX4 equals 1, while the `(6,3)` network equals 4 and is locally \(4-u+v\). The blue inputs retain their exact MAX4 labels. The left panel magnifies the local behavior; the right panel shows the larger input slice. [SVG](05_prescribed_jet.svg) · [PDF](05_prescribed_jet.pdf).
 
-Source scripts: [identity and circuit](src/identity_circuit.py), [threshold, fiber slice and jet](src/fiber_badnetwork.py). No fitting, optimization, or Monte Carlo estimate is used.
+## Adding sample gradients and a query jet
+
+![A four-set inclusion square compares value fibers, sample-jet fibers, and their intersections with one prescribed query jet.](06_jet_fiber_hierarchy.png)
+
+The square shows only the universal set inclusions. The lower cards state two checked, architecture-specific facts: the correct-gradient `(4,2)` fiber retains an embedded seven-parameter threshold-and-rescaling chart, while the `(6,3)` sample-jet fiber still admits the prescribed off-sample jet under the displayed hypotheses. With that query jet fixed, every Gaussian mean squared error \(R>0\) is attainable. Box shape and area are schematic. [SVG](06_jet_fiber_hierarchy.svg) · [PDF](06_jet_fiber_hierarchy.pdf).
+
+Source scripts: [identity and circuit](src/identity_circuit.py), [threshold, fiber slice and jet](src/fiber_badnetwork.py), and [sample/query-jet hierarchy](src/jet_fiber_hierarchy.py). No fitting, optimization, or Monte Carlo estimate is used.

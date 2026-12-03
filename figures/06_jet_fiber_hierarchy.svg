@@ -1,0 +1,392 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Created with matplotlib (https://matplotlib.org/) -->
+<svg height="662.4pt" version="1.1" viewBox="0 0 1058.4 662.4" width="1058.4pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+ <metadata>
+  <rdf:RDF xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linecap:butt;stroke-linejoin:round;}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 662.4
+L 1058.4 662.4
+L 1058.4 0
+L 0 0
+z
+" style="fill:#ffffff;"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path clip-path="url(#pa65600949e)" d="M 70.884 164.016
+L 987.516 164.016
+Q 1006.308 164.016 1006.308 152.352
+L 1006.308 98.568
+Q 1006.308 86.904 987.516 86.904
+L 70.884 86.904
+Q 52.092 86.904 52.092 98.568
+L 52.092 152.352
+Q 52.092 164.016 70.884 164.016
+z
+" style="fill:#f7f9fb;stroke:#dce3ea;stroke-linejoin:miter;stroke-width:1.5;"/>
+   </g>
+   <g id="patch_3">
+    <path clip-path="url(#pa65600949e)" d="M 172.152 251.496
+L 432.108 251.496
+Q 458.208 251.496 458.208 235.296
+L 458.208 184.104
+Q 458.208 167.904 432.108 167.904
+L 172.152 167.904
+Q 146.052 167.904 146.052 184.104
+L 146.052 235.296
+Q 146.052 251.496 172.152 251.496
+z
+" style="fill:#eaf2fa;stroke:#2868ac;stroke-linejoin:miter;stroke-width:2.2;"/>
+   </g>
+   <g id="patch_4">
+    <path clip-path="url(#pa65600949e)" d="M 626.292 251.496
+L 886.248 251.496
+Q 912.348 251.496 912.348 235.296
+L 912.348 184.104
+Q 912.348 167.904 886.248 167.904
+L 626.292 167.904
+Q 600.192 167.904 600.192 184.104
+L 600.192 235.296
+Q 600.192 251.496 626.292 251.496
+z
+" style="fill:#f1ecf8;stroke:#7654a7;stroke-linejoin:miter;stroke-width:2.2;"/>
+   </g>
+   <g id="patch_5">
+    <path clip-path="url(#pa65600949e)" d="M 172.152 371.376
+L 432.108 371.376
+Q 458.208 371.376 458.208 355.176
+L 458.208 303.984
+Q 458.208 287.784 432.108 287.784
+L 172.152 287.784
+Q 146.052 287.784 146.052 303.984
+L 146.052 355.176
+Q 146.052 371.376 172.152 371.376
+z
+" style="fill:#e7f5f2;stroke:#2a9d8f;stroke-linejoin:miter;stroke-width:2.2;"/>
+   </g>
+   <g id="patch_6">
+    <path clip-path="url(#pa65600949e)" d="M 626.292 371.376
+L 886.248 371.376
+Q 912.348 371.376 912.348 355.176
+L 912.348 303.984
+Q 912.348 287.784 886.248 287.784
+L 626.292 287.784
+Q 600.192 287.784 600.192 303.984
+L 600.192 355.176
+Q 600.192 371.376 626.292 371.376
+z
+" style="fill:#fcecef;stroke:#d94a5a;stroke-linejoin:miter;stroke-width:2.2;"/>
+   </g>
+   <g id="patch_7">
+    <path clip-path="url(#pa65600949e)" d="M 452.681631 209.7
+Q 529.201441 209.7 603.485184 209.7
+" style="fill:none;stroke:#667281;stroke-linecap:round;stroke-width:2;"/>
+    <path clip-path="url(#pa65600949e)" d="M 596.285184 206.1
+L 603.485184 209.7
+L 596.285184 213.3
+L 596.285184 206.1
+z
+" style="fill:#667281;stroke:#667281;stroke-linecap:round;stroke-width:2;"/>
+   </g>
+   <g id="patch_8">
+    <path clip-path="url(#pa65600949e)" d="M 452.681631 329.58
+Q 529.201441 329.58 603.485184 329.58
+" style="fill:none;stroke:#667281;stroke-linecap:round;stroke-width:2;"/>
+    <path clip-path="url(#pa65600949e)" d="M 596.285184 325.98
+L 603.485184 329.58
+L 596.285184 333.18
+L 596.285184 325.98
+z
+" style="fill:#667281;stroke:#667281;stroke-linecap:round;stroke-width:2;"/>
+   </g>
+   <g id="patch_9">
+    <path clip-path="url(#pa65600949e)" d="M 302.13 250.72207
+Q 302.13 269.642177 302.13 286.326216
+" style="fill:none;stroke:#667281;stroke-linecap:round;stroke-width:2;"/>
+    <path clip-path="url(#pa65600949e)" d="M 305.73 279.126216
+L 302.13 286.326216
+L 298.53 279.126216
+L 305.73 279.126216
+z
+" style="fill:#667281;stroke:#667281;stroke-linecap:round;stroke-width:2;"/>
+   </g>
+   <g id="patch_10">
+    <path clip-path="url(#pa65600949e)" d="M 756.27 250.72207
+Q 756.27 269.642177 756.27 286.326216
+" style="fill:none;stroke:#667281;stroke-linecap:round;stroke-width:2;"/>
+    <path clip-path="url(#pa65600949e)" d="M 759.87 279.126216
+L 756.27 286.326216
+L 752.67 279.126216
+L 759.87 279.126216
+z
+" style="fill:#667281;stroke:#667281;stroke-linecap:round;stroke-width:2;"/>
+   </g>
+   <g id="patch_11">
+    <path clip-path="url(#pa65600949e)" d="M 75.06 556.056
+L 497.88 556.056
+Q 520.848 556.056 520.848 541.8
+L 520.848 421.92
+Q 520.848 407.664 497.88 407.664
+L 75.06 407.664
+Q 52.092 407.664 52.092 421.92
+L 52.092 541.8
+Q 52.092 556.056 75.06 556.056
+z
+" style="fill:#fff1e4;stroke:#f08a24;stroke-linejoin:miter;stroke-width:2.2;"/>
+   </g>
+   <g id="patch_12">
+    <path clip-path="url(#pa65600949e)" d="M 560.52 556.056
+L 983.34 556.056
+Q 1006.308 556.056 1006.308 541.8
+L 1006.308 421.92
+Q 1006.308 407.664 983.34 407.664
+L 560.52 407.664
+Q 537.552 407.664 537.552 421.92
+L 537.552 541.8
+Q 537.552 556.056 560.52 556.056
+z
+" style="fill:#fcecef;stroke:#d94a5a;stroke-linejoin:miter;stroke-width:2.2;"/>
+   </g>
+   <g id="patch_13">
+    <path clip-path="url(#pa65600949e)" d="M 67.752 629.28
+L 990.648 629.28
+Q 1006.308 629.28 1006.308 619.56
+L 1006.308 581.328
+Q 1006.308 571.608 990.648 571.608
+L 67.752 571.608
+Q 52.092 571.608 52.092 581.328
+L 52.092 619.56
+Q 52.092 629.28 67.752 629.28
+z
+" style="fill:#f7f9fb;stroke:#dce3ea;stroke-linejoin:miter;stroke-width:1.3;"/>
+   </g>
+  </g>
+  <g id="text_1">
+   <text style="fill:#18212b;font-family:DejaVu Sans;font-size:26px;font-stretch:normal;font-style:normal;font-weight:bold;text-anchor:middle;" transform="rotate(-0, 529.2, 43.432813)" x="529.2" y="43.432813">Values, sample gradients, and one unseen query jet</text>
+  </g>
+  <g id="text_2">
+   <text style="fill:#667281;font-family:DejaVu Sans;font-size:15px;font-stretch:normal;font-style:normal;font-weight:normal;text-anchor:middle;" transform="rotate(-0, 529.2, 71.603062)" x="529.2" y="71.603062">For a fixed architecture, adding observations can only shrink the admissible parameter set.</text>
+  </g>
+  <g id="text_3">
+   <!-- $\mathcal{E}^0_S=\{\theta:F_\theta|_S=\mathrm{MAX}_4|_S\}$ -->
+   <g style="fill:#18212b;" transform="translate(121.584 123.272)">
+    <text>
+     <tspan style="font-family:STIXNonUnicode;font-size:12.8px;font-style:italic;font-weight:italic;" x="0" y="-0.2640625000000014"></tspan>
+     <tspan style="font-family:DejaVu Sans;font-size:8.96px;font-style:book;font-weight:book;" x="7.175165 121.859564" y="-5.2406250000000005 1.8687499999999986">04</tspan>
+     <tspan style="font-family:DejaVu Sans;font-size:8.96px;font-style:oblique;font-weight:oblique;" x="7.175165 61.370123 71.606122 132.313458" y="3.2906249999999986 1.8687499999999986 1.8687499999999986 1.8687499999999986">SθSS</tspan>
+     <tspan style="font-family:DejaVu Sans;font-size:12.8px;font-style:book;font-weight:book;" x="15.692999 28.860114 47.25672 67.186053 80.110883 93.277997 104.278607 113.000653 127.89339 138.33421" y="-0.2640625000000014">={:|=MAX|}</tspan>
+     <tspan style="font-family:DejaVu Sans;font-size:12.8px;font-style:oblique;font-weight:oblique;" x="36.972052 54.036383" y="-0.2640625000000014">θF</tspan>
+    </text>
+   </g>
+  </g>
+  <g id="text_4">
+   <!-- $\mathcal{E}^1_S=\{\theta\in\mathcal{E}^0_S:\nabla F_\theta(x)=e_{i(x)}\ \forall x\in S\}$ -->
+   <g style="fill:#18212b;" transform="translate(428.58 123.024)">
+    <text>
+     <tspan style="font-family:STIXNonUnicode;font-size:12px;font-style:italic;font-weight:italic;" x="0 57.259229" y="-0.171875"></tspan>
+     <tspan style="font-family:DejaVu Sans;font-size:8.4px;font-style:book;font-weight:book;" x="6.75083 64.010059 139.710254 147.958496" y="-4.765625 -4.765625 1.796875 1.796875">10()</tspan>
+     <tspan style="font-family:DejaVu Sans;font-size:8.4px;font-style:oblique;font-weight:oblique;" x="6.75083 64.010059 93.330957 137.376465 142.987402" y="3.109375 3.109375 1.796875 1.796875 1.796875">SSθix</tspan>
+     <tspan style="font-family:DejaVu Sans;font-size:12px;font-style:book;font-weight:book;" x="14.761182 27.15376 44.468213 72.02041 78.40127 98.79834 110.581543 117.601074 155.460215 173.108652 193.516856" y="-0.171875">={∈:∇()=∀∈}</tspan>
+     <tspan style="font-family:DejaVu Sans;font-size:12px;font-style:oblique;font-weight:oblique;" x="34.788525 86.428613 103.47998 129.993652 163.669199 185.899668" y="-0.171875">θFxexS</tspan>
+    </text>
+   </g>
+  </g>
+  <g id="text_5">
+   <!-- $Q(z,o,g)=\{\theta:F_\theta(z)=o,\ \nabla F_\theta(z)=g\}$ -->
+   <g style="fill:#18212b;" transform="translate(754.74 122.664)">
+    <text>
+     <tspan style="font-family:DejaVu Sans;font-size:12px;font-style:oblique;font-weight:oblique;" x="0 14.126953 26.578125 40.072266 74.736328 90.796875 107.848242 133.55918 158.977109 176.028477 201.739414" y="-0.78125">QzogθFzoFzg</tspan>
+     <tspan style="font-family:DejaVu Sans;font-size:12px;font-style:book;font-weight:book;" x="9.445312 20.425781 33.919922 47.689453 54.708984 67.101562 84.416016 103.166602 114.14707 121.166602 140.900977 150.949766 171.346836 182.327305 189.346836 209.356602" y="-0.78125">(,,)={:()=,∇()=}</tspan>
+     <tspan style="font-family:DejaVu Sans;font-size:8.4px;font-style:oblique;font-weight:oblique;" x="97.699219 165.879453" y="1.1875">θθ</tspan>
+    </text>
+   </g>
+  </g>
+  <g id="text_6">
+   <!-- Here every $x\in S$ has a unique maximizing coordinate $i(x)$; gradients are genuine input derivatives. -->
+   <g style="fill:#667281;" transform="translate(268.695 146.8155)">
+    <text>
+     <tspan style="font-family:DejaVu Sans;font-size:10.5px;font-style:book;font-weight:book;" x="0 7.895508 14.355469 18.672363 25.132324 28.469971 34.929932 41.143799 47.60376 51.920654 58.134521 69.731689 87.588867 90.926514 97.581299 104.015625 109.486084 112.82373 119.258057 122.595703 129.250488 135.905273 138.82251 145.487549 152.142334 158.602295 161.939941 172.168213 178.602539 184.816406 187.733643 197.961914 200.87915 206.390625 209.307861 215.962646 222.627686 225.965332 231.738281 238.162354 244.586426 248.90332 255.568359 258.485596 265.140381 271.574707 275.69165 282.151611 288.406494 298.716797 302.813232 306.35083 309.688477 316.353516 320.67041 327.104736 333.769775 336.687012 343.146973 349.801758 353.918701 359.38916 362.726807 369.161133 373.478027 379.937988 383.275635 389.940674 396.400635 403.05542 409.710205 412.627441 419.282227 425.742188 429.079834 431.99707 438.651855 445.316895 451.97168 456.088623 459.42627 466.091309 472.55127 476.868164 479.7854 485.999268 492.433594 496.550537 499.467773 505.681641 512.141602 517.612061" y="-0.640625">Here every ∈ has a unique maximizing coordinate (); gradients are genuine input derivatives.</tspan>
+     <tspan style="font-family:DejaVu Sans;font-size:10.5px;font-style:oblique;font-weight:oblique;" x="61.472168 80.923828 285.489258 292.50293" y="-0.640625">xSix</tspan>
+    </text>
+   </g>
+  </g>
+  <g id="text_7">
+   <!-- value fiber  $\mathcal{E}^0_S$ -->
+   <g style="fill:#2868ac;" transform="translate(231.84 201.6)">
+    <text>
+     <tspan style="font-family:DejaVu Sans;font-size:18px;font-style:bold;font-weight:bold;" x="0 11.733398 23.879883 30.049805 42.864258 55.072266 61.338867 69.169922 75.339844 88.224609 100.432617 109.30957 115.576172" y="-0.7578125">value fiber  </tspan>
+     <tspan style="font-family:STIXNonUnicode;font-size:18px;font-style:italic;font-weight:italic;" x="121.842773" y="-0.7578125"></tspan>
+     <tspan style="font-family:DejaVu Sans;font-size:12.6px;font-style:book;font-weight:book;" x="131.969034" y="-7.6484375">0</tspan>
+     <tspan style="font-family:DejaVu Sans;font-size:12.6px;font-style:oblique;font-weight:oblique;" x="131.969034" y="4.1640625">S</tspan>
+    </text>
+   </g>
+  </g>
+  <g id="text_8">
+   <text style="fill:#18212b;font-family:DejaVu Sans;font-size:12px;font-stretch:normal;font-style:normal;font-weight:normal;text-anchor:middle;" transform="rotate(-0, 302.13, 226.872)" x="302.13" y="226.872">fits all sampled values</text>
+  </g>
+  <g id="text_9">
+   <!-- $\mathcal{E}^0_S\cap Q(z,o,g)$ -->
+   <g style="fill:#7654a7;" transform="translate(697.5 201.6)">
+    <text>
+     <tspan style="font-family:STIXNonUnicode;font-size:18px;font-style:italic;font-weight:italic;" x="0" y="-0.7578125"></tspan>
+     <tspan style="font-family:DejaVu Sans;font-size:12.6px;font-style:book;font-weight:book;" x="10.12626" y="-7.6484375">0</tspan>
+     <tspan style="font-family:DejaVu Sans;font-size:12.6px;font-style:oblique;font-weight:oblique;" x="10.12626" y="4.1640625">S</tspan>
+     <tspan style="font-family:DejaVu Sans;font-size:18px;font-style:book;font-weight:book;" x="22.141788 52.991397 69.4621 89.703311 110.357608" y="-0.7578125">∩(,,)</tspan>
+     <tspan style="font-family:DejaVu Sans;font-size:18px;font-style:oblique;font-weight:oblique;" x="38.823428 60.013858 78.690616 98.931827" y="-0.7578125">Qzog</tspan>
+    </text>
+   </g>
+  </g>
+  <g id="text_10">
+   <text style="fill:#18212b;font-family:DejaVu Sans;font-size:12px;font-stretch:normal;font-style:normal;font-weight:normal;text-anchor:middle;" transform="rotate(-0, 756.27, 226.872)" x="756.27" y="226.872">sampled values + query jet</text>
+  </g>
+  <g id="text_11">
+   <!-- sample-jet fiber  $\mathcal{E}^1_S$ -->
+   <g style="fill:#2a9d8f;" transform="translate(205.74 321.48)">
+    <text>
+     <tspan style="font-family:DejaVu Sans;font-size:18px;font-style:bold;font-weight:bold;" x="0 10.713867 22.860352 41.616211 54.500977 60.670898 72.878906 80.349609 86.519531 98.727539 107.332031 113.598633 121.429688 127.599609 140.484375 152.692383 161.569336 167.835938" y="-0.921875">sample-jet fiber  </tspan>
+     <tspan style="font-family:STIXNonUnicode;font-size:18px;font-style:italic;font-weight:italic;" x="174.102539" y="-0.921875"></tspan>
+     <tspan style="font-family:DejaVu Sans;font-size:12.6px;font-style:book;font-weight:book;" x="184.228799" y="-7.8125">1</tspan>
+     <tspan style="font-family:DejaVu Sans;font-size:12.6px;font-style:oblique;font-weight:oblique;" x="184.228799" y="4.0">S</tspan>
+    </text>
+   </g>
+  </g>
+  <g id="text_12">
+   <text style="fill:#18212b;font-family:DejaVu Sans;font-size:12px;font-stretch:normal;font-style:normal;font-weight:normal;text-anchor:middle;" transform="rotate(-0, 302.13, 346.752)" x="302.13" y="346.752">sampled values + correct gradients</text>
+  </g>
+  <g id="text_13">
+   <!-- $\mathcal{E}^1_S\cap Q(z,o,g)$ -->
+   <g style="fill:#d94a5a;" transform="translate(697.5 321.48)">
+    <text>
+     <tspan style="font-family:STIXNonUnicode;font-size:18px;font-style:italic;font-weight:italic;" x="0" y="-0.921875"></tspan>
+     <tspan style="font-family:DejaVu Sans;font-size:12.6px;font-style:book;font-weight:book;" x="10.12626" y="-7.8125">1</tspan>
+     <tspan style="font-family:DejaVu Sans;font-size:12.6px;font-style:oblique;font-weight:oblique;" x="10.12626" y="4.0">S</tspan>
+     <tspan style="font-family:DejaVu Sans;font-size:18px;font-style:book;font-weight:book;" x="22.141788 52.991397 69.4621 89.703311 110.357608" y="-0.921875">∩(,,)</tspan>
+     <tspan style="font-family:DejaVu Sans;font-size:18px;font-style:oblique;font-weight:oblique;" x="38.823428 60.013858 78.690616 98.931827" y="-0.921875">Qzog</tspan>
+    </text>
+   </g>
+  </g>
+  <g id="text_14">
+   <text style="fill:#18212b;font-family:DejaVu Sans;font-size:12px;font-stretch:normal;font-style:normal;font-weight:normal;text-anchor:middle;" transform="rotate(-0, 756.27, 346.752)" x="756.27" y="346.752">sample jets + query jet</text>
+  </g>
+  <g id="text_15">
+   <!-- intersect with $Q(z,o,g)$ -->
+   <g style="fill:#667281;" transform="translate(460.02 192.852)">
+    <text>
+     <tspan style="font-family:DejaVu Sans;font-size:12px;font-style:book;font-weight:book;" x="0 3.333984 10.939453 15.644531 23.027344 27.960938 34.212891 41.595703 48.193359 52.898438 56.712891 66.527344 69.861328 74.566406 82.171875 95.431641 106.412109 119.90625 133.675781" y="-0.875">intersect with (,,)</tspan>
+     <tspan style="font-family:DejaVu Sans;font-size:12px;font-style:oblique;font-weight:oblique;" x="85.986328 100.113281 112.564453 126.058594" y="-0.875">Qzog</tspan>
+    </text>
+   </g>
+  </g>
+  <g id="text_16">
+   <!-- intersect with $Q(z,o,g)$ -->
+   <g style="fill:#667281;" transform="translate(460.02 312.732)">
+    <text>
+     <tspan style="font-family:DejaVu Sans;font-size:12px;font-style:book;font-weight:book;" x="0 3.333984 10.939453 15.644531 23.027344 27.960938 34.212891 41.595703 48.193359 52.898438 56.712891 66.527344 69.861328 74.566406 82.171875 95.431641 106.412109 119.90625 133.675781" y="-0.875">intersect with (,,)</tspan>
+     <tspan style="font-family:DejaVu Sans;font-size:12px;font-style:oblique;font-weight:oblique;" x="85.986328 100.113281 112.564453 126.058594" y="-0.875">Qzog</tspan>
+    </text>
+   </g>
+  </g>
+  <g id="text_17">
+   <text style="fill:#667281;font-family:DejaVu Sans;font-size:11px;font-stretch:normal;font-style:normal;font-weight:normal;" transform="translate(208.497625 267.812516)">require correct</text>
+   <text style="fill:#667281;font-family:DejaVu Sans;font-size:11px;font-stretch:normal;font-style:normal;font-weight:normal;" transform="translate(194.044656 280.130109)">sample gradients</text>
+  </g>
+  <g id="text_18">
+   <text style="fill:#667281;font-family:DejaVu Sans;font-size:11px;font-stretch:normal;font-style:normal;font-weight:normal;" transform="translate(662.637625 267.812516)">require correct</text>
+   <text style="fill:#667281;font-family:DejaVu Sans;font-size:11px;font-stretch:normal;font-style:normal;font-weight:normal;" transform="translate(648.184656 280.130109)">sample gradients</text>
+  </g>
+  <g id="text_19">
+   <text style="fill:#f08a24;font-family:DejaVu Sans;font-size:13.5px;font-stretch:normal;font-style:normal;font-weight:bold;text-anchor:start;" transform="rotate(-0, 88.632, 440.064)" x="88.632" y="440.064">CHECKED AT WIDTHS (4,2)</text>
+  </g>
+  <g id="text_20">
+   <!-- $\mathcal{E}^1_S$ contains an embedded seven-parameter chart -->
+   <g style="fill:#18212b;" transform="translate(88.632 465.984)">
+    <text>
+     <tspan style="font-family:STIXNonUnicode;font-size:14px;font-style:italic;font-weight:italic;" x="0" y="-0.4984375000000014"></tspan>
+     <tspan style="font-family:DejaVu Sans;font-size:9.8px;font-style:book;font-weight:book;" x="7.875974" y="-5.8578125000000005">1</tspan>
+     <tspan style="font-family:DejaVu Sans;font-size:9.8px;font-style:oblique;font-weight:oblique;" x="7.875974" y="3.3296874999999986">S</tspan>
+     <tspan style="font-family:DejaVu Sans;font-size:14px;font-style:book;font-weight:book;" x="14.493845 18.94404 26.641306 35.206735 44.079782 49.56904 58.148141 62.03779 70.910837 78.204782 82.654977 91.234079 100.107126 104.557321 113.170602 126.808298 135.695016 144.308298 153.195016 162.081735 170.695016 179.581735 184.031931 191.325876 199.939157 208.224313 216.837595 225.710641 230.762399 239.649118 248.22822 253.984079 262.563181 276.200876 284.814157 290.303415 298.916696 304.672556 309.122751 316.820016 325.693063 334.272165 340.028024" y="-0.4984375000000014"> contains an embedded seven-parameter chart</tspan>
+    </text>
+   </g>
+  </g>
+  <g id="text_21">
+   <!-- $(-\infty,B]\ \times\ (\mathbb{R}_{&gt;0})^6$ -->
+   <g style="fill:#f08a24;" transform="translate(197.848 495.792)">
+    <text>
+     <tspan style="font-family:DejaVu Sans;font-size:20px;font-style:book;font-weight:book;" x="0 7.802734 24.560547 41.220703 65.195312 83.388607 110.536979 158.719368" y="-0.953125">(−∞,]×()</tspan>
+     <tspan style="font-family:DejaVu Sans;font-size:20px;font-style:oblique;font-weight:oblique;" x="51.474609" y="-0.953125">B</tspan>
+     <tspan style="font-family:STIXGeneral;font-size:20px;font-style:italic;font-weight:italic;" x="118.339714" y="-0.953125">ℝ</tspan>
+     <tspan style="font-family:DejaVu Sans;font-size:14px;font-style:book;font-weight:book;" x="134.807258 149.265266 166.713508" y="2.328125 2.328125 -8.609375">&gt;06</tspan>
+    </text>
+   </g>
+  </g>
+  <g id="text_22">
+   <text style="fill:#18212b;font-family:DejaVu Sans;font-size:11.2px;font-stretch:normal;font-style:normal;font-weight:normal;text-anchor:middle;" transform="rotate(-0, 285.948, 522.36)" x="285.948" y="522.36">one threshold changes the function; six rescalings preserve it</text>
+  </g>
+  <g id="text_23">
+   <text style="fill:#667281;font-family:DejaVu Sans;font-size:10.7px;font-stretch:normal;font-style:normal;font-weight:normal;text-anchor:middle;" transform="rotate(-0, 285.948, 537.912)" x="285.948" y="537.912">for every finite unique-winner MAX₄ sample</text>
+  </g>
+  <g id="text_24">
+   <text style="fill:#d94a5a;font-family:DejaVu Sans;font-size:13.5px;font-stretch:normal;font-style:normal;font-weight:bold;text-anchor:start;" transform="rotate(-0, 574.092, 440.064)" x="574.092" y="440.064">CHECKED AT WIDTHS (6,3)</text>
+  </g>
+  <g id="text_25">
+   <!-- $\mathcal{E}^1_S\cap Q(z,o,g)\ne\varnothing$ -->
+   <g style="fill:#d94a5a;" transform="translate(680.768 469.872)">
+    <text>
+     <tspan style="font-family:STIXNonUnicode;font-size:22px;font-style:italic;font-weight:italic;" x="0" y="-0.35625000000000284"></tspan>
+     <tspan style="font-family:DejaVu Sans;font-size:15.4px;font-style:book;font-weight:book;" x="12.376547" y="-8.778125000000001">1</tspan>
+     <tspan style="font-family:DejaVu Sans;font-size:15.4px;font-style:oblique;font-weight:oblique;" x="12.376547" y="5.659374999999997">S</tspan>
+     <tspan style="font-family:DejaVu Sans;font-size:22px;font-style:book;font-weight:book;" x="27.062192 64.76727 84.898129 109.637387 134.881528 143.464536 161.898129" y="-0.35625000000000284">∩(,,)≠∅</tspan>
+     <tspan style="font-family:DejaVu Sans;font-size:22px;font-style:oblique;font-weight:oblique;" x="47.450864 73.350278 96.177426 120.916684" y="-0.35625000000000284">Qzog</tspan>
+    </text>
+   </g>
+  </g>
+  <g id="text_26">
+   <!-- $z\notin S$, at most two maximizers at $z$, $o\ne\mathrm{MAX}_4(z)$, and arbitrary $g$ -->
+   <g style="fill:#18212b;" transform="translate(604.809 496.44)">
+    <text>
+     <tspan style="font-family:DejaVu Sans;font-size:10.7px;font-style:oblique;font-weight:oblique;" x="0 15.006958 175.947266 188.424194 237.38949 327.940393" y="-0.8125">zSzozg</tspan>
+     <tspan style="font-family:DejaVu Sans;font-size:10.7px;font-style:book;font-weight:book;" x="5.6427 21.830688 25.247803 28.664917 35.252441 39.467407 42.884521 53.356323 59.93335 65.534058 69.749023 73.166138 77.381104 86.173218 92.750244 96.167358 106.63916 113.226685 119.588501 122.575195 133.046997 136.033691 141.676392 148.290161 152.709839 158.310547 161.727661 168.315186 172.530151 181.589966 185.00708 195.001221 204.008545 213.283569 220.637451 233.19552 243.03219 247.22616 250.643274 254.060388 260.647913 267.461145 274.284875 277.70199 284.289514 288.709192 295.532922 298.519617 302.734583 307.15426 313.741785 318.161462 324.523279" y="-0.8125">∉, at most two maximizers at , ≠MAX(), and arbitrary </tspan>
+     <tspan style="font-family:DejaVu Sans;font-size:7.49px;font-style:book;font-weight:book;" x="228.107104" y="0.9921875">4</tspan>
+    </text>
+   </g>
+  </g>
+  <g id="text_27">
+   <text style="fill:#18212b;font-family:DejaVu Sans;font-size:10.7px;font-stretch:normal;font-style:normal;font-weight:normal;text-anchor:middle;" transform="rotate(-0, 771.408, 517.176)" x="771.408" y="517.176">the construction equals MAX₄ on a neighborhood of every sample</text>
+  </g>
+  <g id="text_28">
+   <!-- with the query jet fixed, every Gaussian MSE $R&gt;0$ is attainable -->
+   <g style="fill:#d94a5a;" transform="translate(580.3595 537.912)">
+    <text>
+     <tspan style="font-family:DejaVu Sans;font-size:10.7px;font-style:bold;font-weight:bold;" x="0 9.931152 13.615967 18.754761 26.407837 30.150391 35.289185 42.942261 50.233154 53.975708 61.670776 69.323853 76.614746 81.91626 88.923706 92.66626 96.351074 103.641968 108.780762 112.523315 117.200195 120.88501 127.81897 135.109863 142.804932 146.888672 150.631226 157.922119 164.929565 172.220459 177.521973 184.529419 188.271973 197.095581 204.349731 212.002808 218.401367 224.799927 228.484741 235.738892 243.391968 247.134521 257.832031 265.574341 272.917725 304.165161 307.907715 311.592529 317.991089 321.733643 328.987793 334.126587 339.265381 346.519531 350.204346 357.857422 365.111572 372.806641 376.491455" y="-0.640625">with the query jet fixed, every Gaussian MSE  is attainable</tspan>
+     <tspan style="font-family:DejaVu Sans;font-size:10.7px;font-style:oblique;font-weight:oblique;" x="276.660278" y="-0.640625">R</tspan>
+     <tspan style="font-family:DejaVu Sans;font-size:10.7px;font-style:book;font-weight:book;" x="286.223999 297.325684" y="-0.640625">&gt;0</tspan>
+    </text>
+   </g>
+  </g>
+  <g id="text_29">
+   <text style="fill:#667281;font-family:DejaVu Sans;font-size:10.5px;font-stretch:normal;font-style:normal;font-weight:normal;text-anchor:middle;" transform="rotate(-0, 529.2, 603.665344)" x="529.2" y="603.665344">Schematic inclusions only: box shape and area do not encode the full fibers' geometry, components, or quotient topology.  The seven-parameter chart statement is literal.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pa65600949e">
+   <rect height="648" width="1044" x="7.2" y="7.2"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -59,6 +59,8 @@ F|_S=f|_S,\qquad F(z)=o,\qquad \nabla F(z)=g.
 \]
 Sample locations are unrestricted; their labels are MAX₄. We can even require \(F=f\) on a neighborhood of every training input. Thus training gradients remain \(e_i\) at unique winners, while the unseen gradient is ours to choose. Allowing three or four maximizing coordinates at the query, or prescribing \(o=f(z)\) with an arbitrary gradient, remains open at these widths.
 
+There is a further dial: while keeping all those requirements, we can choose the standard-Gaussian mean squared error to be **any positive number**. Correct training values, correct training gradients, and a specified unseen output and gradient still leave population error undetermined. Zero is excluded because the prescribed unseen output is wrong.
+
 Arbitrary finite value-and-gradient interpolation is already known; see [Czarnecki et al., Proposition 1](https://papers.neurips.cc/paper_files/paper/2017/file/758a06618c69880a6cee5314ee42d52f-Paper.pdf). The point here is how little architecture it takes, regardless of how many MAX-labelled samples we collect.
 
 The gradient truthfully reports this network's local sensitivity. But even a perfect finite exam does not make that sensitivity an explanation of the target function: we can prescribe it independently, in the same architecture that is just large enough to compute the target globally. This is an existence result, not a prediction about which network training will select.
