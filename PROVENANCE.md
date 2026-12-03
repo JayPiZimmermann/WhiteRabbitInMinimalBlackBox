@@ -148,6 +148,29 @@ its package-local SHA-256 is
 Only the private helper name changes; its type, body, and all theorem
 statements are unchanged.
 
+The universal all-output affine-germ upper bound at widths `(6,4)` is
+vendored through `TwoLevelHat64Unique.lean` (SHA-256
+`cce92684458a553ed1875edb73d7e2a30e0042bdcac64e7937338650f3bc1da6`)
+and `TwoLevelHat64Universal.lean` (upstream SHA-256
+`6bf0c5abe5d9002d7a3624bf27e839b0c4bdda613850ddcccd29aaaac71d6958`;
+package-local SHA-256
+`afab41de48cf5cabb5cbf8daccb61e345e79f0930a4a7cc6653b696686a09399`).
+The sole package-local change replaces the broad
+`MaxCaterpillar.Compilation` import with the already-vendored
+`MaxCaterpillar.Frontier.Constructions`, which is the module that defines and
+proves evaluation preservation for `Network.padSecond`; theorem and proof
+text is unchanged.  The VCA-CPU checkpoint receipt has SHA-256
+`0aa1a06f266cbe87c5621260af0e699a9d042d0bc78d6c0efe18816881843207`.
+This gives a direct canonical proof of the full affine-germ statement.  The
+weaker universal `(6,4)` value-and-gradient upper bound was already implicit
+in the older signed unique-query construction together with padding of the
+off-target and tied-query `(6,3)` cases, although it had no named literal
+wrapper.  That historical composition was separately replayed in Lean; its
+receipt has SHA-256
+`1d9c001b598d9ef3d359e74485f73dc03b67c0caaf3f9e8f2f860dcb9d70d5aa`.
+This is not a minimality theorem: whether every correct-output query jet is
+attainable already at widths `(6,3)` remains open.
+
 The exact finite-interpolation width boundary is vendored through
 `FiniteMax4WidthMinimality.lean` (SHA-256
 `cd1d238d10508fee0c316e98e2e629a01635a69537295a43522f1b4e8b925046`).
@@ -218,9 +241,11 @@ The dependency is pinned to Lean `v4.4.0` and Mathlib revision
 may be used as an untracked dependency cache; the package's own source modules
 are rebuilt into its own `.lake/build` directory.
 
-Verification was run on the VCA-CPU cluster, Slurm job `49518384`, node
-`vca-mdc-0203-05.fe.hhi.de`, with ambient `LEAN_PATH` and `LEAN_SRC_PATH`
-unset. `Verification/BUILD.txt` records the commands, and
+Verification was run on the VCA-CPU cluster.  The final package build and
+Claims replay, including the `(6,4)` sources, used Slurm job `49584755` on
+node `vca-mdc-0202-16.fe.hhi.de`; earlier package phases used job `49518384`
+on node `vca-mdc-0203-05.fe.hhi.de`.  Ambient `LEAN_PATH` and `LEAN_SRC_PATH`
+were unset. `Verification/BUILD.txt` records the commands, and
 `Verification/CLAIMS.txt` records exact theorem types and axiom reports. Every
 exported claim depends only on `propext`, `Classical.choice`, and `Quot.sound`;
 there is no `sorryAx`, `native_decide`, or project-specific axiom.

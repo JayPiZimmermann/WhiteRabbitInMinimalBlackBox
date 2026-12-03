@@ -131,6 +131,31 @@ Max4Jets.finiteData_arbitraryGradient63_preservingUniqueSampleDerivatives : ∀ 
                       HasFDerivAt (MaxCaterpillar.Network.eval net)
                         (Max4Jets.inputGradientCLM (Max4Jets.standardBasisGradient i)) x) ∧
               HasFDerivAt (MaxCaterpillar.Network.eval net) (Max4Jets.inputGradientCLM gradient) query
+Max4Jets.finiteData_arbitraryOffSampleJet64 : ∀ (sample : Finset Max4Jets.Point4),
+  ∀ query ∉ sample,
+    ∀ (output : ℝ) (gradient : Max4Jets.Point4),
+      ∃ net,
+        Max4Jets.FitsMax4On sample net ∧
+          MaxCaterpillar.Network.eval net =ᶠ[nhds query] Max4Jets.affineJet query gradient output ∧
+            MaxCaterpillar.Network.eval net query = output ∧
+              HasFDerivAt (MaxCaterpillar.Network.eval net) (Max4Jets.inputGradientCLM gradient) query
+Max4Jets.finiteData_arbitraryOffSampleJet64_preservingUniqueSampleDerivatives : ∀ (sample : Finset Max4Jets.Point4),
+  ∀ query ∉ sample,
+    ∀ (output : ℝ) (gradient : Max4Jets.Point4),
+      ∃ net,
+        Max4Jets.FitsMax4On sample net ∧
+          (∀ x ∈ sample,
+              MaxCaterpillar.FiniteSampleFiber.HasUniqueMaximum x →
+                MaxCaterpillar.Network.eval net =ᶠ[nhds x] Max4Jets.max4) ∧
+            (∀ x ∈ sample,
+                MaxCaterpillar.FiniteSampleFiber.HasUniqueMaximum x →
+                  ∃ i,
+                    (∀ (j : Fin 4), j ≠ i → x j < x i) ∧
+                      HasFDerivAt (MaxCaterpillar.Network.eval net)
+                        (Max4Jets.inputGradientCLM (Max4Jets.standardBasisGradient i)) x) ∧
+              MaxCaterpillar.Network.eval net =ᶠ[nhds query] Max4Jets.affineJet query gradient output ∧
+                MaxCaterpillar.Network.eval net query = output ∧
+                  HasFDerivAt (MaxCaterpillar.Network.eval net) (Max4Jets.inputGradientCLM gradient) query
 Max4Jets.finiteData_arbitraryOffSampleJet75 : ∀ (sample : Finset Max4Jets.Point4),
   ∀ query ∉ sample,
     ∀ (output : ℝ) (gradient : Max4Jets.Point4),
@@ -286,6 +311,10 @@ Max4Jets.TrueInputJetExample.zeroValueGradientFiber11_not_isClosed : ¬IsClosed
  Quot.sound,
  Classical.choice]
 'Max4Jets.finiteData_arbitraryGradient63_preservingUniqueSampleDerivatives' depends on axioms: [propext,
+ Quot.sound,
+ Classical.choice]
+'Max4Jets.finiteData_arbitraryOffSampleJet64' depends on axioms: [propext, Quot.sound, Classical.choice]
+'Max4Jets.finiteData_arbitraryOffSampleJet64_preservingUniqueSampleDerivatives' depends on axioms: [propext,
  Quot.sound,
  Classical.choice]
 'Max4Jets.finiteData_arbitraryOffSampleJet75' depends on axioms: [propext, Quot.sound, Classical.choice]

@@ -100,7 +100,32 @@ At a tied maximum, rearrange four first-hidden-layer neurons into two capped ram
 
 This construction permits any output and gradient at a tied query, including the correct output. It preserves MAX4 locally at every unique-winner training input; arbitrary tied training inputs are still fitted in value. Combining it with the affine-hat construction at unique maxima gives the main theorem with no query tie condition. Choosing \(o=f(z)+1\) gives arbitrary-gradient freedom at every omitted query. Only the unique-max query with correct output and arbitrary gradient remains open.
 
-The main interpolation proof ends here. Its checked symmetric version is `exists_same63_symmetric_universal_full_query_and_unique_sample_germs` in `GeneralQuadSymmetricUniversalSampleGerms.lean`. Gaussian error bounds and paths inside the parameter fiber are separate refinements; exact prescribed loss is not needed for this theorem.
+The main `(6,3)` interpolation proof ends here. Its checked symmetric version is `exists_same63_symmetric_universal_full_query_and_unique_sample_germs` in `GeneralQuadSymmetricUniversalSampleGerms.lean`. Gaussian error bounds and paths inside the parameter fiber are separate refinements; exact prescribed loss is not needed for this theorem.
+
+## One extra neuron removes the output exception
+
+At widths `(6,4)`, every omitted query admits every output and gradient, including the correct output at a unique maximum. The two hidden layers still suffice.
+
+For a unique winning coordinate \(i\), retain the same baseline \(F_L\) and separator \(\ell\), but now put
+\[
+a(x)=\frac{(e_i-g)\cdot(x-z)}2,\qquad
+T(x)=\sigma(1+M\ell(x)+a(x))+\sigma(1-M\ell(x)+a(x)).
+\]
+There is no division by the output offset. Choose \(M=4+\sum_{s\in S}|a(s)|\), and use two correction neurons in the second hidden layer:
+\[
+H_1=\sigma(3-T),\qquad H_2=\sigma(4-T).
+\]
+Both vanish near every sample because \(T(s)>4\). Near \(z\), write \(r(x)=(g-e_i)\cdot(x-z)\). Then \(T=2-r\), so \(H_1=1+r\) and \(H_2=2+r\).
+
+For any \(c=o-f(z)\), the correction is
+\[
+(2-c)H_1+(c-1)H_2=c+r.
+\]
+Adding it to \(F_L\) gives precisely \(o+g\cdot(x-z)\) near the query. In particular, when \(c=0\), the combination \(2H_1-H_2\) has zero value at the query while retaining the requested slope correction. All sampled MAX4 germs remain unchanged.
+
+For a tied query, pad the existing `(6,3)` construction with one zero neuron in the second hidden layer. This proves the universal `(6,4)` statement for arbitrary finite \(S\), arbitrary \(z\notin S\), and arbitrary \(o,g\), preserving MAX4 near every unique-winner sample. It is checked in `TwoLevelHat64Unique.lean` and `TwoLevelHat64Universal.lean`. This is an upper bound; it does not prove that the fourth second-hidden-layer neuron is necessary.
+
+The unrestricted value-and-gradient bound was already implied by earlier results: the signed `(6,4)` admissible-pair construction covers the correct output at every unique-max query, and the `(6,3)` wrong-output and tied-query results cover the remaining cases after padding. The two-threshold argument is a simpler direct proof with an explicit training-neighborhood guarantee, not a new architecture bound.
 
 ## A parameter path preserving all sample germs
 

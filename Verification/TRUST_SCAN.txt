@@ -2,17 +2,19 @@ Command (VCA-CPU job 49518384, node vca-mdc-0203-05.fe.hhi.de):
 
 find . -path ./.lake -prune -o -path ./.git -prune -o -name "*.lean" -type f -print0 | xargs -0 grep -nHE "(^|[^[:alnum:]_])(sorry|admit|axiom|unsafe|native_decide)([^[:alnum:]_]|$)"
 
-All six token matches below occur in comments or docstrings and are uses of
+All eight token matches below occur in comments or docstrings and are uses of
 the English verb "admit". The exact axiom report in CLAIMS.txt contains no
 sorryAx; every exported claim uses only propext, Classical.choice, and
 Quot.sound.
 
+Max4Jets/FiniteData/Jets64.lean:12:/-- Every finite `MAX4` sample and every omitted query admit an arbitrary
 research/finite_sample_fibers_20261202/TwoHiddenJetReplacement.lean:123:/-- Every finite MAX4 design and every off-sample query admit a fixed
 research/finite_sample_fibers_20261202/Max63OffSampleFreedom.lean:13:/-- Any finite MAX dataset and any point outside it admit a continuous line
 research/finite_sample_fibers_20261202/GenericIndependentHats.lean:26:/-- In every finite input dimension, distinct off-sample probes admit hats
 research/finite_sample_fibers_20261202/MultipleOffSampleFreedom.lean:83:/-- Distinct off-sample probes admit localized hats with an identity response
 research/finite_sample_fibers_20261202/GaussianThresholdApproximation.lean:12:threshold tends to minus infinity.  Their squared residuals admit one
 research/finite_sample_fibers_20261202/NguyenInputSeparation.lean:86:/-- Distinct finite rows admit one scalar linear projection which remains
+research/two_level_hat64_20261203/TwoLevelHat64Universal.lean:55:/-- Every finite MAX4 sample and every omitted query admit an arbitrary
 
 The companion import audit passed: every import outside Mathlib, Batteries,
 Qq, Aesop, and the Lake toolchain resolves to a source file in this
