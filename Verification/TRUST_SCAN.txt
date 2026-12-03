@@ -1,0 +1,11 @@
+All matches below occur in comments or docstrings. The exact axiom report in
+Claims.log contains no `sorryAx`; every exported claim uses only `propext`,
+`Classical.choice`, and `Quot.sound`.
+
+MaxNN/Core/Affine.lean:16:House style: no `simp`, no `sorry` (see `.claude/skills/formalization-conventions`).
+MaxNN/Core/Network.lean:27:House style: no `simp`, no `sorry` (see `.claude/skills/formalization-conventions`).
+MaxNN/Core/Relu.lean:9:House style (see `.claude/skills/formalization-conventions`): no `simp`, no `sorry`.
+research/finite_sample_fibers_20261202/TwoHiddenJetReplacement.lean:124:/-- Every finite MAX4 design and every off-sample query admit a fixed
+research/finite_sample_fibers_20261202/Max63OffSampleFreedom.lean:13:/-- Any finite MAX dataset and any point outside it admit a continuous line
+research/finite_sample_fibers_20261202/MultipleOffSampleFreedom.lean:83:/-- Distinct off-sample probes admit localized hats with an identity response
+research/finite_sample_fibers_20261202/NguyenInputSeparation.lean:86:/-- Distinct finite rows admit one scalar linear projection which remains

@@ -1,0 +1,8 @@
+cluster=vca-cpu
+host=vca-mdc-0203-05.fe.hhi.de
+job=49518384
+toolchain=leanprover/lean4:v4.4.0
+build_command=env -u LEAN_PATH -u LEAN_SRC_PATH lake -KmaxJobs=2 build Max4Jets Verification
+claims_command=env -u LEAN_PATH -u LEAN_SRC_PATH lake env lean Verification/Claims.lean
+result=both exit 0
+original_commit=e39c3488a9f05369de1b49523bc19043baabf490

@@ -1,0 +1,8 @@
+.lake/
+build/
+*.olean
+*.ilean
+*.log
+*.tmp
+.DS_Store
+/research/virtual_extended_formulations*/

@@ -1,0 +1,27 @@
+import Max4Jets.Main
+
+#check @Max4Jets.oneHiddenWithAffineSkip_cannotRepresentMax4
+#check @Max4Jets.twoHidden_representsMax4_iff_widths
+#check @Max4Jets.thresholdCore42_eval
+#check @Max4Jets.thresholdCore42_eq_max4_of_lowerBounds
+#check @Max4Jets.thresholdCore42_fails_below
+#check @Max4Jets.everyFiniteRestriction_fits42_butNotGlobally
+#check @Max4Jets.finiteData_arbitraryOffSampleOutput63
+#check @Max4Jets.finiteData_atMostTwoMaximizers_arbitraryJet63
+#check @Max4Jets.finiteData_atMostTwoMaximizers_arbitraryJetPreservingSampleGerms63
+#check @Max4Jets.finiteData_atMostTwoMaximizers_arbitraryGradient63
+#check @Max4Jets.sampleGerm_hasTargetGradient63
+#check @Max4Jets.finiteData_arbitraryOffSampleJet75
+
+#print axioms Max4Jets.oneHiddenWithAffineSkip_cannotRepresentMax4
+#print axioms Max4Jets.twoHidden_representsMax4_iff_widths
+#print axioms Max4Jets.thresholdCore42_eval
+#print axioms Max4Jets.thresholdCore42_eq_max4_of_lowerBounds
+#print axioms Max4Jets.thresholdCore42_fails_below
+#print axioms Max4Jets.everyFiniteRestriction_fits42_butNotGlobally
+#print axioms Max4Jets.finiteData_arbitraryOffSampleOutput63
+#print axioms Max4Jets.finiteData_atMostTwoMaximizers_arbitraryJet63
+#print axioms Max4Jets.finiteData_atMostTwoMaximizers_arbitraryJetPreservingSampleGerms63
+#print axioms Max4Jets.finiteData_atMostTwoMaximizers_arbitraryGradient63
+#print axioms Max4Jets.sampleGerm_hasTargetGradient63
+#print axioms Max4Jets.finiteData_arbitraryOffSampleJet75

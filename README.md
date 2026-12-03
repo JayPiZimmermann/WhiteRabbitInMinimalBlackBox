@@ -1,0 +1,24 @@
+# MAX4 finite-data jets
+
+Companion to **A white rabbit in a minimal black box**: a short article and a separate Lean project about the gap between exact global representation and exact finite-data interpolation.
+
+The article draft is `docs/ARTICLE.md`. The proof appendix is `docs/PROOFS.md`; the detailed minimality proof map is `docs/MINIMALITY_PROOF_MAP.txt`.
+
+The model has real weights and biases, two hidden ReLU layers, a scalar affine output, and no skip connections. A gradient is a classical Fréchet derivative, including at a query where MAX4 itself may be nondifferentiable.
+
+The original Lean development checks the following results:
+
+- No one-hidden-layer ReLU network computes MAX4 globally, even with an affine skip.
+- Global MAX4 representation at two hidden layers is possible exactly at widths `h1 ≥ 6`, `h2 ≥ 3`.
+- Every finite MAX4-labelled dataset admits an exact `(4,2)` interpolant. This does not mean arbitrary labels can be fitted.
+- At `(6,3)`, every finite MAX4-labelled dataset and every unseen query admit any prescribed output.
+- At `(6,3)`, joint arbitrary output and gradient are checked when the query has at most two maximizing coordinates and the requested output differs from MAX4 there. The same network can equal MAX4 on a neighborhood of every training input; unique-max training gradients remain the winning coordinate vector.
+- A secondary `(7,5)` construction gives joint arbitrary output and gradient for every unseen query and every requested output.
+
+The full joint `(6,3)` theorem remains open. Minimality refers to global MAX4 representation at the minimum hidden depth, not to the minimum architecture of each interpolant's own realized function.
+
+**Package status:** independent build and exact type/axiom verification passed on VCA-CPU, allocation `49518384`. All exported declarations use only `propext`, `Classical.choice`, and `Quot.sound`. `Verification/BUILD.txt`, `Verification/CLAIMS.txt`, and `Verification/SOURCE_SHA256SUMS` record the commands, claims, and source identity. `PROVENANCE.md` records the extraction and dependency versions.
+
+The article's MAX2 warm-up is separately checked in the original development's `MaxTwoWidthSeparation.lean`; its proof is not yet included in this standalone package.
+
+All verification runs on allocated VCA-CPU compute nodes. GitHub Actions must remain disabled; this repository contains no Actions workflow. No public release or LessWrong publication has been made.

@@ -1,0 +1,78 @@
+@Max4Jets.oneHiddenWithAffineSkip_cannotRepresentMax4 : ∀ {width : ℕ} (net : Max4Jets.OneHiddenWithAffineSkip width),
+  ¬∀ (x : Max4Jets.Point4), Max4Jets.OneHiddenWithAffineSkip.eval net x = Max4Jets.max4 x
+Max4Jets.twoHidden_representsMax4_iff_widths : ∀ (firstWidth secondWidth : ℕ),
+  (∃ net, Max4Jets.RepresentsMax4 net) ↔ 6 ≤ firstWidth ∧ 3 ≤ secondWidth
+Max4Jets.thresholdCore42_eval : ∀ (lower : ℝ) (x : Max4Jets.Point4),
+  MaxCaterpillar.Network.eval (Max4Jets.thresholdCore42 lower) x =
+    max (MaxCaterpillar.relu (x 0 - x 1) + MaxCaterpillar.relu (x 1 - lower))
+        (MaxCaterpillar.relu (x 2 - x 3) + MaxCaterpillar.relu (x 3 - lower)) +
+      lower
+Max4Jets.thresholdCore42_eq_max4_of_lowerBounds : ∀ (lower : ℝ) (x : Max4Jets.Point4),
+  lower ≤ x 1 → lower ≤ x 3 → MaxCaterpillar.Network.eval (Max4Jets.thresholdCore42 lower) x = Max4Jets.max4 x
+Max4Jets.thresholdCore42_fails_below : ∀ (lower : ℝ),
+  (MaxCaterpillar.Network.eval (Max4Jets.thresholdCore42 lower) fun x => lower - 1) ≠ Max4Jets.max4 fun x => lower - 1
+Max4Jets.everyFiniteRestriction_fits42_butNotGlobally : ∀ (sample : Finset Max4Jets.Point4),
+  ∃ lower net,
+    net = Max4Jets.thresholdCore42 lower ∧
+      Max4Jets.FitsMax4On sample net ∧
+        (MaxCaterpillar.Network.eval net fun x => lower - 1) ≠ Max4Jets.max4 fun x => lower - 1
+Max4Jets.finiteData_arbitraryOffSampleOutput63 : ∀ (sample : Finset Max4Jets.Point4),
+  ∀ query ∉ sample,
+    ∀ (output : ℝ), ∃ net, Max4Jets.FitsMax4On sample net ∧ MaxCaterpillar.Network.eval net query = output
+Max4Jets.finiteData_atMostTwoMaximizers_arbitraryJet63 : ∀ (sample : Finset Max4Jets.Point4),
+  ∀ query ∉ sample,
+    Max4Jets.HasAtMostTwoMaximizers query →
+      ∀ (output : ℝ),
+        output ≠ Max4Jets.max4 query →
+          ∀ (gradient : Max4Jets.Point4),
+            ∃ net,
+              Max4Jets.FitsMax4On sample net ∧
+                MaxCaterpillar.Network.eval net query = output ∧
+                  HasFDerivAt (MaxCaterpillar.Network.eval net) (Max4Jets.inputGradientCLM gradient) query
+Max4Jets.finiteData_atMostTwoMaximizers_arbitraryJetPreservingSampleGerms63 : ∀ (sample : Finset Max4Jets.Point4),
+  ∀ query ∉ sample,
+    Max4Jets.HasAtMostTwoMaximizers query →
+      ∀ (output : ℝ),
+        output ≠ Max4Jets.max4 query →
+          ∀ (gradient : Max4Jets.Point4),
+            ∃ net,
+              Max4Jets.FitsMax4On sample net ∧
+                (∀ x ∈ sample, MaxCaterpillar.Network.eval net =ᶠ[nhds x] Max4Jets.max4) ∧
+                  MaxCaterpillar.Network.eval net query = output ∧
+                    HasFDerivAt (MaxCaterpillar.Network.eval net) (Max4Jets.inputGradientCLM gradient) query
+Max4Jets.finiteData_atMostTwoMaximizers_arbitraryGradient63 : ∀ (sample : Finset Max4Jets.Point4),
+  ∀ query ∉ sample,
+    Max4Jets.HasAtMostTwoMaximizers query →
+      ∀ (gradient : Max4Jets.Point4),
+        ∃ net,
+          Max4Jets.FitsMax4On sample net ∧
+            HasFDerivAt (MaxCaterpillar.Network.eval net) (Max4Jets.inputGradientCLM gradient) query
+Max4Jets.sampleGerm_hasTargetGradient63 : ∀ (net : Max4Jets.TwoHiddenNetwork 6 3) (x : Max4Jets.Point4),
+  MaxCaterpillar.Network.eval net =ᶠ[nhds x] Max4Jets.max4 →
+    MaxCaterpillar.FiniteSampleFiber.HasUniqueMaximum x →
+      ∃ i,
+        (∀ (j : Fin 4), j ≠ i → x j < x i) ∧
+          HasFDerivAt (MaxCaterpillar.Network.eval net) (Max4Jets.inputGradientCLM (Max4Jets.standardBasisGradient i)) x
+Max4Jets.finiteData_arbitraryOffSampleJet75 : ∀ (sample : Finset Max4Jets.Point4),
+  ∀ query ∉ sample,
+    ∀ (output : ℝ) (gradient : Max4Jets.Point4),
+      ∃ net,
+        Max4Jets.FitsMax4On sample net ∧
+          (∀ᶠ (x : MaxCaterpillar.Point 4) in nhds query,
+              MaxCaterpillar.Network.eval net x = Max4Jets.affineJet query gradient output x) ∧
+            MaxCaterpillar.Network.eval net query = output ∧
+              HasFDerivAt (MaxCaterpillar.Network.eval net) (Max4Jets.inputGradientCLM gradient) query
+'Max4Jets.oneHiddenWithAffineSkip_cannotRepresentMax4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Max4Jets.twoHidden_representsMax4_iff_widths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Max4Jets.thresholdCore42_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Max4Jets.thresholdCore42_eq_max4_of_lowerBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Max4Jets.thresholdCore42_fails_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Max4Jets.everyFiniteRestriction_fits42_butNotGlobally' depends on axioms: [propext, Quot.sound, Classical.choice]
+'Max4Jets.finiteData_arbitraryOffSampleOutput63' depends on axioms: [propext, Quot.sound, Classical.choice]
+'Max4Jets.finiteData_atMostTwoMaximizers_arbitraryJet63' depends on axioms: [propext, Quot.sound, Classical.choice]
+'Max4Jets.finiteData_atMostTwoMaximizers_arbitraryJetPreservingSampleGerms63' depends on axioms: [propext,
+ Quot.sound,
+ Classical.choice]
+'Max4Jets.finiteData_atMostTwoMaximizers_arbitraryGradient63' depends on axioms: [propext, Quot.sound, Classical.choice]
+'Max4Jets.sampleGerm_hasTargetGradient63' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Max4Jets.finiteData_arbitraryOffSampleJet75' depends on axioms: [propext, Quot.sound, Classical.choice]
