@@ -69,6 +69,20 @@ Within this chart, two points realize the same function exactly when they have t
 
 At these widths, \(\mathcal F_{\mathrm{MAX}_4}=\varnothing\), while every finite empirical fiber is nonempty. The limit \(L\to-\infty\) approaches MAX4 as a function; it is not a finite parameter point in that empty fiber.
 
+## One output-weight line inside the `(6,3)` fiber
+
+At a query \(z\notin S\) with at least two maximizing coordinates, the symmetric construction gives an especially concrete picture. Fix any desired query gradient \(g\). Choose the hidden parameters once, and vary only the third output weight:
+\[
+w_3(o)=\bigl(1,1,o-\mathrm{MAX}_4(z)-1\bigr),\qquad o\in\mathbb R.
+\]
+This is a literal affine line in physical parameter space. Every member fits the same arbitrary finite MAX4 sample and preserves the full MAX4 germ at every unique-winner sample. Throughout the line,
+\[
+F_o(z)=o,\qquad \nabla F_o(z)=g.
+\]
+The mechanism is the last second-hidden-layer feature: it vanishes near each sample and equals one near the query. Changing its output coefficient changes the query's height without changing its slope. The line remains inside the empirical fiber while passing through different function fibers. This describes one subset, not the whole empirical fiber or its component count.
+
+The affine-parameter identity and arbitrary tied-query theorem are checked upstream in `GeneralQuadSymmetricOutputLine.lean` and `GeneralQuadSymmetricOutputLinePermutation.lean`; receipt `GeneralQuadSymmetricOutputLine.receipt.txt` has SHA-256 `448105f41886f539ee9ee877a4c2bb79d162570d7c1081a52589e17f5978034f`. These two new sources are not yet vendored into the standalone package. This line statement is for tied queries; it does not settle the unique-max, correct-output, arbitrary-gradient case.
+
 ## Connectivity can change when observations become finite
 
 There is a small explicit example. In the biased shallow width-two model, the two neuron orderings of \(\sigma(x)+\sigma(-x)=|x|\) belong to different connected components of the global function fiber. A global representation needs both incoming slopes nonzero; exchanging their signs would cross a forbidden zero slope.

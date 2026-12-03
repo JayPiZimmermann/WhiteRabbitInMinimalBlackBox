@@ -1533,55 +1533,55 @@ L 1018.688492 162.825469
 " style="fill:none;stroke:#000000;stroke-linecap:square;stroke-linejoin:miter;stroke-width:0.8;"/>
    </g>
    <g id="patch_19">
-    <path d="M 623.885859 201.549621
-Q 610.504822 208.056373 598.33034 213.976418
+    <path d="M 623.463583 201.560432
+Q 610.294148 208.055343 598.327978 213.956828
 " style="fill:none;stroke:#f08a24;stroke-linecap:round;stroke-width:1.2;"/>
-    <path d="M 603.025796 214.028291
-L 598.33034 213.976418
-L 601.189112 210.251177
+    <path d="M 603.023651 213.982515
+L 598.327978 213.956828
+L 601.165931 210.215702
 " style="fill:none;stroke:#f08a24;stroke-linecap:round;stroke-width:1.2;"/>
    </g>
    <g id="text_29">
-    <!-- $q&gt;0$ sample snapshot: $P=U$ -->
+    <!-- $q&gt;0$ sample snapshot: $P=a$ -->
     <g style="fill:#f08a24;" transform="translate(563.878892 196.471814)">
      <text>
-      <tspan style="font-family:DejaVu Sans;font-size:10.5px;font-style:oblique;font-weight:oblique;" x="0 125.851318 145.072266" y="-0.640625">qPU</tspan>
+      <tspan style="font-family:DejaVu Sans;font-size:10.5px;font-style:oblique;font-weight:oblique;" x="0 125.851318 145.072266" y="-0.640625">qPa</tspan>
       <tspan style="font-family:DejaVu Sans;font-size:10.5px;font-style:book;font-weight:book;" x="8.710693 19.554199 26.234619 29.572266 35.042725 41.477051 51.705322 58.370361 61.287598 67.747559 71.085205 76.555664 83.210449 89.644775 96.309814 101.780273 108.435059 114.859131 118.976074 122.513672 134.22876" y="-0.640625">&gt;0 sample snapshot: =</tspan>
      </text>
     </g>
    </g>
    <g id="patch_20">
-    <path d="M 773.892928 175.665228
-Q 775.032342 179.304022 775.770844 181.662476
+    <path d="M 807.28571 175.757304
+Q 807.177625 179.301906 807.110431 181.50549
 " style="fill:none;stroke:#d94a5a;stroke-linecap:round;stroke-width:1.2;"/>
-    <path d="M 776.519839 177.026853
-L 775.770844 181.662476
-L 772.511742 178.281906
+    <path d="M 809.337466 177.371447
+L 807.110431 181.50549
+L 805.139417 177.243436
 " style="fill:none;stroke:#d94a5a;stroke-linecap:round;stroke-width:1.2;"/>
    </g>
    <g id="text_30">
-    <!-- tied query: $P=T+1$ -->
-    <g style="fill:#d94a5a;" transform="translate(718.102892 169.554738)">
+    <!-- tied query: $u=v=2.5$, $P=5$ -->
+    <g style="fill:#d94a5a;" transform="translate(733.222892 169.554738)">
      <text>
-      <tspan style="font-family:DejaVu Sans;font-size:10.5px;font-style:book;font-weight:book;" x="0 4.116943 7.03418 13.494141 20.15918 23.496826 30.161865 36.81665 43.276611 47.593506 53.807373 57.344971 69.060059 88.363037 99.206543" y="-0.640625">tied query: =+1</tspan>
-      <tspan style="font-family:DejaVu Sans;font-size:10.5px;font-style:oblique;font-weight:oblique;" x="60.682617 79.903564" y="-0.640625">PT</tspan>
+      <tspan style="font-family:DejaVu Sans;font-size:10.5px;font-style:book;font-weight:book;" x="0 4.116943 7.03418 13.494141 20.15918 23.496826 30.161865 36.81665 43.276611 47.593506 53.807373 57.344971 69.383057 88.486084 99.32959 106.01001 109.347656 116.028076 119.365723 131.080811 141.924316" y="-0.640625">tied query: ==2.5, =5</tspan>
+      <tspan style="font-family:DejaVu Sans;font-size:10.5px;font-style:oblique;font-weight:oblique;" x="60.682617 80.226562 122.703369" y="-0.640625">uvP</tspan>
      </text>
     </g>
    </g>
    <g id="patch_21">
-    <path d="M 960.028609 207.328637
-Q 970.273741 211.041431 979.257506 214.297111
+    <path d="M 959.945985 207.326491
+Q 970.231695 211.041258 979.255539 214.300292
 " style="fill:none;stroke:#2868ac;stroke-linecap:round;stroke-width:1.2;"/>
-    <path d="M 976.239847 211.118789
-L 979.257506 214.297111
-L 974.904252 214.804245
+    <path d="M 976.234402 211.125274
+L 979.255539 214.300292
+L 974.902843 214.812191
 " style="fill:none;stroke:#2868ac;stroke-linecap:round;stroke-width:1.2;"/>
    </g>
    <g id="text_31">
-    <!-- $q&lt;0$ sample snapshot: $P=T$ -->
-    <g style="fill:#2868ac;" transform="translate(868.807292 202.589331)">
+    <!-- $q&lt;0$ sample snapshot: $P=b$ -->
+    <g style="fill:#2868ac;" transform="translate(868.513292 202.589331)">
      <text>
-      <tspan style="font-family:DejaVu Sans;font-size:9.8px;font-style:oblique;font-weight:oblique;" x="0 116.861938 134.709961" y="-0.40625">qPT</tspan>
+      <tspan style="font-family:DejaVu Sans;font-size:9.8px;font-style:oblique;font-weight:oblique;" x="0 116.861938 134.709961" y="-0.40625">qPb</tspan>
       <tspan style="font-family:DejaVu Sans;font-size:9.8px;font-style:book;font-weight:book;" x="8.088501 18.157471 24.360718 27.459961 32.539673 38.514404 48.012085 54.20105 56.909912 62.908447 66.00769 71.087402 77.266846 83.241577 89.430542 94.510254 100.689697 106.654907 110.477783 113.762695 124.640991" y="-0.40625">&lt;0 sample snapshot: =</tspan>
      </text>
     </g>
@@ -1591,46 +1591,45 @@ L 974.904252 214.804245
     <text style="fill:#f08a24;font-family:DejaVu Sans;font-size:9.6px;font-stretch:normal;font-style:normal;font-weight:bold;" transform="translate(535.458992 324.939676)">second ramp saturated</text>
    </g>
    <g id="text_33">
-    <text style="fill:#2a9d8f;font-family:DejaVu Sans;font-size:9.6px;font-stretch:normal;font-style:normal;font-weight:bold;" transform="translate(787.601492 314.189776)">0110</text>
-    <text style="fill:#2a9d8f;font-family:DejaVu Sans;font-size:9.6px;font-stretch:normal;font-style:normal;font-weight:bold;" transform="translate(750.401492 324.939676)">two ramp interiors</text>
+    <text style="fill:#2a9d8f;font-family:DejaVu Sans;font-size:9.6px;font-stretch:normal;font-style:normal;font-weight:bold;" transform="translate(793.649492 314.189776)">1010</text>
+    <text style="fill:#2a9d8f;font-family:DejaVu Sans;font-size:9.6px;font-stretch:normal;font-style:normal;font-weight:bold;" transform="translate(756.449492 324.939676)">two ramp interiors</text>
    </g>
    <g id="text_34">
     <text style="fill:#2868ac;font-family:DejaVu Sans;font-size:9.6px;font-stretch:normal;font-style:normal;font-weight:bold;" transform="translate(970.855892 314.189776)">1100</text>
     <text style="fill:#2868ac;font-family:DejaVu Sans;font-size:9.6px;font-stretch:normal;font-style:normal;font-weight:bold;" transform="translate(929.178392 324.939676)">first ramp saturated</text>
    </g>
    <g id="text_35">
-    <!-- three selected strict modes in lamp order $(r_1,r_2,r_3,r_4)$; unshaded transitions are unused -->
+    <!-- selected snapshots in feature order $(\sigma(u),\sigma(u-b),\sigma(v),\sigma(v-a))$; transitions unused -->
     <g style="fill:#667281;" transform="translate(563.878892 335.339455)">
      <text>
-      <tspan style="font-family:DejaVu Sans;font-size:8.7px;font-style:book;font-weight:book;" x="0 3.430786 8.97644 12.573853 17.957153 23.340454 26.121826 30.680542 36.063843 38.494873 43.878174 48.688965 52.119751 57.503052 63.057251 65.838623 70.397339 73.828125 77.425537 79.856567 84.667358 88.098145 90.879517 99.403076 104.75647 110.310669 115.69397 120.252686 123.034058 125.465088 131.010742 133.792114 136.223145 141.585083 150.108643 155.662842 158.444214 163.797607 167.39502 172.949219 178.33252 181.929932 184.711304 195.865417 208.091919 220.31842 232.544922 235.958618 238.906616 241.687988 247.233643 252.779297 257.338013 262.883667 268.245605 273.799805 279.183105 284.737305 287.518677 290.949463 294.546875 299.908813 305.454468 310.013184 312.444214 315.875 318.30603 323.659424 329.205078 333.763794 336.545166 341.907104 345.504517 350.887817 353.669189 359.214844 364.760498 370.306152 374.864868 380.248169" y="-0.15625">three selected strict modes in lamp order (,,,); unshaded transitions are unused</tspan>
-      <tspan style="font-family:DejaVu Sans;font-size:8.7px;font-style:oblique;font-weight:oblique;" x="188.125 200.351501 212.578003 224.804504" y="-0.15625">rrrr</tspan>
-      <tspan style="font-family:DejaVu Sans;font-size:6.09px;font-style:book;font-weight:book;" x="191.722412 203.948914 216.175415 228.401917" y="1.3203125">1234</tspan>
+      <tspan style="font-family:DejaVu Sans;font-size:8.3px;font-style:book;font-weight:book;" x="0 4.298218 9.373901 11.666016 16.741699 21.277588 24.512329 29.588013 34.824829 37.447266 41.745483 46.974243 52.029785 57.266602 61.564819 66.793579 71.841064 75.075806 79.374023 81.99646 84.288574 89.517334 92.139771 95.044189 100.119873 105.175415 108.410156 113.638916 117.030762 122.106445 124.728882 129.776367 133.168213 138.405029 143.480713 146.872559 149.494995 157.942383 166.389771 169.608398 179.066895 189.121582 202.878296 206.096924 215.55542 223.656372 226.875 236.333496 246.041748 259.617188 262.835815 266.054443 268.833984 271.456421 274.691162 278.083008 283.13855 288.36731 292.665527 294.957642 298.192383 300.484497 305.531982 310.760742 315.05896 317.681396 322.910156 328.138916 333.367676 337.665894 342.741577" y="-0.921875">selected snapshots in feature order ((),(−),(),(−)); transitions unused</tspan>
+      <tspan style="font-family:DejaVu Sans;font-size:8.3px;font-style:oblique;font-weight:oblique;" x="152.713623 161.161011 173.838135 182.285522 197.641479 210.32666 218.774048 231.104736 239.552124 254.561646" y="-0.921875">σuσubσvσva</tspan>
      </text>
     </g>
    </g>
    <g id="text_36">
-    <!-- $R_T(y)$ -->
+    <!-- $R_b(u)$ -->
     <g style="fill:#2868ac;" transform="translate(820.314092 254.588227)">
      <text>
-      <tspan style="font-family:DejaVu Sans;font-size:10.4px;font-style:oblique;font-weight:oblique;" x="0 15.966132" y="-0.40625">Ry</tspan>
-      <tspan style="font-family:DejaVu Sans;font-size:7.28px;font-style:oblique;font-weight:oblique;" x="7.208801" y="1.234375">T</tspan>
-      <tspan style="font-family:DejaVu Sans;font-size:10.4px;font-style:book;font-weight:book;" x="11.918463 22.106024" y="-0.40625">()</tspan>
+      <tspan style="font-family:DejaVu Sans;font-size:10.4px;font-style:oblique;font-weight:oblique;" x="0 16.139893" y="-0.40625">Ru</tspan>
+      <tspan style="font-family:DejaVu Sans;font-size:7.28px;font-style:oblique;font-weight:oblique;" x="7.208801" y="1.234375">b</tspan>
+      <tspan style="font-family:DejaVu Sans;font-size:10.4px;font-style:book;font-weight:book;" x="12.092224 22.715454" y="-0.40625">()</tspan>
      </text>
     </g>
    </g>
    <g id="text_37">
-    <!-- $R_U(T+h-y)$ -->
+    <!-- $R_a(v)$ -->
     <g style="fill:#f08a24;" transform="translate(828.176492 275.08191)">
      <text>
-      <tspan style="font-family:DejaVu Sans;font-size:10.4px;font-style:oblique;font-weight:oblique;" x="0 16.845575 35.918756 55.230035" y="-0.40625">RThy</tspan>
-      <tspan style="font-family:DejaVu Sans;font-size:7.28px;font-style:oblique;font-weight:oblique;" x="7.208801" y="1.234375">U</tspan>
-      <tspan style="font-family:DejaVu Sans;font-size:10.4px;font-style:book;font-weight:book;" x="12.797906 25.20434 44.515619 61.369928" y="-0.40625">(+−)</tspan>
+      <tspan style="font-family:DejaVu Sans;font-size:10.4px;font-style:oblique;font-weight:oblique;" x="0 15.980316" y="-0.40625">Rv</tspan>
+      <tspan style="font-family:DejaVu Sans;font-size:7.28px;font-style:oblique;font-weight:oblique;" x="7.208801" y="1.234375">a</tspan>
+      <tspan style="font-family:DejaVu Sans;font-size:10.4px;font-style:book;font-weight:book;" x="11.932648 22.120209" y="-0.40625">()</tspan>
      </text>
     </g>
    </g>
    <g id="text_38">
     <!-- $P$ -->
-    <g style="fill:#18212b;" transform="translate(802.170092 181.789772)">
+    <g style="fill:#18212b;" transform="translate(814.266092 181.789772)">
      <text>
       <tspan style="font-family:DejaVu Sans;font-size:11px;font-style:oblique;font-weight:oblique;" x="0" y="-0.984375">P</tspan>
      </text>
@@ -1670,7 +1669,7 @@ z
 " id="mee480a33a4" style="stroke:#ffffff;stroke-width:1.3;"/>
     </defs>
     <g clip-path="url(#pd97e244cfa)">
-     <use style="fill:#d94a5a;stroke:#ffffff;stroke-width:1.3;" x="776.768492" xlink:href="#mee480a33a4" y="184.848531"/>
+     <use style="fill:#d94a5a;stroke:#ffffff;stroke-width:1.3;" x="807.008492" xlink:href="#mee480a33a4" y="184.848531"/>
     </g>
    </g>
    <g id="PathCollection_8">
@@ -1847,11 +1846,11 @@ L 1018.688492 397.257469
      </g>
     </g>
     <g id="text_47">
-     <!-- route $y=T/2-Mq(x)$ -->
-     <g transform="translate(725.752992 509.043594)">
+     <!-- route $u$  (with $u+v=5$ in this tied-query slice) -->
+     <g transform="translate(652.382992 509.043594)">
       <text>
-       <tspan style="font-family:DejaVu Sans;font-size:11.5px;font-style:book;font-weight:book;" x="0 4.728027 11.763916 19.05249 23.561523 30.636719 43.338379 62.239258 65.73877 75.295898 104.394043 115.686279" y="-0.890625">route =/2−()</tspan>
-       <tspan style="font-family:DejaVu Sans;font-size:11.5px;font-style:oblique;font-weight:oblique;" x="34.292236 55.2146 87.172119 97.094238 108.880615" y="-0.890625">yTMqx</tspan>
+       <tspan style="font-family:DejaVu Sans;font-size:11.5px;font-style:book;font-weight:book;" x="0 4.728027 11.763916 19.05249 23.561523 30.636719 41.580811 45.236328 48.891846 53.378418 62.783936 65.979004 70.488037 77.776611 90.961182 111.883545 123.759766 131.076416 134.731934 137.927002 145.215576 148.871094 153.380127 160.668701 163.86377 169.855225 173.510742 178.019775 181.214844 188.290039 195.589844 199.739502 207.039307 214.327881 221.403076 226.131104 232.936768 236.592285 242.58374 245.778809 248.973877 255.296631 262.371826" y="-0.875">route   (with +=5 in this tied-query slice)</tspan>
+       <tspan style="font-family:DejaVu Sans;font-size:11.5px;font-style:oblique;font-weight:oblique;" x="34.292236 81.432129 102.837402" y="-0.875">uuv</tspan>
       </text>
      </g>
     </g>
@@ -1992,20 +1991,20 @@ z
 " id="m82cf6747d5" style="stroke:#ffffff;stroke-width:1.2;"/>
     </defs>
     <g clip-path="url(#pf2bfe69200)">
-     <use style="fill:#d94a5a;stroke:#ffffff;stroke-width:1.2;" x="776.768492" xlink:href="#m82cf6747d5" y="409.024326"/>
+     <use style="fill:#d94a5a;stroke:#ffffff;stroke-width:1.2;" x="807.008492" xlink:href="#m82cf6747d5" y="409.024326"/>
     </g>
    </g>
   </g>
   <g id="patch_30">
-   <path d="M 559.645292 145.718269
-L 1012.035692 145.718269
-Q 1027.558892 145.718269 1027.558892 136.847869
+   <path d="M 559.645292 156.489469
+L 1012.035692 156.489469
+Q 1027.558892 156.489469 1027.558892 147.619069
 L 1027.558892 106.435069
 Q 1027.558892 97.564669 1012.035692 97.564669
 L 559.645292 97.564669
 Q 544.122092 97.564669 544.122092 106.435069
-L 544.122092 136.847869
-Q 544.122092 145.718269 559.645292 145.718269
+L 544.122092 147.619069
+Q 544.122092 156.489469 559.645292 156.489469
 z
 " style="fill:#f7f9fb;stroke:#dce3ea;stroke-linejoin:miter;stroke-width:1.4;"/>
   </g>
@@ -2029,30 +2028,40 @@ z
    <text style="fill:#667281;font-family:DejaVu Sans;font-size:14.5px;font-stretch:normal;font-style:normal;font-weight:normal;text-anchor:middle;" transform="rotate(-0, 514.184492, 50.877762)" x="514.184492" y="50.877762">Geometry routes finitely many samples to safe outer modes while the unseen query remains in the central mode.</text>
   </g>
   <g id="text_55">
-   <text style="fill:#18212b;font-family:DejaVu Sans;font-size:16px;font-stretch:normal;font-style:normal;font-weight:normal;text-anchor:middle;" transform="rotate(-0, 785.840492, 88.040469)" x="785.840492" y="88.040469">B. The checked capped-ramp router</text>
+   <text style="fill:#18212b;font-family:DejaVu Sans;font-size:16px;font-stretch:normal;font-style:normal;font-weight:normal;text-anchor:middle;" transform="rotate(-0, 785.840492, 88.040469)" x="785.840492" y="88.040469">B. The checked symmetric capped-ramp router</text>
   </g>
   <g id="text_56">
-   <!-- $d=x_1-x_2$,  $q=Cd+p$,  $y=T/2-Mq$,  $R_a(t)=\sigma(t)-\sigma(t-a)$ -->
-   <g style="fill:#18212b;" transform="translate(617.861492 117.806869)">
+   <!-- $a=x_1-L$, $b=x_2-L$, $h=1+g\!\cdot\!(x-z)-((x_1+x_2)/2-\mathrm{MAX}_4(z))$ -->
+   <g style="fill:#18212b;" transform="translate(634.577492 116.099669)">
     <text>
-     <tspan style="font-family:DejaVu Sans;font-size:11.4px;font-style:oblique;font-weight:oblique;" x="0 21.183716 47.245428 70.191235 91.374951 99.317456 120.501172 138.568982 159.263928 190.870007 200.684277 218.752087 236.273663 259.134747 270.781903 293.642987 305.290143 323.713422" y="-0.640625">dxxqCdpyTMqRtσtσta</tspan>
-     <tspan style="font-family:DejaVu Sans;font-size:11.4px;font-style:book;font-weight:book;" x="9.436584 35.498297 59.343884 62.959668 66.575452 79.62782 108.754041 127.721631 131.337415 134.953198 147.516797 166.212231 169.669629 179.122876 207.904736 211.52052 215.136304 231.835858 240.733685 247.387616 266.344098 275.241925 281.895856 300.852338 311.96629 330.683942" y="-0.640625">=−,  =+,  =/2−,  ()=()−(−)</tspan>
-     <tspan style="font-family:DejaVu Sans;font-size:7.98px;font-style:book;font-weight:book;" x="27.915405 53.977118" y="1.1640625">12</tspan>
-     <tspan style="font-family:DejaVu Sans;font-size:7.98px;font-style:oblique;font-weight:oblique;" x="226.655713" y="1.1640625">a</tspan>
+     <tspan style="font-family:DejaVu Sans;font-size:9.8px;font-style:oblique;font-weight:oblique;" x="0 17.943237 40.297473 51.927966 70.085437 92.439673 104.070166 140.389868 154.115025 171.85355 200.351353 222.705589 288.253416" y="-0.40625">axLbxLhgxzxxz</tspan>
+     <tspan style="font-family:DejaVu Sans;font-size:9.8px;font-style:book;font-weight:book;" x="7.874268 30.228503 45.72948 48.828723 60.016467 82.370703 97.87168 100.970923 112.149146 122.218115 130.320898 146.895391 150.311192 161.78458 176.971348 182.674717 192.743687 196.54752 212.636619 233.091319 236.895152 239.805064 247.907847 257.976817 266.389048 273.058848 284.449583 293.371214 297.175047" y="-0.40625">=−, =−, =1+⋅(−)−((+)/2−MAX())</tspan>
+     <tspan style="font-family:DejaVu Sans;font-size:6.86px;font-style:book;font-weight:book;" x="23.713257 75.855457 206.121372 228.475608 279.833872" y="1.234375">12124</tspan>
     </text>
    </g>
   </g>
   <g id="text_57">
-   <!-- $P=R_T(y)+R_U(T+h-y)$,  $G=\sigma(y-T)+\sigma(T+h-y-U)$,  gate $=\sigma(1-G)$ -->
-   <g style="fill:#667281;" transform="translate(594.792992 134.032969)">
+   <!-- $q=C(x_1-x_2)+p$, $Q=Mq$, $u=(b+h)/2-Q$, $v=(a+h)/2+Q$, $R_c(t)=\sigma(t)-\sigma(t-c)$ -->
+   <g style="fill:#18212b;" transform="translate(599.927492 129.846369)">
     <text>
-     <tspan style="font-family:DejaVu Sans;font-size:10.5px;font-style:oblique;font-weight:oblique;" x="0 19.220947 35.403491 58.602954 75.675537 94.978516 114.522461 134.845703 155.871338 166.622559 185.725586 209.125 219.876221 239.179199 258.723145 277.826172 339.523926 369.844727" y="-0.640625">PRyRThyGσyTσThyUσG</tspan>
-     <tspan style="font-family:DejaVu Sans;font-size:10.5px;font-style:book;font-weight:book;" x="8.377441 31.307056 41.617358 47.759448 71.579102 84.13501 103.678955 120.736328 124.832764 128.17041 131.508057 145.027832 162.526123 174.88208 192.139404 198.281494 215.779785 228.335693 247.879639 266.982666 285.511475 289.60791 292.945557 296.283203 299.62085 306.285889 312.720215 316.837158 323.297119 328.68042 346.178711 350.275146 359.001221 377.981201" y="-0.640625">=()+(+−),  =(−)+(+−−),  gate =(1−)</tspan>
-     <tspan style="font-family:DejaVu Sans;font-size:7.35px;font-style:oblique;font-weight:oblique;" x="26.516602 65.898608" y="1.1640625">TU</tspan>
+     <tspan style="font-family:DejaVu Sans;font-size:9.1px;font-style:oblique;font-weight:oblique;" x="0 16.99353 26.924988 47.836444 72.307898 83.901282 102.284949 110.157935 121.751318 142.295935 159.289465 188.339026 201.322546 221.483984 238.277014 267.326575 280.310095 293.968335 312.307446 321.650769 339.98988 349.333203 364.112317" y="-0.15625">qCxxpQMqubhQvahQRtσtσtc</tspan>
+     <tspan style="font-family:DejaVu Sans;font-size:9.1px;font-style:book;font-weight:book;" x="7.570007 23.36499 38.412921 57.546606 62.884375 78.100134 81.000708 92.861426 115.950171 118.850745 129.312415 138.735938 149.865942 165.072791 168.632788 171.332129 178.915503 195.521399 198.421973 208.500464 217.923987 228.853491 244.060339 247.620337 250.319678 257.903052 274.508948 277.409521 290.408337 297.546155 302.883923 318.090771 325.228589 330.566357 345.773206 354.688794 369.129285" y="-0.15625">=(−)+, =, =(+)/2−, =(+)/2+, ()=()−(−)</tspan>
+     <tspan style="font-family:DejaVu Sans;font-size:6.37px;font-style:book;font-weight:book;" x="32.325134 53.236591" y="1.3203125">12</tspan>
+     <tspan style="font-family:DejaVu Sans;font-size:6.37px;font-style:oblique;font-weight:oblique;" x="286.650366" y="1.3203125">c</tspan>
     </text>
    </g>
   </g>
   <g id="text_58">
+   <!-- $P=R_b(u)+R_a(v)$, $G=\sigma(u-b)+\sigma(v-a)$, gate $=\sigma(1-G)$ -->
+   <g style="fill:#667281;" transform="translate(647.268492 143.978069)">
+    <text>
+     <tspan style="font-family:DejaVu Sans;font-size:9.8px;font-style:oblique;font-weight:oblique;" x="0 17.848022 33.032104 54.983887 70.018005 85.790344 105.314148 115.297424 133.445374 155.406677 165.389954 183.128479 236.158386 264.313416" y="-0.40625">PRuRvGσubσvaσG</tspan>
+     <tspan style="font-family:DejaVu Sans;font-size:9.8px;font-style:book;font-weight:book;" x="7.779053 29.228271 39.211548 44.914917 66.214172 75.788025 79.591858 82.691101 95.245178 111.493591 123.376404 139.634338 145.337708 161.586121 173.059509 189.10321 192.907043 196.006287 199.10553 205.294495 211.269226 215.092102 221.090637 226.089417 242.33783 246.141663 254.244446 271.868713" y="-0.40625">=()+(), =(−)+(−), gate =(1−)</tspan>
+     <tspan style="font-family:DejaVu Sans;font-size:6.86px;font-style:oblique;font-weight:oblique;" x="24.622559 61.758423" y="1.234375">ba</tspan>
+    </text>
+   </g>
+  </g>
+  <g id="text_59">
    <!-- At $z$, the $+1$ in $h$ gives a strict margin, so the second hidden layer passes the affine first-pair signal locally. -->
    <g style="fill:#18212b;" transform="translate(518.240492 542.567469)">
     <text>
@@ -2061,8 +2070,8 @@ z
     </text>
    </g>
   </g>
-  <g id="text_59">
-   <text style="fill:#667281;font-family:DejaVu Sans;font-size:10.5px;font-stretch:normal;font-style:normal;font-weight:normal;text-anchor:middle;" transform="rotate(-0, 519.728492, 590.234812)" x="519.728492" y="590.234812">Scalar/2D schematic of the checked asymmetric core — the shaded slab is not the whole activation cell, the complete 4D network, or a half-space separator.</text>
+  <g id="text_60">
+   <text style="fill:#667281;font-family:DejaVu Sans;font-size:10.5px;font-stretch:normal;font-style:normal;font-weight:normal;text-anchor:middle;" transform="rotate(-0, 519.728492, 590.234812)" x="519.728492" y="590.234812">Scalar/2D schematic of the checked symmetric core — the shaded slab is not the whole activation cell, the complete 4D network, or a half-space separator.</text>
   </g>
  </g>
  <defs>

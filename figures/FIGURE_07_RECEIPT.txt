@@ -7,11 +7,11 @@ Status: deterministic explanatory schematic of a Lean-checked construction
 Standalone files and SHA-256
 ----------------------------
 
-ada569b8ec3e19c617e763a5a0a012be7437455f84dc2cf8ae851627c393df18  src/capped_ramp_geometry.py
-f9f3d6efc8b4465d57c702212d056bda909e85a09892bcf3fbe9f1cecd96c461  CAPTION_07.txt
-d32e3557aa01cf8641dbbad5e1f627423526f687b89e7cdb8db94aecf0e58288  07_capped_ramp_geometry.svg
-0ba5d678528ef1cfdc40f0121b45323512e608a4e04eaa1323d3624f06956c6e  07_capped_ramp_geometry.pdf
-7a2d16af15acd0d467dcb4a2aad2598351e0fbb4bf9a5066918f4240f2cbbb7e  07_capped_ramp_geometry.png
+cf32d794958b9baac970f8ebc24ad3a283e9718794e1ebae59d008c732310dbe  src/capped_ramp_geometry.py
+ad6b45b5677c76630c59905ba9ea7c6c32d491120add9f40c86039f72bc48718  CAPTION_07.txt
+6b2f8135d99f848a39b0eee19cfad4d45edef15fa8117c4ff5818434d3e83f42  07_capped_ramp_geometry.svg
+ccbf56b616cadf235a7cc8da0c47b3059012663db681e97985760471d6bac02c  07_capped_ramp_geometry.pdf
+55043bf2b3f6ac9bd64009e9e6fbb3f9ff0cf8e8f65e60386027580a261b5829  07_capped_ramp_geometry.png
 
 Render verification
 -------------------
@@ -26,33 +26,52 @@ Render verification
 Mathematical backing and exact plotted specialization
 -----------------------------------------------------
 
-The checked three-mode scalar interface is
+The checked symmetric scalar interface is
 
-  P = R_T(y) + R_U(T+h-y),
-  G = sigma(y-T) + sigma(T+h-y-U),
-  R_a(t) = sigma(t) - sigma(t-a).
+  a = x_1-L,
+  b = x_2-L,
+  h = 1 + g dot (x-z) - ((x_1+x_2)/2 - MAX4(z)),
+  q = C(x_1-x_2)+p,
+  Q = Mq,
+  u = (b+h)/2-Q,
+  v = (a+h)/2+Q,
+  R_c(t) = sigma(t)-sigma(t-c),
+  P = R_b(u)+R_a(v),
+  G = sigma(u-b)+sigma(v-a).
 
 The plot specializes the tied query to
 
-  T = U = 4,  d = 0,  h = 1,  y = T/2 = 2.
+  a = b = 4,  h = 1,  Q = 0,  u = v = 2.5.
 
-Thus the central query signal is P=T+1=5, strictly above both outer carrier
-levels P=T=U=4.  The words 0011, 0110, and 1100 are selected strict sample/
-query snapshots, not an exhaustive activation-word list.  The unshaded
-transition regions are not used by the construction.
+Thus u+v=5 and the central query signal is P=5, strictly above both outer
+carrier levels P=a=b=4.  In the exact physical first-hidden-layer feature
+order
 
-Upstream checked source:
+  (sigma(u), sigma(u-b), sigma(v), sigma(v-a)),
 
-04bed77474da480849ba2cb9d41a97ea480db75039badc99423928df0078f698  GeneralQuadRawJointRampNormalForm.lean
+the words 0011, 1010, and 1100 are selected strict sample/query snapshots,
+not an exhaustive activation-word list.  The unshaded transition regions are
+not used by the construction.
 
-Upstream universal sample-germ receipt:
+Upstream checked sources and receipts
+-------------------------------------
 
-eb0d79d9af1f7e574fb64978b99bc1f615c58802bf0ab29041807d777404d0ed  GENERAL_QUAD_RAW_JOINT_UNIVERSAL_SAMPLE_GERMS_RECEIPT.md
+bb5a4516d6757b931c818e9c5a910a570c84bdc0179959e2acee3bcf6cc5e1b1  GeneralQuadSymmetricCappedRampCore.lean
+43af8be4e3c390aaef02e0a26c7f37e30efa900db1d57ccfa77b7dfb2ebb0886  GeneralQuadSymmetricCappedRampCore.olean
+194a854ed7b5b9e39137b78c088d46abb6b5e02fbe24cd18b32403fc970b520c  GeneralQuadSymmetricJoint63.lean
+afbf810f9a67f60a4d0ff37336c3385c72ad4f518cb017d6d0d680954d830eb6  GeneralQuadSymmetricJoint63.olean
+dfb81742a90c54805f3f93e41476274d534ea007caf60f2ab9da95567cf90e03  GeneralQuadSymmetricJoint63.receipt.txt
+1cf40da7e3c98e34ce528684464d5caf745a9720030f2598ac48ed276174783b  GeneralQuadSymmetricUniversalSampleGerms.lean
+ff5cec0e70682d830413d6da2bc8ec73bc938ee21277a8f8d691abab70dbced0  GeneralQuadSymmetricUniversalSampleGerms.olean
+bd44897527604b01b7ffaf6c2d00b9c76f7f45e7401ec0646bddfc47ac938ad7  GeneralQuadSymmetricUniversalSampleGerms.receipt.txt
+
+The receipts report only standard Lean axioms.
 
 Scope boundary
 --------------
 
 Panel A is a two-dimensional schematic of finite affine avoidance.  Panel B
 is a scalar normal-form plot.  The figure is not the complete four-dimensional
-network, a plot of its parameter fiber, a claim of half-space separation, or
-an assertion that the shaded slab is the whole central activation cell.
+network, a plot of its parameter fiber, a claim of half-space separation, an
+assertion that the shaded slab is the whole central activation cell, or a
+claim that the three selected activation words exhaust the scalar trajectory.

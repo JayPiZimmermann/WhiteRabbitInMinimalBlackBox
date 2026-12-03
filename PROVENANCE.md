@@ -25,49 +25,68 @@ core `ActiveHatSampleGermsCore.lean` (SHA-256
 and the unified pair-dominance proof `ActiveHatSampleGermsUnified.lean`
 (SHA-256
 `668de8434e216476bdb469f2555bf868c6e6c53db7b65cc3756104d05738daac`).
-The earlier duplicated unique/double-maximum headline proof
-`ActiveHatSampleGerms.lean` is now included solely because the checked
-universal unique-sample-germ wrapper imports its unique-query theorem and
-derivative helper. The split Core/Unified pair remains the primary public
-dependency for the stronger all-sample-germ result on the at-most-two query
-stratum.
-
-The universal finite-value joint-jet theorem is vendored through
-`GeneralQuadRawJointUniversalWrongOutput.lean` (upstream SHA-256
-`f256830834d5997915765901ca3fd9a1ff040dbc4d25da55750a91f0b187fa8c`).
-It removes every hypothesis on the number of maximizing query coordinates
-while retaining the necessary checked condition that the prescribed query
-output differs from `MAX4`. It guarantees exact sampled values, not complete
-sample-germ preservation at tied sampled inputs. The raw construction,
-permutation wrapper, and signed probe have upstream SHA-256 values
-`489f43557a119469695febc1edc4ee445ccbb4b01b42645122574de13ecdcb32`,
-`743930424564f087126538b9c280e5c07315305f327a8fe086929ebad1ba733e`,
+The split Core/Unified pair remains the primary public dependency for the
+stronger all-sample-germ result on the at-most-two query stratum.  The
+universal theorem's unique-query branch instead uses the smaller
+`UniqueActiveHatMinimalAlgebra.lean` and `UniqueActiveHatMinimalFull.lean`
+proofs, with SHA-256 values
+`db916fd96938a7d24c6f39e8941db91fdbc98e73c055a8a3272024051c16f85d`
 and
-`469e24dab32e585b5452f70ce2f31958fa4f18d2add893b2b670adb38ecdade0`.
-Their package-local SHA-256 values are respectively
-`ff48904c801318bec27a6d2e7c2f920fe7067628d7209329e0d4962c1cd4f4fd`,
-`a81b9fb7d925dc33fbdc2c4ee23acf466754a9465d4206d9a741e332340d70b`,
-`2df1bb07c886764dcd27f5001ee5417ab0d46c7148b3379443972d8464dd07d0`,
-and, for the universal wrapper,
-`2ba8cb78de9a3318e772bfac53795d62ded998b180575599a78663187c96ed47`.
+`b08fdb7ef2a6c3b88174241efe18874f4c8c1e98b0bea0982829a7208d587407`.
+Their VCA-CPU checkpoint receipt has SHA-256
+`66d56e880d4c1f589ca9717e1b2ced7e04b4ea675806dc1d51265a4173b5ba8b`.
+The older duplicated `ActiveHatSampleGerms.lean` proof is no longer in the
+standalone dependency closure.  A stale source-draft sentence in the minimal
+algebra file is left byte-identical; this provenance record and the receipt
+give its checked status.
+
+The universal finite-value joint-jet theorem is a direct projection of the
+stronger symmetric affine-germ theorem described below.  It removes every
+hypothesis on the number of maximizing query coordinates while retaining the
+necessary checked condition that the prescribed query output differs from
+`MAX4`.  The earlier raw universal and permutation wrappers are therefore no
+longer in the standalone closure.  Their underlying raw construction and
+signed probe remain dependencies of the normal-form and Gaussian results.
+They have upstream SHA-256 values
+`489f43557a119469695febc1edc4ee445ccbb4b01b42645122574de13ecdcb32`
+and
+`469e24dab32e585b5452f70ce2f31958fa4f18d2add893b2b670adb38ecdade0`,
+and package-local SHA-256 values
+`ff48904c801318bec27a6d2e7c2f920fe7067628d7209329e0d4962c1cd4f4fd`
+and
+`2df1bb07c886764dcd27f5001ee5417ab0d46c7148b3379443972d8464dd07d0`.
 The only package-local changes replace stale draft-status docstrings with the
 status established by the dependency-aware VCA-CPU replays; theorem and proof
 text is unchanged.
 
-`GeneralQuadRawJointUniversalSampleGerms.lean` (SHA-256
-`a129d54adfdefde934631092ff652b987a88844abab1be5694176a934e4e9912`)
-strengthens the universal wrong-output theorem at the sample points. For an
-arbitrary finite sample, including tied inputs, it preserves the complete
-`MAX4` germ and hence the correct standard-basis derivative at every sampled
-input with a unique maximizer. It makes no germ or derivative assertion at
-tied sampled inputs. The selected-pair source and permutation wrapper have
-upstream SHA-256 values
-`f1daae2131c3d3e276a65a634b5ac7ae48b1993e39ae057617766f67d08d97ac`
+`GeneralQuadSymmetricUniversalSampleGerms.lean` (SHA-256
+`1cf40da7e3c98e34ce528684464d5caf745a9720030f2598ac48ed276174783b`)
+strengthens the universal wrong-output theorem at both the query and sample
+points.  For an arbitrary finite sample, including tied inputs, it preserves
+the complete `MAX4` germ and hence the correct standard-basis derivative at
+every sampled input with a unique maximizer.  It simultaneously realizes the
+complete prescribed affine germ at the omitted query.  It makes no germ or
+derivative assertion at tied sampled inputs.
+
+The tied-query construction is a swap-symmetric capped-ramp proof.  Its
+compiler, core, physical `(6,3)` consumer, local branch elimination, strict
+route, sample assembler, and permutation wrapper have SHA-256 values
+`ba170cb1b0d1f1de5cc3ef302c40c5a9cadc8597d686ca6ef762637103852870`,
+`bb5a4516d6757b931c818e9c5a910a570c84bdc0179959e2acee3bcf6cc5e1b1`,
+`194a854ed7b5b9e39137b78c088d46abb6b5e02fbe24cd18b32403fc970b520c`,
+`052fd13030dfe52715f464281c1bb9d556b7268ccc1ba167cddf0b0adf84051f`,
+`f557f70adb6d9952802530578c0eb6d71f1419f75d282b57b9ab79985f794fef`,
+`7d34bfdd897cead6f5cfe85252239c535914c6cfbfc0fd66e0db137b61797894`,
 and
-`0536b5e311a213682ec8f19895c490225f14ae69605d510c9e0ff0c8b1bbdcea`.
-The former is vendored byte-identically; the latter has package-local SHA-256
-`44cc1f680d306b449682b671e9c9c79d737e07ac1c6f7dfd80794212a3579333`
-after the same comment-only checked-status repair used above.
+`bdb6770e8d36abb8d398174a08039c52b8701ef501fdf65943bbc0407929be92`.
+The checked core/consumer receipt has SHA-256
+`dfb81742a90c54805f3f93e41476274d534ea007caf60f2ab9da95567cf90e03`;
+the universal receipt has SHA-256
+`bd44897527604b01b7ffaf6c2d00b9c76f7f45e7401ec0646bddfc47ac938ad7`.
+All ten replacement sources are vendored byte-identically.  This removes the
+five older active-hat/raw sample-germ modules and two raw universal wrapper
+modules from the standalone closure; the shared raw joint construction
+remains because the normal-form and Gaussian results still use it.
 
 The checked construction explanation is completed by
 `GeneralQuadRawJointRampNormalForm.lean` (SHA-256

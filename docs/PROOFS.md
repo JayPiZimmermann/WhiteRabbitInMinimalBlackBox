@@ -92,15 +92,15 @@ That is the complete calculation. The construction uses exactly the two spare ne
 
 Every sampled MAX4 germ is preserved, including its nonsmooth behavior at tied samples. At unique-winner samples, the gradient is the correct \(e_j\). The division by \(c\) leaves the correct-output unique-query case open.
 
-This simplified proof is checked upstream in `UniqueActiveHatMinimalFull.lean`; its receipt is `research/unique_activehat_simplification_20261203/CHECKPOINT_RECEIPT.md`. The standalone package currently retains the earlier, more general pair-dominance proof as well.
+This simplified proof is checked in `UniqueActiveHatMinimalFull.lean` and included in the standalone package. The earlier pair-dominance construction remains available for the separate sample-germ path and Gaussian refinements.
 
 ## Completing the theorem at tied queries
 
-At a tied maximum, rearrange the first four first-hidden-layer neurons into two capped ramps. On the finite sample, one ramp is saturated and the other is zero, recovering the correct pairwise maximum. Near the query, both ramps are linear, and their sum becomes the prescribed affine function. Their overflow switches off the third second-hidden-layer neuron on the sample and leaves it constant near the query. The [explicit capped-ramp proof](TIED_QUERY_CONSTRUCTION.md) gives all six first-hidden-layer features and all three second-hidden-layer features.
+At a tied maximum, rearrange four first-hidden-layer neurons into two capped ramps. On the finite sample, one ramp is saturated and the other is zero, recovering the correct pairwise maximum. Near the query, both ramps are linear: their opposite routing terms cancel, leaving the chosen affine function. Their overflow switches off the third second-hidden-layer neuron on the sample and leaves it constant near the query. The two outer routes are related by swapping the coordinate pair, so only one needs a calculation. The [explicit capped-ramp proof](TIED_QUERY_CONSTRUCTION.md) gives all six first-hidden-layer features and all three second-hidden-layer features.
 
 This construction permits any output and gradient at a tied query, including the correct output. It preserves MAX4 locally at every unique-winner training input; arbitrary tied training inputs are still fitted in value. Combining it with the affine-hat construction at unique maxima gives the main theorem with no query tie condition. Choosing \(o=f(z)+1\) gives arbitrary-gradient freedom at every omitted query. Only the unique-max query with correct output and arbitrary gradient remains open.
 
-The main interpolation proof ends here. Gaussian error bounds and paths inside the parameter fiber are separate refinements; exact prescribed loss is not needed for this theorem.
+The main interpolation proof ends here. Its checked symmetric version is `exists_same63_symmetric_universal_full_query_and_unique_sample_germs` in `GeneralQuadSymmetricUniversalSampleGerms.lean`. Gaussian error bounds and paths inside the parameter fiber are separate refinements; exact prescribed loss is not needed for this theorem.
 
 ## A parameter path preserving all sample germs
 

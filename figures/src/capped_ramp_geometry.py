@@ -210,66 +210,66 @@ def draw_geometry(ax):
 
 
 def draw_ramps(ax, gate_ax):
-    # Exact illustrative specialization of the checked scalar normal form.
-    T = 4.0
-    d = 0.0
-    U = T + d
+    # Exact tied-query specialization of the checked symmetric normal form.
+    a = 4.0
+    b = 4.0
     h = 1.0
-    y = np.linspace(-1.7, 6.0, 900)
-    v = T + h - y
+    u = np.linspace(-1.7, 6.0, 900)
+    uv_sum = (a + b) / 2.0 + h
+    v = uv_sum - u
 
-    first = capped_ramp(T, y)
-    second = capped_ramp(U, v)
+    first = capped_ramp(b, u)
+    second = capped_ramp(a, v)
     pair = first + second
-    overflow = relu(y - T) + relu(v - U)
+    overflow = relu(u - b) + relu(v - a)
     correction_gate = relu(1.0 - overflow)
 
-    left_safe = h - d - 1.0
-    right_safe = T + 1.0
-    query_left = max(0.0, h - d)
-    query_right = min(T, T + h)
+    left_safe = uv_sum - a - 1.0
+    right_safe = b + 1.0
+    query_left = max(0.0, uv_sum - a)
+    query_right = min(b, uv_sum)
 
     for axis in (ax, gate_ax):
-        axis.axvspan(y.min(), left_safe, color=ORANGE, alpha=0.11, zorder=0)
+        axis.axvspan(u.min(), left_safe, color=ORANGE, alpha=0.11, zorder=0)
         axis.axvspan(query_left, query_right, color=TEAL, alpha=0.13, zorder=0)
-        axis.axvspan(right_safe, y.max(), color=BLUE, alpha=0.11, zorder=0)
+        axis.axvspan(right_safe, u.max(), color=BLUE, alpha=0.11, zorder=0)
         axis.grid(color=GRID, linewidth=0.8, alpha=0.75)
         axis.tick_params(colors=MUTED)
 
-    ax.plot(y, first, color=BLUE, linewidth=2.0, label=r"$R_T(y)$")
-    ax.plot(y, second, color=ORANGE, linewidth=2.0, label=r"$R_U(T+h-y)$")
-    ax.plot(y, pair, color=INK, linewidth=3.2, label=r"$P$: sum of the two ramps")
+    ax.plot(u, first, color=BLUE, linewidth=2.0)
+    ax.plot(u, second, color=ORANGE, linewidth=2.0)
+    ax.plot(u, pair, color=INK, linewidth=3.2)
 
-    left_y = -1.0
-    query_y = T / 2.0
-    right_y = 5.4
-    left_pair = np.interp(left_y, y, pair)
-    query_pair = np.interp(query_y, y, pair)
-    right_pair = np.interp(right_y, y, pair)
+    left_u = -1.0
+    query_u = uv_sum / 2.0
+    right_u = 5.4
+    left_pair = np.interp(left_u, u, pair)
+    query_pair = np.interp(query_u, u, pair)
+    right_pair = np.interp(right_u, u, pair)
 
-    ax.scatter([left_y], [left_pair], marker="o", s=90, color=ORANGE, edgecolor="white", linewidth=1.3, zorder=5)
-    ax.scatter([query_y], [query_pair], marker="*", s=220, color=RED, edgecolor="white", linewidth=1.3, zorder=5)
-    ax.scatter([right_y], [right_pair], marker="o", s=90, color=BLUE, edgecolor="white", linewidth=1.3, zorder=5)
+    ax.scatter([left_u], [left_pair], marker="o", s=90, color=ORANGE, edgecolor="white", linewidth=1.3, zorder=5)
+    ax.scatter([query_u], [query_pair], marker="*", s=220, color=RED, edgecolor="white", linewidth=1.3, zorder=5)
+    ax.scatter([right_u], [right_pair], marker="o", s=90, color=BLUE, edgecolor="white", linewidth=1.3, zorder=5)
 
     ax.annotate(
-        r"$q>0$ sample snapshot: $P=U$",
-        xy=(left_y, left_pair),
+        r"$q>0$ sample snapshot: $P=a$",
+        xy=(left_u, left_pair),
         xytext=(-1.52, 4.62),
         fontsize=10.5,
         color=ORANGE,
         arrowprops=dict(arrowstyle="->", color=ORANGE, linewidth=1.2),
     )
     ax.annotate(
-        r"tied query: $P=T+1$",
-        xy=(query_y, query_pair),
-        xytext=(1.03, 5.50),
+        r"tied query: $u=v=2.5$, $P=5$",
+        xy=(query_u, query_pair),
+        xytext=(1.28, 5.50),
         fontsize=10.5,
         color=RED,
         arrowprops=dict(arrowstyle="->", color=RED, linewidth=1.2),
     )
     ax.annotate(
-        r"$q<0$ sample snapshot: $P=T$",
-        xy=(right_y, right_pair),
+        r"$q<0$ sample snapshot: $P=b$",
+        xy=(right_u, right_pair),
         xytext=(5.86, 4.42),
         fontsize=9.8,
         color=BLUE,
@@ -278,34 +278,34 @@ def draw_ramps(ax, gate_ax):
     )
 
     ax.text(-0.95, 0.42, "0011\nsecond ramp saturated", color=ORANGE, fontsize=9.6, fontweight="bold", ha="center")
-    ax.text(2.40, 0.42, "0110\ntwo ramp interiors", color=TEAL, fontsize=9.6, fontweight="bold", ha="center")
+    ax.text(2.50, 0.42, "1010\ntwo ramp interiors", color=TEAL, fontsize=9.6, fontweight="bold", ha="center")
     ax.text(5.43, 0.42, "1100\nfirst ramp saturated", color=BLUE, fontsize=9.6, fontweight="bold", ha="center")
     ax.text(
         -1.52,
         0.08,
-        r"three selected strict modes in lamp order $(r_1,r_2,r_3,r_4)$; unshaded transitions are unused",
+        r"selected snapshots in feature order $(\sigma(u),\sigma(u-b),\sigma(v),\sigma(v-a))$; transitions unused",
         color=MUTED,
-        fontsize=8.7,
+        fontsize=8.3,
     )
-    ax.set_xlim(y.min(), y.max())
-    ax.text(2.72, 2.72, r"$R_T(y)$", color=BLUE, fontsize=10.4, fontweight="bold")
-    ax.text(2.85, 2.05, r"$R_U(T+h-y)$", color=ORANGE, fontsize=10.4, fontweight="bold")
-    ax.text(2.42, 5.10, r"$P$", color=INK, fontsize=11, fontweight="bold")
+    ax.set_xlim(u.min(), u.max())
+    ax.text(2.72, 2.72, r"$R_b(u)$", color=BLUE, fontsize=10.4, fontweight="bold")
+    ax.text(2.85, 2.05, r"$R_a(v)$", color=ORANGE, fontsize=10.4, fontweight="bold")
+    ax.text(2.62, 5.10, r"$P$", color=INK, fontsize=11, fontweight="bold")
     ax.set_ylim(-0.08, 5.72)
     ax.set_ylabel("ramp output", fontsize=12)
     ax.set_xticklabels([])
 
-    gate_ax.plot(y, correction_gate, color=PURPLE, linewidth=3.0)
+    gate_ax.plot(u, correction_gate, color=PURPLE, linewidth=3.0)
     gate_ax.axhline(0, color=INK, linewidth=0.8)
-    gate_ax.scatter([left_y, right_y], [0, 0], s=65, color=[ORANGE, BLUE], edgecolor="white", linewidth=1.2, zorder=5)
-    gate_ax.scatter([query_y], [1], marker="*", s=150, color=RED, edgecolor="white", linewidth=1.2, zorder=5)
+    gate_ax.scatter([left_u, right_u], [0, 0], s=65, color=[ORANGE, BLUE], edgecolor="white", linewidth=1.2, zorder=5)
+    gate_ax.scatter([query_u], [1], marker="*", s=150, color=RED, edgecolor="white", linewidth=1.2, zorder=5)
     gate_ax.text(-1.45, 0.18, r"samples: $G\geq1$, gate $=0$", fontsize=10.2, color=INK)
     gate_ax.text(0.43, 0.71, r"query: $G=0$, gate $=1$", fontsize=10.2, color=PURPLE, fontweight="bold")
-    gate_ax.set_xlim(y.min(), y.max())
+    gate_ax.set_xlim(u.min(), u.max())
     gate_ax.set_ylim(-0.08, 1.18)
     gate_ax.set_yticks([0, 1])
     gate_ax.set_ylabel(r"$\sigma(1-G)$", fontsize=12)
-    gate_ax.set_xlabel(r"route $y=T/2-Mq(x)$", fontsize=11.5)
+    gate_ax.set_xlabel(r"route $u$  (with $u+v=5$ in this tied-query slice)", fontsize=11.5)
 
 
 def main():
@@ -339,29 +339,38 @@ def main():
     fig.text(
         0.745,
         0.855,
-        "B. The checked capped-ramp router",
+        "B. The checked symmetric capped-ramp router",
         ha="center",
         va="center",
         fontsize=16,
         color=INK,
     )
-    rounded_box(fig, (0.535, 0.765), 0.42, 0.060, "#F7F9FB", GRID, linewidth=1.4, radius=0.014)
+    rounded_box(fig, (0.535, 0.748), 0.42, 0.077, "#F7F9FB", GRID, linewidth=1.4, radius=0.014)
     fig.text(
         0.745,
-        0.806,
-        r"$d=x_1-x_2$,  $q=Cd+p$,  $y=T/2-Mq$,  $R_a(t)=\sigma(t)-\sigma(t-a)$",
+        0.808,
+        r"$a=x_1-L$, $b=x_2-L$, $h=1+g\!\cdot\!(x-z)-((x_1+x_2)/2-\mathrm{MAX}_4(z))$",
         ha="center",
         va="center",
-        fontsize=11.4,
+        fontsize=9.8,
         color=INK,
     )
     fig.text(
         0.745,
-        0.780,
-        r"$P=R_T(y)+R_U(T+h-y)$,  $G=\sigma(y-T)+\sigma(T+h-y-U)$,  gate $=\sigma(1-G)$",
+        0.786,
+        r"$q=C(x_1-x_2)+p$, $Q=Mq$, $u=(b+h)/2-Q$, $v=(a+h)/2+Q$, $R_c(t)=\sigma(t)-\sigma(t-c)$",
         ha="center",
         va="center",
-        fontsize=10.5,
+        fontsize=9.1,
+        color=INK,
+    )
+    fig.text(
+        0.745,
+        0.764,
+        r"$P=R_b(u)+R_a(v)$, $G=\sigma(u-b)+\sigma(v-a)$, gate $=\sigma(1-G)$",
+        ha="center",
+        va="center",
+        fontsize=9.8,
         color=MUTED,
     )
 
@@ -379,7 +388,7 @@ def main():
     fig.text(
         0.505,
         0.060,
-        "Scalar/2D schematic of the checked asymmetric core — the shaded slab is not the whole activation cell, the complete 4D network, or a half-space separator.",
+        "Scalar/2D schematic of the checked symmetric core — the shaded slab is not the whole activation cell, the complete 4D network, or a half-space separator.",
         ha="center",
         va="center",
         fontsize=10.5,

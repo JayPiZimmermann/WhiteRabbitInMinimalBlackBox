@@ -77,6 +77,26 @@ Max4Jets.sampleGerm_hasTargetGradient63 : ∀ (net : Max4Jets.TwoHiddenNetwork 6
       ∃ i,
         (∀ (j : Fin 4), j ≠ i → x j < x i) ∧
           HasFDerivAt (MaxCaterpillar.Network.eval net) (Max4Jets.inputGradientCLM (Max4Jets.standardBasisGradient i)) x
+Max4Jets.finiteData_arbitraryOffSampleWrongOutputAffineGerm63_preservingUniqueSampleDerivatives : ∀
+  (sample : Finset Max4Jets.Point4),
+  ∀ query ∉ sample,
+    ∀ (output : ℝ),
+      output ≠ Max4Jets.max4 query →
+        ∀ (gradient : Max4Jets.Point4),
+          ∃ net,
+            Max4Jets.FitsMax4On sample net ∧
+              (∀ x ∈ sample,
+                  MaxCaterpillar.FiniteSampleFiber.HasUniqueMaximum x →
+                    MaxCaterpillar.Network.eval net =ᶠ[nhds x] Max4Jets.max4) ∧
+                (∀ x ∈ sample,
+                    MaxCaterpillar.FiniteSampleFiber.HasUniqueMaximum x →
+                      ∃ i,
+                        (∀ (j : Fin 4), j ≠ i → x j < x i) ∧
+                          HasFDerivAt (MaxCaterpillar.Network.eval net)
+                            (Max4Jets.inputGradientCLM (Max4Jets.standardBasisGradient i)) x) ∧
+                  MaxCaterpillar.Network.eval net =ᶠ[nhds query] Max4Jets.affineJet query gradient output ∧
+                    MaxCaterpillar.Network.eval net query = output ∧
+                      HasFDerivAt (MaxCaterpillar.Network.eval net) (Max4Jets.inputGradientCLM gradient) query
 Max4Jets.finiteData_arbitraryOffSampleWrongOutputJet63_preservingUniqueSampleDerivatives : ∀
   (sample : Finset Max4Jets.Point4),
   ∀ query ∉ sample,
@@ -259,6 +279,9 @@ Max4Jets.TrueInputJetExample.zeroValueGradientFiber11_not_isClosed : ¬IsClosed
  Classical.choice]
 'Max4Jets.finiteData_atMostTwoMaximizers_arbitraryGradient63' depends on axioms: [propext, Quot.sound, Classical.choice]
 'Max4Jets.sampleGerm_hasTargetGradient63' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Max4Jets.finiteData_arbitraryOffSampleWrongOutputAffineGerm63_preservingUniqueSampleDerivatives' depends on axioms: [propext,
+ Quot.sound,
+ Classical.choice]
 'Max4Jets.finiteData_arbitraryOffSampleWrongOutputJet63_preservingUniqueSampleDerivatives' depends on axioms: [propext,
  Quot.sound,
  Classical.choice]

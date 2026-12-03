@@ -2,7 +2,7 @@
 
 ## An unseen affine patch
 
-A ReLU network partitions input space into regions where its output is affine. The construction keeps the appropriate MAX4 plane near every unique-winner training point, while making a different plane active near the omitted query:
+A ReLU network partitions input space into regions where its output is affine. The construction keeps the appropriate MAX4 plane near every unique-winner training point, while making a different affine rule hold near the omitted query:
 \[
 F(x)=o+g\cdot(x-z).
 \]
@@ -18,21 +18,29 @@ For a unique-max query, the base `(4,2)` network is already a plane locally. The
 
 Write the ramp features in the order used in the [explicit construction](TIED_QUERY_CONSTRUCTION.md). Their signed sum and overflow are
 \[
-P=-r_1+r_2+r_3-r_4,\qquad G=r_1+r_4.
+P=r_1-r_2+r_3-r_4,\qquad G=r_2+r_4.
 \]
 The proof uses these three strict activation patterns:
 
 | Location | Active ramp neurons | Their job |
 |---|---|---|
 | A sample routed to the second coordinate | `1100` | Recover \(x_2-L\) |
-| Near the query | `0110` | Pass the chosen affine signal |
+| Near the query | `1010` | Pass the chosen affine signal |
 | A sample routed to the first coordinate | `0011` | Recover \(x_1-L\) |
 
-The two endpoint neurons also control \(G\): it exceeds one at the samples and is zero near the query. The last neuron in the second hidden layer, \(\sigma(1-G)\), therefore disables the output correction on the sample and enables it near the query. The other two neurons compare \(P\) with the second coordinate pair. A strict one-unit margin makes the affine query signal win that comparison locally.
+The two overflow neurons also control \(G\): it exceeds one at the samples and is zero near the query. The last neuron in the second hidden layer, \(\sigma(1-G)\), therefore disables the output correction on the sample and enables it near the query. The other two neurons compare \(P\) with the second coordinate pair. A strict one-unit margin makes the affine query signal win that comparison locally.
+
+Another way to see the cancellation is to watch the two ramp inputs:
+\[
+u=\frac{b+h}{2}-Q,\qquad v=\frac{a+h}{2}+Q.
+\]
+The routing variable \(Q\) moves them in opposite directions. At the samples it drives one ramp to its cap and the other to zero. Near the query both ramps are linear, so their sum forgets \(Q\) entirely. The affine function \(h\) sets the slope that remains. The desired output height is then adjusted by the overflow-controlled neuron.
+
+The network's output is affine on a neighborhood of the query even when some internal neurons change activation there. In particular, the second pair's MAX crease cancels in \((P-B)+B=P\). It is therefore more accurate to picture an affine output patch than to insist that every hidden gate is frozen throughout it.
 
 These are three snapshots used by the proof, not an exhaustive list of activation regions. Intermediate patterns can occur. The routing projection is chosen to preserve the pair winner at every sample; merely missing the samples would not suffice.
 
-More observations may require a smaller margin and larger weights, while the number of neurons stays fixed. The labels retain their MAX4 structure, so this is not arbitrary-label memorization. Correct training gradients preserve local affine regions around the observed points; they do not determine the affine region at the unseen query.
+More observations may require a smaller margin and larger weights, while the number of neurons stays fixed. The labels retain their MAX4 structure, so this is not arbitrary-label memorization. The construction preserves the correct local affine rule around every unique-winner training point; those observed rules do not determine the affine rule at the unseen query.
 
 ## The support-function picture
 
