@@ -53,13 +53,13 @@ Now put the saved neurons back. Inside the globally minimal \((6,3)\) architectu
 
 The hiding place is an affine projection \(\ell\) with \(\ell(z)=0\) and \(|\ell(s)|\ge1\) for every sample. Choose a direction perpendicular to none of the finitely many vectors \(s-z\), then rescale. The saved two first-hidden-layer neurons and one second-hidden-layer neuron turn that projection into the correction.
 
-**The checked result:** for any finite MAX₄-labelled sample \(S\), any \(z\notin S\) with at most two maximizing coordinates, any real \(o\ne f(z)\), and any vector \(g\in\mathbb R^4\), some biased \((6,3)\) network satisfies
+**The checked result:** for any finite MAX₄-labelled sample \(S\), any \(z\notin S\), any real \(o\ne f(z)\), and any vector \(g\in\mathbb R^4\), some biased \((6,3)\) network satisfies
 \[
 F|_S=f|_S,\qquad F(z)=o,\qquad \nabla F(z)=g.
 \]
-Sample locations are unrestricted; their labels are MAX₄. We can even require \(F=f\) on a neighborhood of every training input. Thus training gradients remain \(e_i\) at unique winners, while the unseen gradient is ours to choose. Allowing three or four maximizing coordinates at the query, or prescribing \(o=f(z)\) with an arbitrary gradient, remains open at these widths.
+Sample locations are unrestricted; their labels are MAX₄. There is now no tie condition on the query: tied maxima are handled by a [signed rearrangement of the first hidden layer](TIED_QUERY_CONSTRUCTION.md). At tied queries we can also prescribe the correct output together with any gradient. The remaining case is a unique maximum with the correct output and an arbitrary gradient.
 
-There is a further dial: while keeping all those requirements, we can choose the standard-Gaussian mean squared error to be **any positive number**. Correct training values, correct training gradients, and a specified unseen output and gradient still leave population error undetermined. Zero is excluded because the prescribed unseen output is wrong.
+For queries with at most two maximizing coordinates, a stronger result keeps \(F=f\) on a neighborhood of every training input and lets us choose the standard-Gaussian mean squared error to be **any positive number**. Training gradients remain \(e_i\) at unique winners, while the unseen output and gradient stay fixed. All these risks occur in one path component of the constrained parameter fiber. Extending this Gaussian statement to three- and four-way query ties remains open. Zero is excluded because the prescribed unseen output is wrong.
 
 Arbitrary finite value-and-gradient interpolation is already known; see [Czarnecki et al., Proposition 1](https://papers.neurips.cc/paper_files/paper/2017/file/758a06618c69880a6cee5314ee42d52f-Paper.pdf). The point here is how little architecture it takes, regardless of how many MAX-labelled samples we collect.
 

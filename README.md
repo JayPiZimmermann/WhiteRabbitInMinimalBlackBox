@@ -4,7 +4,7 @@ Companion to **A white rabbit in a minimal black box**: a short article and a se
 
 The article draft is [docs/ARTICLE.md](docs/ARTICLE.md). The [proof appendix](docs/PROOFS.md), [global minimality proof](docs/MINIMALITY_APPENDIX.md), [finite-width proof](docs/FINITE_MINIMALITY_APPENDIX.md), and [related-work comparison](docs/RELATED_WORK.md) provide the details. The declaration map is `docs/MINIMALITY_PROOF_MAP.txt`.
 
-The [fiber guide](docs/FIBERS.md) distinguishes parameter redundancy from off-sample functional freedom and records the relevant literature. The [geometric guide](docs/GEOMETRY.md) explains the two hidden layers using zonotopes and convex hulls; the [shallow comparison](docs/SHALLOW_COMPARISON.md) gives a four-kink obstruction at minimal shallow MAX2 width. The [figure gallery](figures/README.md) contains five article drafts with vector exports and reproducible sources. These guides explicitly identify newer upstream results not yet exported by this standalone package.
+The [fiber guide](docs/FIBERS.md) distinguishes parameter redundancy from off-sample functional freedom and records the relevant literature. The [geometric guide](docs/GEOMETRY.md) explains the two hidden layers using zonotopes and convex hulls; the [shallow comparison](docs/SHALLOW_COMPARISON.md) gives a four-kink obstruction at minimal shallow MAX2 width. The [figure gallery](figures/README.md) contains six article drafts with vector exports and reproducible sources. These guides explicitly identify newer upstream results not yet exported by this standalone package.
 
 The model has real weights and biases, two hidden ReLU layers, a scalar affine output, and no skip connections. A gradient is a classical Fréchet derivative, including at a query where MAX4 itself may be nondifferentiable.
 
@@ -15,8 +15,8 @@ The standalone Lean package checks the following results:
 - Global MAX4 representation at two hidden layers is possible exactly at widths `h1 ≥ 6`, `h2 ≥ 3`.
 - Fitting every finite MAX4-labelled dataset is possible exactly at widths `h1 ≥ 4`, `h2 ≥ 2`. The network may depend on the dataset. This does not mean arbitrary labels can be fitted.
 - At `(6,3)`, every finite MAX4-labelled dataset and every unseen query admit any prescribed output.
-- At `(6,3)`, joint arbitrary output and gradient are checked when the query has at most two maximizing coordinates and the requested output differs from MAX4 there. The same network can equal MAX4 on a neighborhood of every training input; unique-max training gradients remain the winning coordinate vector.
-- That joint construction is connected to a globally correct MAX4 network by a continuous raw-parameter path. Every intermediate network agrees with MAX4 near every sample. This establishes one such path, not connectedness of the entire fiber.
+- At `(6,3)`, every omitted query admits every output different from MAX4 and every input gradient, with no tie assumption on the query. The [signed construction](docs/TIED_QUERY_CONSTRUCTION.md) handles tied maxima. This general theorem requires only the sampled values.
+- When the query has at most two maximizing coordinates and the requested output differs from MAX4, the joint construction can equal MAX4 on a neighborhood of every training input; unique-max training gradients remain the winning coordinate vector. It is connected to a globally correct MAX4 network by a continuous raw-parameter path preserving these sample germs. This establishes one such path, not connectedness of the entire fiber.
 - A secondary `(7,5)` construction gives joint arbitrary output and gradient for every unseen query and every requested output.
 - Under standard Gaussian input, zero mean squared error is equivalent to global MAX4 equality, so it has the same `(6,3)` width frontier.
 - Every finite MAX4 sample has a `(4,2)` exact interpolant with arbitrarily small, strictly positive Gaussian mean squared error.
@@ -28,7 +28,7 @@ The standalone Lean package checks the following results:
 
 Newer upstream checks, documented in the fiber guide, show sample-dependent disconnection at `(4,2)`, persistence of the threshold chart under correct sampled gradients, and explicit obstructions to independently prescribed training gradients at fixed widths. These newer sources are not yet vendored into this package.
 
-The full joint `(6,3)` theorem remains open, as does arbitrary output at every preassigned unseen query within `(4,2)`. Global `(6,3)` minimality refers to MAX4 representation at the minimum hidden depth, not to the minimum architecture of each interpolant's own realized function. Finite `(4,2)` minimality refers to fitting every finite MAX4 restriction.
+The remaining single-query `(6,3)` joint-jet case is a unique maximum with the correct requested output and an arbitrary gradient. Arbitrary output at every preassigned unseen query within `(4,2)` is also open. Global `(6,3)` minimality refers to MAX4 representation at the minimum hidden depth, not to the minimum architecture of each interpolant's own realized function. Finite `(4,2)` minimality refers to fitting every finite MAX4 restriction.
 
 **Package status:** independent build and exact type/axiom verification passed on VCA-CPU, allocation `49518384`. All exported declarations use only `propext`, `Classical.choice`, and `Quot.sound`. `Verification/BUILD.txt`, `Verification/CLAIMS.txt`, and `Verification/SOURCE_SHA256SUMS` record the commands, claims, and source identity. `PROVENANCE.md` records the extraction and dependency versions.
 

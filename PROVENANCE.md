@@ -28,6 +28,28 @@ and the unified pair-dominance proof `ActiveHatSampleGermsUnified.lean`
 The earlier duplicated unique/double-maximum headline proof is not part of
 this package.
 
+The universal finite-value joint-jet theorem is vendored through
+`GeneralQuadRawJointUniversalWrongOutput.lean` (upstream SHA-256
+`f256830834d5997915765901ca3fd9a1ff040dbc4d25da55750a91f0b187fa8c`).
+It removes every hypothesis on the number of maximizing query coordinates
+while retaining the necessary checked condition that the prescribed query
+output differs from `MAX4`. It guarantees exact sampled values, not complete
+sample-germ preservation at tied sampled inputs. The raw construction,
+permutation wrapper, and signed probe have upstream SHA-256 values
+`489f43557a119469695febc1edc4ee445ccbb4b01b42645122574de13ecdcb32`,
+`743930424564f087126538b9c280e5c07315305f327a8fe086929ebad1ba733e`,
+and
+`469e24dab32e585b5452f70ce2f31958fa4f18d2add893b2b670adb38ecdade0`.
+Their package-local SHA-256 values are respectively
+`ff48904c801318bec27a6d2e7c2f920fe7067628d7209329e0d4962c1cd4f4fd`,
+`a81b9fb7d925dc33fbdc2c4ee23acf466754a9465d4206d9a741e332340d70b`,
+`2df1bb07c886764dcd27f5001ee5417ab0d46c7148b3379443972d8464dd07d0`,
+and, for the universal wrapper,
+`2ba8cb78de9a3318e772bfac53795d62ded998b180575599a78663187c96ed47`.
+The only package-local changes replace stale draft-status docstrings with the
+status established by the dependency-aware VCA-CPU replays; theorem and proof
+text is unchanged.
+
 An unused import of the finite-valued Lukasiewicz-network development was
 removed from `TwoHiddenJetReplacement.lean`. Consequently no `MaxNN` source
 tree is needed by the standalone closure.

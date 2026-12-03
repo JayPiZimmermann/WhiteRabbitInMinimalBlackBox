@@ -1,5 +1,6 @@
 import Max4Jets.FiniteData.Jets
 import research.finite_sample_fibers_20261202.ActiveHatSampleGermsUnified
+import research.finite_sample_fibers_20261202.GeneralQuadRawJointUniversalWrongOutput
 
 /-! # Same-architecture arbitrary jets on the at-most-two-maximizer stratum -/
 
@@ -29,6 +30,22 @@ theorem finiteData_atMostTwoMaximizers_arbitraryJet63
     MaxCaterpillar.FiniteSampleFiber.exists_same63_atMostTwoMaximizers_arbitrary_offsample_jet_activeHat
         sample query hquery hmax output houtput gradient
   exact ⟨net, hfit, hvalue, hderiv⟩
+
+/-- At every unsampled query, with no restriction on how many coordinates
+maximize `MAX4`, every output distinct from `MAX4(query)` and every input
+gradient occur in the finite-value fiber of the exact `(6,3)` architecture.
+The finite dataset is arbitrary. This theorem preserves the sampled values;
+unlike the following stratum-specific strengthening, it does not assert
+equality with the complete `MAX4` germ at tied sampled inputs. -/
+theorem finiteData_arbitraryOffSampleWrongOutputJet63
+    (sample : Finset Point4) (query : Point4) (hquery : query ∉ sample)
+    (output : Real) (houtput : output ≠ max4 query) (gradient : Point4) :
+    ∃ net : TwoHiddenNetwork 6 3,
+      FitsMax4On sample net ∧
+      net.eval query = output ∧
+      HasFDerivAt net.eval (inputGradientCLM gradient) query :=
+  MaxCaterpillar.FiniteSampleFiber.exists_same63_universal_arbitrary_offtarget_jet
+    sample query output gradient hquery houtput
 
 /-- Strong form used by the article: in addition to the arbitrary query value
 and gradient, the `(6,3)` network remains exactly `MAX4` on a neighborhood of

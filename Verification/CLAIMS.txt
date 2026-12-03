@@ -44,6 +44,15 @@ Max4Jets.finiteData_atMostTwoMaximizers_arbitraryJet63 : ∀ (sample : Finset Ma
               Max4Jets.FitsMax4On sample net ∧
                 MaxCaterpillar.Network.eval net query = output ∧
                   HasFDerivAt (MaxCaterpillar.Network.eval net) (Max4Jets.inputGradientCLM gradient) query
+Max4Jets.finiteData_arbitraryOffSampleWrongOutputJet63 : ∀ (sample : Finset Max4Jets.Point4),
+  ∀ query ∉ sample,
+    ∀ (output : ℝ),
+      output ≠ Max4Jets.max4 query →
+        ∀ (gradient : Max4Jets.Point4),
+          ∃ net,
+            Max4Jets.FitsMax4On sample net ∧
+              MaxCaterpillar.Network.eval net query = output ∧
+                HasFDerivAt (MaxCaterpillar.Network.eval net) (Max4Jets.inputGradientCLM gradient) query
 Max4Jets.finiteData_atMostTwoMaximizers_arbitraryJetPreservingSampleGerms63 : ∀ (sample : Finset Max4Jets.Point4),
   ∀ query ∉ sample,
     Max4Jets.HasAtMostTwoMaximizers query →
@@ -190,6 +199,7 @@ Max4Jets.TrueInputJetExample.zeroValueGradientFiber11_not_isClosed : ¬IsClosed
 'Max4Jets.everyFiniteRestriction_fits42_butNotGlobally' depends on axioms: [propext, Quot.sound, Classical.choice]
 'Max4Jets.finiteData_arbitraryOffSampleOutput63' depends on axioms: [propext, Quot.sound, Classical.choice]
 'Max4Jets.finiteData_atMostTwoMaximizers_arbitraryJet63' depends on axioms: [propext, Quot.sound, Classical.choice]
+'Max4Jets.finiteData_arbitraryOffSampleWrongOutputJet63' depends on axioms: [propext, Quot.sound, Classical.choice]
 'Max4Jets.finiteData_atMostTwoMaximizers_arbitraryJetPreservingSampleGerms63' depends on axioms: [propext,
  Quot.sound,
  Classical.choice]
