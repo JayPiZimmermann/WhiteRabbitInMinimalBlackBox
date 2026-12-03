@@ -2,6 +2,19 @@
   ¬∀ (x : Max4Jets.Point4), Max4Jets.OneHiddenWithAffineSkip.eval net x = Max4Jets.max4 x
 Max4Jets.twoHidden_representsMax4_iff_widths : ∀ (firstWidth secondWidth : ℕ),
   (∃ net, Max4Jets.RepresentsMax4 net) ↔ 6 ≤ firstWidth ∧ 3 ≤ secondWidth
+@Max4Jets.max2_finiteInterpolation_width_iff : ∀ {hiddenWidth : ℕ},
+  (∀ (sample : Finset Max4Jets.Point2),
+      ∃ net, ∀ x ∈ sample, MaxCaterpillar.FiniteSampleFiber.ShallowNetwork.eval net x = Max4Jets.max2 x) ↔
+    2 ≤ hiddenWidth
+@Max4Jets.max2_globalRepresentation_width_iff : ∀ {hiddenWidth : ℕ},
+  (∃ net,
+      ∀ (x : MaxCaterpillar.Point 2), MaxCaterpillar.FiniteSampleFiber.ShallowNetwork.eval net x = Max4Jets.max2 x) ↔
+    3 ≤ hiddenWidth
+Max4Jets.max2_finiteWidthTwo_globalWidthThree : (∀ (sample : Finset Max4Jets.Point2),
+    ∃ net, ∀ x ∈ sample, MaxCaterpillar.FiniteSampleFiber.ShallowNetwork.eval net x = Max4Jets.max2 x) ∧
+  (∃ net,
+      ∀ (x : MaxCaterpillar.Point 2), MaxCaterpillar.FiniteSampleFiber.ShallowNetwork.eval net x = Max4Jets.max2 x) ∧
+    ¬∃ net, ∀ (x : MaxCaterpillar.Point 2), MaxCaterpillar.FiniteSampleFiber.ShallowNetwork.eval net x = Max4Jets.max2 x
 Max4Jets.thresholdCore42_eval : ∀ (lower : ℝ) (x : Max4Jets.Point4),
   MaxCaterpillar.Network.eval (Max4Jets.thresholdCore42 lower) x =
     max (MaxCaterpillar.relu (x 0 - x 1) + MaxCaterpillar.relu (x 1 - lower))
@@ -64,6 +77,9 @@ Max4Jets.finiteData_arbitraryOffSampleJet75 : ∀ (sample : Finset Max4Jets.Poin
               HasFDerivAt (MaxCaterpillar.Network.eval net) (Max4Jets.inputGradientCLM gradient) query
 'Max4Jets.oneHiddenWithAffineSkip_cannotRepresentMax4' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Max4Jets.twoHidden_representsMax4_iff_widths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Max4Jets.max2_finiteInterpolation_width_iff' depends on axioms: [propext, Quot.sound, Classical.choice]
+'Max4Jets.max2_globalRepresentation_width_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Max4Jets.max2_finiteWidthTwo_globalWidthThree' depends on axioms: [propext, Quot.sound, Classical.choice]
 'Max4Jets.thresholdCore42_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Max4Jets.thresholdCore42_eq_max4_of_lowerBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Max4Jets.thresholdCore42_fails_below' depends on axioms: [propext, Classical.choice, Quot.sound]

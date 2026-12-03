@@ -2,6 +2,9 @@ import Max4Jets.Main
 
 #check @Max4Jets.oneHiddenWithAffineSkip_cannotRepresentMax4
 #check @Max4Jets.twoHidden_representsMax4_iff_widths
+#check @Max4Jets.max2_finiteInterpolation_width_iff
+#check @Max4Jets.max2_globalRepresentation_width_iff
+#check @Max4Jets.max2_finiteWidthTwo_globalWidthThree
 #check @Max4Jets.thresholdCore42_eval
 #check @Max4Jets.thresholdCore42_eq_max4_of_lowerBounds
 #check @Max4Jets.thresholdCore42_fails_below
@@ -15,6 +18,9 @@ import Max4Jets.Main
 
 #print axioms Max4Jets.oneHiddenWithAffineSkip_cannotRepresentMax4
 #print axioms Max4Jets.twoHidden_representsMax4_iff_widths
+#print axioms Max4Jets.max2_finiteInterpolation_width_iff
+#print axioms Max4Jets.max2_globalRepresentation_width_iff
+#print axioms Max4Jets.max2_finiteWidthTwo_globalWidthThree
 #print axioms Max4Jets.thresholdCore42_eval
 #print axioms Max4Jets.thresholdCore42_eq_max4_of_lowerBounds
 #print axioms Max4Jets.thresholdCore42_fails_below

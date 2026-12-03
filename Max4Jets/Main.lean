@@ -1,5 +1,6 @@
 import Max4Jets.OneHidden
 import Max4Jets.GlobalMinimality
+import Max4Jets.Max2Warmup
 import Max4Jets.FiniteData.ThresholdCore42
 import Max4Jets.FiniteData.OutputFreedom63
 import Max4Jets.FiniteData.Jets63

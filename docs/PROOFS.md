@@ -90,7 +90,7 @@ This proves the stated joint theorem for one or two maximizing coordinates. Choo
 
 The strict choice of \(L\) makes \(F_L=f\) on a neighborhood of every sample, and the strict cutoff margin makes the correction zero there. Therefore \(F=f\) locally at every sampled input. At a sampled input with unique maximizer \(i\), the gradient is exactly \(e_i\). With several maximizing coordinates, the network retains MAX4's nondifferentiable local behavior. Ties among losing coordinates cause no such problem.
 
-The unified pair-dominance proof is also checked in the original development. The standalone theorem currently uses the earlier, equivalent proof by separate unique- and double-maximum cases.
+The standalone theorem uses this unified pair-dominance proof. Its strict-margin helpers and construction replace the earlier separate unique- and double-maximum proofs.
 
 ## Why the global network needs more neurons
 

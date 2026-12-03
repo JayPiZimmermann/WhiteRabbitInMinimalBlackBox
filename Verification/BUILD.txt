@@ -6,3 +6,4 @@ build_command=env -u LEAN_PATH -u LEAN_SRC_PATH lake -KmaxJobs=2 build Max4Jets 
 claims_command=env -u LEAN_PATH -u LEAN_SRC_PATH lake env lean Verification/Claims.lean
 result=both exit 0
 original_commit=e39c3488a9f05369de1b49523bc19043baabf490
+standalone_checkpoint=7fdef16ccc41ee5a6e858a60b1aeaced88b084bf

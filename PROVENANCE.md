@@ -7,8 +7,9 @@ contained ongoing research changes, the authoritative identity of every
 included Lean source is the per-file SHA-256 manifest in
 `Verification/SOURCE_SHA256SUMS`, not the commit alone.
 
-The vendored modules under `MaxCaterpillar/`, `MaxNN/`, and
-`research/finite_sample_fibers_20261202/` are the local proof closure of the
+The vendored modules under `MaxCaterpillar/`,
+`research/finite_sample_fibers_20261202/`, and the small
+`research/relu_enumeration_20261202/` leaf are the local proof closure of the
 public `Max4Jets` facade. Two files are deliberate dependency extractions:
 
 - `MaxCaterpillar/Definitions.lean` retains only the canonical point type,
@@ -18,9 +19,25 @@ public `Max4Jets` facade. Two files are deliberate dependency extractions:
   networks and the width-padding lemmas, without importing the unrelated
   caterpillar compiler.
 
-The main strengthened sample-germ source
-`research/finite_sample_fibers_20261202/ActiveHatSampleGerms.lean` has SHA-256
-`581512588cc55686446a23c2d4607ef9fefea5271b086222b1127e576c7f896b`.
+The strengthened sample-germ proof is split into the independent strict-margin
+core `ActiveHatSampleGermsCore.lean` (SHA-256
+`cd1fe4f708947f1de32084a3b4a122c6d28f6bd88c2c467c12d0348e323b8d9c`)
+and the unified pair-dominance proof `ActiveHatSampleGermsUnified.lean`
+(SHA-256
+`668de8434e216476bdb469f2555bf868c6e6c53db7b65cc3756104d05738daac`).
+The earlier duplicated unique/double-maximum headline proof is not part of
+this package.
+
+An unused import of the finite-valued Lukasiewicz-network development was
+removed from `TwoHiddenJetReplacement.lean`. Consequently no `MaxNN` source
+tree is needed by the standalone closure.
+
+The shallow `MAX2` warm-up uses the small canonical
+`ShallowNetwork.lean`, the explicit three-point width-one obstruction
+`MaxTwoFiniteLower.lean`, and the identity-second-layer lower-bound proof
+`ShallowMax2MinimalityLight.lean`. The latter has SHA-256
+`5f801b8b55b55cf72ad674e11681c59cb342dfb6450d0118701bea3274337f4f`.
+This avoids the older planar-CPWL/DFS dependency chain entirely.
 
 The dependency is pinned to Lean `v4.4.0` and Mathlib revision
 `cf8e23a62939ed7cc530fbb68e83539730f32f86`. A local `.lake/packages` symlink

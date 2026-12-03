@@ -1,7 +1,6 @@
 import research.finite_sample_fibers_20261202.OffSampleClampJet
 import research.finite_sample_fibers_20261202.MultipleOffSampleFreedom
 import research.finite_sample_fibers_20261202.Same63JetHelpers
-import MaxNN.Logic.Lukasiewicz.PaperNetworkModel
 import Mathlib.Tactic
 
 /-!
