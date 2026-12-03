@@ -131,6 +131,42 @@ Max4Jets.finiteData_arbitraryGradient63_preservingUniqueSampleDerivatives : ∀ 
                       HasFDerivAt (MaxCaterpillar.Network.eval net)
                         (Max4Jets.inputGradientCLM (Max4Jets.standardBasisGradient i)) x) ∧
               HasFDerivAt (MaxCaterpillar.Network.eval net) (Max4Jets.inputGradientCLM gradient) query
+Max4Jets.finiteData_onTargetZeroGradient63_preservingUniqueSampleGerms : ∀ (sample : Finset Max4Jets.Point4),
+  ∀ query ∉ sample,
+    ∃ net,
+      Max4Jets.FitsMax4On sample net ∧
+        (∀ x ∈ sample,
+            MaxCaterpillar.FiniteSampleFiber.HasUniqueMaximum x →
+              MaxCaterpillar.Network.eval net =ᶠ[nhds x] Max4Jets.max4) ∧
+          MaxCaterpillar.Network.eval net =ᶠ[nhds query] Max4Jets.affineJet query 0 (Max4Jets.max4 query) ∧
+            MaxCaterpillar.Network.eval net query = Max4Jets.max4 query ∧
+              HasFDerivAt (MaxCaterpillar.Network.eval net) (Max4Jets.inputGradientCLM 0) query
+Max4Jets.finiteData_arbitraryOffSampleOutputZeroGradient63_preservingUniqueSampleGerms : ∀
+  (sample : Finset Max4Jets.Point4),
+  ∀ query ∉ sample,
+    ∀ (output : ℝ),
+      ∃ net,
+        Max4Jets.FitsMax4On sample net ∧
+          (∀ x ∈ sample,
+              MaxCaterpillar.FiniteSampleFiber.HasUniqueMaximum x →
+                MaxCaterpillar.Network.eval net =ᶠ[nhds x] Max4Jets.max4) ∧
+            MaxCaterpillar.Network.eval net =ᶠ[nhds query] Max4Jets.affineJet query 0 output ∧
+              MaxCaterpillar.Network.eval net query = output ∧
+                HasFDerivAt (MaxCaterpillar.Network.eval net) (Max4Jets.inputGradientCLM 0) query
+Max4Jets.finiteData_uniqueMaximum_onTargetHalfWinnerGradient63_preservingAllSampleGerms : ∀
+  (sample : Finset Max4Jets.Point4),
+  ∀ query ∉ sample,
+    MaxCaterpillar.FiniteSampleFiber.HasUniqueMaximum query →
+      ∃ i,
+        (∀ (j : Fin 4), j ≠ i → query j < query i) ∧
+          ∃ net,
+            Max4Jets.FitsMax4On sample net ∧
+              (∀ x ∈ sample, MaxCaterpillar.Network.eval net =ᶠ[nhds x] Max4Jets.max4) ∧
+                MaxCaterpillar.Network.eval net =ᶠ[nhds query]
+                    Max4Jets.affineJet query (Max4Jets.halfWinnerGradient i) (Max4Jets.max4 query) ∧
+                  MaxCaterpillar.Network.eval net query = Max4Jets.max4 query ∧
+                    HasFDerivAt (MaxCaterpillar.Network.eval net)
+                      (Max4Jets.inputGradientCLM (Max4Jets.halfWinnerGradient i)) query
 Max4Jets.finiteData_arbitraryOffSampleJet64 : ∀ (sample : Finset Max4Jets.Point4),
   ∀ query ∉ sample,
     ∀ (output : ℝ) (gradient : Max4Jets.Point4),
@@ -265,6 +301,12 @@ Max4Jets.sampleGermComponent63_attainsEveryGaussianMSE : ∀ (sample : Finset Ma
   0 ≤ risk →
     ∃ net,
       JoinedIn (Max4Jets.SampleGermFiber63 sample) Max4Jets.canonicalMax4Network63 net ∧ Max4Jets.gaussianMSE net = risk
+Max4Jets.tiedQueryFiber63_containsFunctionallyDistinctR5 : ∀ (sample : Finset Max4Jets.Point4),
+  ∀ query ∉ sample,
+    MaxCaterpillar.FiniteSampleFiber.SymmetricHasTiedMaximumPair query →
+      ∃ J,
+        Function.Injective fun p =>
+          MaxCaterpillar.Network.eval (MaxCaterpillar.FiniteSampleFiber.SymmetricJetEmbeddedFamily.family J p)
 @Max4Jets.constantLabelFiber_contractible : ∀ {N hidden₁ hidden₂ sampleCount : ℕ}
   (samples : Fin sampleCount → MaxCaterpillar.Point N) (label : ℝ),
   ContractibleSpace (Max4Jets.ConstantLabelFiber samples label)
@@ -313,6 +355,15 @@ Max4Jets.TrueInputJetExample.zeroValueGradientFiber11_not_isClosed : ¬IsClosed
 'Max4Jets.finiteData_arbitraryGradient63_preservingUniqueSampleDerivatives' depends on axioms: [propext,
  Quot.sound,
  Classical.choice]
+'Max4Jets.finiteData_onTargetZeroGradient63_preservingUniqueSampleGerms' depends on axioms: [propext,
+ Quot.sound,
+ Classical.choice]
+'Max4Jets.finiteData_arbitraryOffSampleOutputZeroGradient63_preservingUniqueSampleGerms' depends on axioms: [propext,
+ Quot.sound,
+ Classical.choice]
+'Max4Jets.finiteData_uniqueMaximum_onTargetHalfWinnerGradient63_preservingAllSampleGerms' depends on axioms: [propext,
+ Quot.sound,
+ Classical.choice]
 'Max4Jets.finiteData_arbitraryOffSampleJet64' depends on axioms: [propext, Quot.sound, Classical.choice]
 'Max4Jets.finiteData_arbitraryOffSampleJet64_preservingUniqueSampleDerivatives' depends on axioms: [propext,
  Quot.sound,
@@ -342,6 +393,7 @@ Max4Jets.TrueInputJetExample.zeroValueGradientFiber11_not_isClosed : ¬IsClosed
  Classical.choice]
 'Max4Jets.ThresholdChart42.sameRealization_iff_sameThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Max4Jets.sampleGermComponent63_attainsEveryGaussianMSE' depends on axioms: [propext, Quot.sound, Classical.choice]
+'Max4Jets.tiedQueryFiber63_containsFunctionallyDistinctR5' depends on axioms: [propext, Quot.sound, Classical.choice]
 'Max4Jets.constantLabelFiber_contractible' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Max4Jets.constantFunctionFiber_contractible' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Max4Jets.AbsoluteValueExample.functionFiber_disconnected_but_twoSampleFiber_joins' depends on axioms: [propext,

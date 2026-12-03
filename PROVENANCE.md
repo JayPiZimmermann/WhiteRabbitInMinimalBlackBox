@@ -171,6 +171,20 @@ receipt has SHA-256
 This is not a minimality theorem: whether every correct-output query jet is
 attainable already at widths `(6,3)` remains open.
 
+`SignedTransmitter63.lean` (SHA-256
+`472cb759465563a2ea3a581c3ac068c31c786104c050225b43c781d825381ae7`)
+adds two correct-output results at the globally minimal widths `(6,3)`.  At
+every omitted query, including every tie pattern, it realizes the correct
+`MAX4` value with zero input gradient while preserving exact sample values
+and complete `MAX4` germs at uniquely maximized samples.  At a uniquely
+maximized query, it realizes half the winning-coordinate gradient and
+preserves complete `MAX4` germs at every sample, including tied samples.  It
+combines with the off-target theorem to give every real query output with
+zero query gradient.  It does not prove an arbitrary prescribed gradient at
+correct query output.  The source is vendored byte-identically; its VCA-CPU checkpoint receipt has
+SHA-256
+`cfbb64bbc6c9c01dc2363315a37fab1534647f02f5df3c589d8f484d07caf91f`.
+
 The exact finite-interpolation width boundary is vendored through
 `FiniteMax4WidthMinimality.lean` (SHA-256
 `cd1d238d10508fee0c316e98e2e629a01635a69537295a43522f1b4e8b925046`).
@@ -192,6 +206,27 @@ infimum over the entire `(4,2)` sample fiber is zero but unattained.
 
 None of these results asserts arbitrary prescribed query output at widths
 `(4,2)`; that stronger question remains outside the verified claims.
+
+The tied-query `(6,3)` jet chart uses four byte-identical sources:
+`GeneralQuadSymmetricOutputLine.lean`,
+`GeneralQuadSymmetricJetEmbedding.lean`,
+`GeneralQuadSymmetricJetEmbeddingPermutation.lean`, and
+`GeneralQuadSymmetricJetFunctionalEmbedding.lean`, with SHA-256 values
+`978068ec02de01997e72597e5e14215e2e2a9fb73ece85cd33434a2a5f9db8c7`,
+`97a50c5497d61990dfb0f3108d54935b85cb84abc12cc30ad9bd9a192a0962de`,
+`abeb009273abcc5202eab0506a2edd75e5656b2211b84f85b28250b65cae4a60`,
+and
+`18e6d2d46c29a81f05bc558e6150f6f11fa9930a8403016933f5e0e79cef50c9`.
+Their VCA-CPU receipt SHA-256 values are respectively
+`448105f41886f539ee9ee877a4c2bb79d162570d7c1081a52589e17f5978034f`,
+`aed52a856b89326e541e730d45a918442e8d9ea3169b8faadc0b70200a144c14`,
+and
+`e18d8186253277981992d16f55508d5fde630f9d02d6727dc5d6639567fbc192`
+(the embedding receipt also covers its permutation wrapper).  The checked
+chart is a physical-parameter embedding of `Point4 × Real ≅ ℝ⁵`, and its
+realization map is injective.  Thus its five directions change the global
+function.  This is a certified subset of the fiber, not a dimension or
+component classification of the whole fiber.
 
 The fiber-geometry layer vendors six further checked families:
 

@@ -2,6 +2,7 @@ import Max4Jets.FiniteData.Jets
 import research.finite_sample_fibers_20261202.ActiveHatSampleGermsUnified
 import research.finite_sample_fibers_20261202.GeneralQuadSymmetricUniversalSampleGerms
 import research.finite_sample_fibers_20261202.GeneralQuadRawJointRampNormalForm
+import research.on_target_signed_transmitter_20261203.SignedTransmitter63
 
 /-! # Same-architecture arbitrary jets for finite `MAX4` data -/
 
@@ -215,5 +216,73 @@ theorem finiteData_arbitraryGradient63_preservingUniqueSampleDerivatives
     finiteData_arbitraryOffSampleWrongOutputJet63_preservingUniqueSampleDerivatives
       sample query hquery output houtput gradient
   exact ⟨net, hfit, hgerms, hsampleDerivatives, hderiv⟩
+
+/-- Half of the standard-basis gradient supported on coordinate `i`. -/
+noncomputable def halfWinnerGradient (i : Fin 4) : Point4 :=
+  fun j => if j = i then 1 / 2 else 0
+
+/-- At every omitted query, including every tie pattern, the globally minimal
+`(6,3)` architecture can return the correct `MAX4` value with zero input
+gradient.  It preserves exact values on the arbitrary finite sample and the
+complete `MAX4` germ at each uniquely maximized sample. -/
+theorem finiteData_onTargetZeroGradient63_preservingUniqueSampleGerms
+    (sample : Finset Point4) (query : Point4) (hquery : query ∉ sample) :
+    ∃ net : TwoHiddenNetwork 6 3,
+      FitsMax4On sample net ∧
+      (∀ x ∈ sample,
+        MaxCaterpillar.FiniteSampleFiber.HasUniqueMaximum x →
+          net.eval =ᶠ[nhds x] max4) ∧
+      net.eval =ᶠ[nhds query] affineJet query 0 (max4 query) ∧
+      net.eval query = max4 query ∧
+      HasFDerivAt net.eval (inputGradientCLM 0) query := by
+  simpa only [FitsMax4On, max4, affineJet, inputGradientCLM] using
+    (MaxCaterpillar.FiniteSampleFiber.SignedTransmitter63.exists_universalQuery_ontarget_zeroGradient
+      sample query hquery)
+
+/-- Combining the signed on-target transmitter with the off-target affine-germ
+construction, every real query output is attainable with zero query gradient
+at widths `(6,3)`.  The arbitrary finite sample is fitted exactly, with full
+`MAX4` germs at all uniquely maximized samples. -/
+theorem finiteData_arbitraryOffSampleOutputZeroGradient63_preservingUniqueSampleGerms
+    (sample : Finset Point4) (query : Point4) (hquery : query ∉ sample)
+    (output : Real) :
+    ∃ net : TwoHiddenNetwork 6 3,
+      FitsMax4On sample net ∧
+      (∀ x ∈ sample,
+        MaxCaterpillar.FiniteSampleFiber.HasUniqueMaximum x →
+          net.eval =ᶠ[nhds x] max4) ∧
+      net.eval =ᶠ[nhds query] affineJet query 0 output ∧
+      net.eval query = output ∧
+      HasFDerivAt net.eval (inputGradientCLM 0) query := by
+  by_cases houtput : output = max4 query
+  · subst output
+    exact finiteData_onTargetZeroGradient63_preservingUniqueSampleGerms
+      sample query hquery
+  · obtain ⟨net, hfit, hgerms, _hsampleDerivatives, hlocal, hvalue, hderiv⟩ :=
+      finiteData_arbitraryOffSampleWrongOutputAffineGerm63_preservingUniqueSampleDerivatives
+        sample query hquery output houtput 0
+    exact ⟨net, hfit, hgerms, hlocal, hvalue, hderiv⟩
+
+/-- At a unique-maximum omitted query, the correct `MAX4` output can coexist
+with exactly half of the winning-coordinate gradient in the minimal `(6,3)`
+architecture.  Here the complete `MAX4` germ is preserved at every sampled
+point, including tied samples. -/
+theorem finiteData_uniqueMaximum_onTargetHalfWinnerGradient63_preservingAllSampleGerms
+    (sample : Finset Point4) (query : Point4) (hquery : query ∉ sample)
+    (hmax : MaxCaterpillar.FiniteSampleFiber.HasUniqueMaximum query) :
+    ∃ i : Fin 4, (∀ j, j ≠ i → query j < query i) ∧
+      ∃ net : TwoHiddenNetwork 6 3,
+        FitsMax4On sample net ∧
+        (∀ x ∈ sample, net.eval =ᶠ[nhds x] max4) ∧
+        net.eval =ᶠ[nhds query]
+          affineJet query (halfWinnerGradient i) (max4 query) ∧
+        net.eval query = max4 query ∧
+        HasFDerivAt net.eval
+          (inputGradientCLM (halfWinnerGradient i)) query := by
+  simpa only [FitsMax4On, max4, affineJet, inputGradientCLM,
+    halfWinnerGradient,
+    MaxCaterpillar.FiniteSampleFiber.SignedTransmitter63.halfBasis] using
+    (MaxCaterpillar.FiniteSampleFiber.SignedTransmitter63.exists_uniqueMaximum_ontarget_halfGradient
+      sample query hquery hmax)
 
 end Max4Jets

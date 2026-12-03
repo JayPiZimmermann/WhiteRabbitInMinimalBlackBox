@@ -94,6 +94,40 @@ Every sampled MAX4 germ is preserved, including its nonsmooth behavior at tied s
 
 This simplified proof is checked in `UniqueActiveHatMinimalFull.lean` and included in the standalone package. The earlier pair-dominance construction remains available for the separate sample-germ path and Gaussian refinements.
 
+## The correct answer with zero or half the true gradient
+
+At a unique-max query, `(6,3)` can also give the correct output with gradient zero or half the winning-coordinate gradient. This construction preserves MAX4 near every sample, including tied samples.
+
+Permute coordinates so that \(z_1\) uniquely wins, and write \(m=z_1\). Retain the four first-hidden-layer features defining \(A,B\), with \(L\) strictly below the carrier coordinates on \(S\cup\{z\}\). Add
+\[
+p_\pm=\sigma(1\pm M\ell+a),\qquad
+H=k-p_+-p_-,\qquad D=A-(m-L).
+\]
+Here \(a\) is affine and vanishes at \(z\). The three second-hidden-layer neurons and their signed output give
+\[
+F=\sigma(B-A)+\sigma(D-H)-\sigma(-H)+m.
+\]
+The quantities \(H,D\) are weighted sums, not additional neurons.
+
+For either choice below, \(k\le3\). Take
+\[
+M=5+\sum_{s\in S}\bigl(|a(s)|+|D(s)|\bigr).
+\]
+Since \(|\ell(s)|\ge1\), this makes \(H(s)<-|D(s)|\). Both transmitter neurons are therefore active near every sample, and their shared offset cancels:
+\[
+\sigma(D-H)-\sigma(-H)=D,\qquad
+F=\sigma(B-A)+A+L=f.
+\]
+
+Near the query, \(B<A\), \(D=x_1-m\), and both \(p_\pm\) are active. Hence \(H=k-2-2a\).
+
+- For \(k=3\), \(a=0\), we have \(H=1\). Both transmitter neurons are inactive near \(z\), so \(F=m\): the correct answer with zero sensitivity.
+- For \(k=2\), \(a=-(x_1-m)/4\), we have \(H=D/2\). Thus \(F=m+\sigma(D/2)-\sigma(-D/2)=m+D/2\): the correct answer with gradient \(e_1/2\).
+
+In the second case, two internal gates meet at zero, but their signed combination is an affine function. The network has a genuine classical derivative there.
+
+These statements and their coordinate permutations are checked in `SignedTransmitter63.lean`. Combining the zero-gradient construction with the tied-query theorem below gives the correct output and zero gradient at **every** omitted query. That combined theorem retains MAX4 near all unique-winner samples; its tied-query branch only guarantees values at tied samples. Arbitrary gradients with the correct output at a unique-max query remain open.
+
 ## Completing the theorem at tied queries
 
 At a tied maximum, rearrange four first-hidden-layer neurons into two capped ramps. On the finite sample, one ramp is saturated and the other is zero, recovering the correct pairwise maximum. Near the query, both ramps are linear: their opposite routing terms cancel, leaving the chosen affine function. Their overflow switches off the third second-hidden-layer neuron on the sample and leaves it constant near the query. The two outer routes are related by swapping the coordinate pair, so only one needs a calculation. The [explicit capped-ramp proof](TIED_QUERY_CONSTRUCTION.md) gives all six first-hidden-layer features and all three second-hidden-layer features.

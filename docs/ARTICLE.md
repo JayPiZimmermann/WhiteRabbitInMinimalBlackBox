@@ -61,7 +61,7 @@ F|_S=f|_S,\qquad F(z)=o,\qquad \nabla F(z)=g.
 \]
 Moreover, at every training input with a unique winning coordinate \(i\), the same network has the correct gradient \(e_i\). It even equals MAX₄ on a neighborhood of each such input. Sample locations are unrestricted, including ties; their labels are MAX₄. At a training tie, MAX₄ itself has no classical gradient.
 
-There is no tie condition on the query: tied maxima are handled by a [signed rearrangement of the first hidden layer](TIED_QUERY_CONSTRUCTION.md). At tied queries we can also prescribe the correct output together with any gradient. The remaining `(6,3)` case is a unique maximum with the correct output and an arbitrary gradient. One extra neuron in the second hidden layer removes that exception: `(6,4)` handles every output and gradient at every omitted query.
+There is no tie condition on the query: tied maxima are handled by a [signed rearrangement of the first hidden layer](TIED_QUERY_CONSTRUCTION.md). At tied queries we can also prescribe the correct output together with any gradient. At a unique maximum, the correct answer can already come with zero gradient or half the true gradient; an arbitrary gradient at that exact answer remains open for `(6,3)`. One extra neuron in the second hidden layer removes that exception: `(6,4)` handles every output and gradient at every omitted query.
 
 There is also a population-error version: `(6,3)` families can keep every training value and the prescribed unseen output and gradient fixed while their standard-Gaussian mean squared error grows without bound. This statement has no query tie restriction either. Its Gaussian argument is separate from the construction above; the training-gradient guarantee is not being inferred from it.
 

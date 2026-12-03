@@ -5,6 +5,7 @@ import research.finite_sample_fibers_20261202.Max63SampleComponentAllGaussianRis
 import research.finite_sample_fibers_20261202.ConstantLabelFiber
 import research.finite_sample_fibers_20261202.AbsFunctionFiberDisconnected
 import research.finite_sample_fibers_20261202.EmpiricalFiberSemialgebraic
+import research.finite_sample_fibers_20261202.GeneralQuadSymmetricJetFunctionalEmbedding
 import research.empirical_jet_fibers_20261203.NonclosedTrueJetFiber
 
 /-!
@@ -76,6 +77,26 @@ theorem sampleGermComponent63_attainsEveryGaussianMSE
       gaussianMSE net = risk :=
   MaxCaterpillar.FiniteSampleFiber.max63_sampleGerm_globalComponent_attains_every_gaussianRisk
     sample risk hrisk
+
+/-! ## A functionally distinct five-parameter jet chart -/
+
+/-- The checked physical-parameter chart indexed by four query-gradient
+coordinates and one query-output coordinate. -/
+abbrev TiedJetEmbeddedFamily63 (sample : Finset Point4) (query : Point4) :=
+  MaxCaterpillar.FiniteSampleFiber.SymmetricJetEmbeddedFamily sample query
+
+/-- At every tied omitted query, the `(6,3)` finite-data fiber contains a
+topologically embedded copy of `Point4 × Real ≅ ℝ⁵`.  Distinct chart points
+realize distinct global functions, not merely distinct parameterizations.
+This is a lower bound witnessed by one subset; it does not identify the
+dimension or components of the complete fiber. -/
+theorem tiedQueryFiber63_containsFunctionallyDistinctR5
+    (sample : Finset Point4) (query : Point4) (hquery : query ∉ sample)
+    (htie : MaxCaterpillar.FiniteSampleFiber.SymmetricHasTiedMaximumPair query) :
+    ∃ J : TiedJetEmbeddedFamily63 sample query,
+      Function.Injective (fun p => (J.family p).eval) :=
+  MaxCaterpillar.FiniteSampleFiber.exists_same63_tiedMaximum_functionally_distinct_allJets_embedding
+    sample query hquery htie
 
 /-! ## Contractible and one-observation fibers -/
 

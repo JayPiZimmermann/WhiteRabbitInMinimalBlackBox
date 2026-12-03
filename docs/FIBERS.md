@@ -81,7 +81,17 @@ F_o(z)=o,\qquad \nabla F_o(z)=g.
 \]
 The mechanism is the last second-hidden-layer feature: it vanishes near each sample and equals one near the query. Changing its output coefficient changes the query's height without changing its slope. The line remains inside the empirical fiber while passing through different function fibers. This describes one subset, not the whole empirical fiber or its component count.
 
-The affine-parameter identity and arbitrary tied-query theorem are checked upstream in `GeneralQuadSymmetricOutputLine.lean` and `GeneralQuadSymmetricOutputLinePermutation.lean`; receipt `GeneralQuadSymmetricOutputLine.receipt.txt` has SHA-256 `448105f41886f539ee9ee877a4c2bb79d162570d7c1081a52589e17f5978034f`. These two new sources are not yet vendored into the standalone package. This line statement is for tied queries; it does not settle the unique-max, correct-output, arbitrary-gradient case.
+The affine-parameter identity and arbitrary tied-query theorem are checked upstream in `GeneralQuadSymmetricOutputLine.lean` and `GeneralQuadSymmetricOutputLinePermutation.lean`; receipt `GeneralQuadSymmetricOutputLine.receipt.txt` has SHA-256 `448105f41886f539ee9ee877a4c2bb79d162570d7c1081a52589e17f5978034f`. The canonical output-line source is included in this package; the separate permutation theorem for its affine-parameter identity remains upstream. This line statement is for tied queries; it does not settle the unique-max, correct-output, arbitrary-gradient case.
+
+The same construction now supplies five continuous degrees of functional freedom. For every fixed finite sample and every omitted tied query, there is a topological embedding
+\[
+\Phi:\mathbb R^4\times\mathbb R\hookrightarrow\mathcal E_{S,\mathrm{MAX}_4},
+\qquad
+F_{\Phi(g,o)}(x)=o+g\cdot(x-z)\quad\text{near }z.
+\]
+Every member preserves the full MAX4 germ at every unique-winner training point. Both the parameter choice and an explicit recovery map are continuous. Distinct pairs \((g,o)\) give distinct realized functions: different outputs distinguish them at the query, and different gradients distinguish their local affine functions. Thus each function fiber meets this embedded copy of \(\mathbb R^5\) at most once. These five directions change the function; they are not neuron-rescaling directions.
+
+This gives one connected family inside the empirical fiber, with an independent output and four gradient coordinates. It does not determine the entire fiber's dimension, classify its components, or describe the topology of the full space of fitting functions. The checks are `GeneralQuadSymmetricJetEmbedding.lean`, `GeneralQuadSymmetricJetEmbeddingPermutation.lean`, and `GeneralQuadSymmetricJetFunctionalEmbedding.lean`, included in the standalone package and exposed through its [fiber-geometry interface](../Max4Jets/FiberGeometry.lean). Their upstream receipts, `GeneralQuadSymmetricJetEmbedding.receipt.txt` and `GeneralQuadSymmetricJetFunctionalEmbedding.receipt.txt`, record VCA-CPU verification with only `propext`, `Classical.choice`, and `Quot.sound`.
 
 ## Connectivity can change when observations become finite
 
@@ -134,6 +144,8 @@ A stronger upstream theorem, `FixedJetCarrierExactGaussianRisksPermutation.lean`
 
 The query-value-and-gradient existence theorem now has a broader scope than this Gaussian component theorem, even with correct training gradients imposed. The checked upstream `GeneralQuadRawJointUniversalSampleGerms.lean` proves that every omitted query, with any number of maximizing coordinates, permits every \(o\ne\operatorname{MAX}_4(z)\) and every gradient in `(6,3)`, while preserving the full MAX4 germ at every unique-winner training input. The sample itself remains arbitrary and may contain ties. At a tied query, `GeneralQuadRawJointSampleGermPermutation.lean` permits even the correct output with arbitrary gradient, with the same training guarantees. Preservation of all tied sample germs remains a separate unfinished question. See the [explicit construction](TIED_QUERY_CONSTRUCTION.md).
 
+The correct-output slice at a unique-max query is no longer covered only at the natural gradient. `SignedTransmitter63.lean` also realizes gradient zero and half the true winning-coordinate gradient, while preserving MAX4 near every sample. Combining its zero-gradient result with the tied-query theorem gives a locally constant, correct-output interpolant at every omitted query; the combined training-neighborhood guarantee applies to unique-winner samples. The [signed-transmitter proof](PROOFS.md) explains the cancellation. These points do not yet establish that every gradient occurs in the correct-output slice.
+
 A separate checked upstream theorem, `UniversalOfftargetGaussianEscape63.lean`, removes the query tie restriction for **unbounded** Gaussian risk while keeping the wrong query output and its gradient fixed. It fits every sample value, but its exported theorem does not impose sample gradients. Combining those guarantees and prescribing an exact risk are optional extensions, not ingredients of the main interpolation proof. In particular, the unrestricted exact-risk assembly theorem is still conditional and is not an unconditional result.
 
 Adding genuine derivative constraints also changes a basic topological property. Value fibers are closed, but value-and-gradient fibers need not be. Consider the fixed-architecture family
@@ -169,3 +181,25 @@ This is a statement about labelled physical parameters. The two sides are exchan
 The same witness already consists entirely of unique-winner MAX4 inputs. The upstream theorem `Max42CorrectGradientFiberDisconnected.lean` proves that its fiber remains nonempty and has at least two connected components after imposing every correct classical training gradient. A sufficiently low threshold gives a member; relabelling two first-hidden neurons preserves its whole function and all derivatives while reversing the determinant. Thus both the value-only and value-plus-gradient fibers exhibit this raw-parameter disconnection. The source SHA is `a0a817aa54267faa18e0a624ad788d70488bf32997f8e86da56520b6e061fa2e`.
 
 There is a useful general control on design dependence. For a fixed architecture and fixed \(k\), the joint set of parameters and MAX-labelled input tuples satisfying the observations is semialgebraic. Hardt's triviality theorem partitions the input-design space into finitely many semialgebraic pieces over each of which the parameter fibers are semialgebraically homeomorphic. Thus only finitely many topological types occur at fixed \(k\); the theorem does not tell us their component counts or supply the partition for `(4,2)`. This is a consequence of standard real algebraic geometry, not a completed Lean classification here. See [Hardt triviality, Theorem 2.25](https://people.orie.cornell.edu/aslewis/publications/13-semi.pdf).
+
+## Fifteen questions worth pursuing
+
+These are research questions, not claims of new theorems or of novelty. The first is the main remaining construction target; the others ask what the examples reveal about the surrounding fibers.
+
+1. **Can the answer be right while its entire local explanation is arbitrary?** At `(6,3)`, can every omitted unique-max query have output exactly MAX4 and any prescribed gradient, for every finite sample?
+2. **Does gradient supervision create disconnection beyond neuron naming?** In the four-point `(4,2)` example, does disconnection survive after identifying neuron permutations and positive rescalings?
+3. **Are there exactly two components, or hidden subdivisions?** Is each determinant-sign sector of that four-point value-and-correct-gradient fiber path connected?
+4. **Can a fiber have a hole?** Find a loop that cannot contract while preserving the observations, ideally one that survives the usual network symmetries.
+5. **Can every interpolant reach a globally correct network?** At `(6,3)`, does every empirical-fiber component contain a global MAX4 representation, or are some components trapped among incorrect functions?
+6. **What happens when a training point crosses a tie plane?** Identify a small moving dataset for which the fiber changes topology, and locate the precise change.
+7. **How many independent rabbits fit in one box?** At fixed widths, how many omitted points can simultaneously have arbitrary outputs and gradients while every MAX4 training value remains fixed?
+8. **How much freedom changes the function?** What is the largest dimension of an embedded family in one empirical fiber whose members all realize distinct functions? The tied-query construction supplies five at `(6,3)`.
+9. **Where does the missing function live at infinity?** Can a useful compactification of the `(4,2)` threshold family represent its MAX4 limit without confusing it with a finite network parameter?
+10. **What does a norm budget buy?** Under an explicit parameter-norm bound, what sharp limits remain on off-sample outputs, gradients, and Gaussian error?
+11. **What if the training neighborhoods cannot shrink?** Require agreement with MAX4 on balls of a fixed radius around the samples, with the query outside their union. Which arbitrary-query constructions survive?
+12. **What exam forces global honesty?** Can a finite collection of entire lines, planes, or unbounded regions identify MAX4 within a fixed architecture even though finite point samples do not?
+13. **Can catastrophic error occupy almost no probability mass?** With training values and correct gradients fixed, can arbitrarily large Gaussian MSE be confined to a set of arbitrarily small Gaussian probability at `(6,3)`?
+14. **What does a fixed-risk slice look like?** Inside a fixed value-and-gradient fiber, how do connected components change when Gaussian MSE is constrained to one prescribed positive value?
+15. **Does a preference for simple parameters select the right function?** Among exact interpolants, can minimum norm uniquely favor an incorrect extension, or are there useful conditions under which it forces good generalization?
+
+For a short article, questions 1, 7, 10, and 13 are the clearest continuation: one local explanation, several independent query points, a resource budget, and the difference between error magnitude and probability mass. The component questions fit better in a technical appendix until we can separate functional ambiguity from neuron relabelling.
