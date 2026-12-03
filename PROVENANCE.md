@@ -57,6 +57,28 @@ The fixed-gradient theorem holds the derivative at the query fixed while the
 Gaussian MSE is unbounded; it does not prescribe a common query output for
 the family.
 
+The exact finite-interpolation width boundary is vendored through
+`FiniteMax4WidthMinimality.lean` (SHA-256
+`cd1d238d10508fee0c316e98e2e629a01635a69537295a43522f1b4e8b925046`).
+Its compactification argument rules out every fixed shallow width, its
+width-one reduction rules out every two-hidden architecture with second
+hidden width one, and its moment-curve witness forces first hidden width at
+least four. Together with the threshold construction and width padding, this
+proves the exact finite boundary `(4,2)`.
+
+`Max63SampleJetPath.lean` (SHA-256
+`996df0e13aaf252cd1425866679f1efcf098483fc66f2b0ab080735d0fa27756`)
+adds an explicit continuous parameter path inside the complete sample-germ
+fiber. It proves existence of one such path, not path connectedness of the
+whole fiber. `DistributionThresholdApproximation.lean` (SHA-256
+`6fea6f80f3526504d0fe437720657eac382f2328e1b7f86f0cc22ccd5c0a4a6d`)
+extends threshold approximation to arbitrary probability laws with finite
+coordinate second moments and proves that the standard-Gaussian risk
+infimum over the entire `(4,2)` sample fiber is zero but unattained.
+
+None of these results asserts arbitrary prescribed query output at widths
+`(4,2)`; that stronger question remains outside the verified claims.
+
 The dependency is pinned to Lean `v4.4.0` and Mathlib revision
 `cf8e23a62939ed7cc530fbb68e83539730f32f86`. A local `.lake/packages` symlink
 may be used as an untracked dependency cache; the package's own source modules

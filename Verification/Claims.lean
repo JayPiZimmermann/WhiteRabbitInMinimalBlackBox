@@ -2,6 +2,7 @@ import Max4Jets.Main
 
 #check @Max4Jets.oneHiddenWithAffineSkip_cannotRepresentMax4
 #check @Max4Jets.twoHidden_representsMax4_iff_widths
+#check @Max4Jets.fitsEveryFiniteMax4Restriction_iff_widths
 #check @Max4Jets.max2_finiteInterpolation_width_iff
 #check @Max4Jets.max2_globalRepresentation_width_iff
 #check @Max4Jets.max2_finiteWidthTwo_globalWidthThree
@@ -15,14 +16,19 @@ import Max4Jets.Main
 #check @Max4Jets.finiteData_atMostTwoMaximizers_arbitraryGradient63
 #check @Max4Jets.sampleGerm_hasTargetGradient63
 #check @Max4Jets.finiteData_arbitraryOffSampleJet75
+#check @Max4Jets.finiteData_atMostTwoMaximizers_arbitraryJet_joinedToGlobal63
 #check @Max4Jets.gaussianSquaredResidual_integrable
 #check @Max4Jets.gaussianMSE_zero_iff_global
 #check @Max4Jets.gaussianZeroMSE_widths_iff
 #check @Max4Jets.finiteData_exists42_positiveGaussianMSE_lt
+#check @Max4Jets.finiteData_exists42_populationMSE_lt_of_finiteSecondMoments
+#check @Max4Jets.finiteData42_no_zeroGaussianMSE
+#check @Max4Jets.finiteData42_gaussianMSE_sInf_eq_zero
 #check @Max4Jets.finiteData_fixedGradient63_gaussianMSE_unbounded
 
 #print axioms Max4Jets.oneHiddenWithAffineSkip_cannotRepresentMax4
 #print axioms Max4Jets.twoHidden_representsMax4_iff_widths
+#print axioms Max4Jets.fitsEveryFiniteMax4Restriction_iff_widths
 #print axioms Max4Jets.max2_finiteInterpolation_width_iff
 #print axioms Max4Jets.max2_globalRepresentation_width_iff
 #print axioms Max4Jets.max2_finiteWidthTwo_globalWidthThree
@@ -36,8 +42,12 @@ import Max4Jets.Main
 #print axioms Max4Jets.finiteData_atMostTwoMaximizers_arbitraryGradient63
 #print axioms Max4Jets.sampleGerm_hasTargetGradient63
 #print axioms Max4Jets.finiteData_arbitraryOffSampleJet75
+#print axioms Max4Jets.finiteData_atMostTwoMaximizers_arbitraryJet_joinedToGlobal63
 #print axioms Max4Jets.gaussianSquaredResidual_integrable
 #print axioms Max4Jets.gaussianMSE_zero_iff_global
 #print axioms Max4Jets.gaussianZeroMSE_widths_iff
 #print axioms Max4Jets.finiteData_exists42_positiveGaussianMSE_lt
+#print axioms Max4Jets.finiteData_exists42_populationMSE_lt_of_finiteSecondMoments
+#print axioms Max4Jets.finiteData42_no_zeroGaussianMSE
+#print axioms Max4Jets.finiteData42_gaussianMSE_sInf_eq_zero
 #print axioms Max4Jets.finiteData_fixedGradient63_gaussianMSE_unbounded

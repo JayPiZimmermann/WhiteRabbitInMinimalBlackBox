@@ -3,6 +3,7 @@ import Max4Jets.FiniteData.ThresholdCore42
 import research.finite_sample_fibers_20261202.GaussianZeroRiskMinimality
 import research.finite_sample_fibers_20261202.GaussianThresholdApproximation
 import research.finite_sample_fibers_20261202.FixedGradientGaussianDoubleMax
+import research.finite_sample_fibers_20261202.DistributionThresholdApproximation
 
 /-!
 # Standard-Gaussian population error
@@ -33,6 +34,13 @@ abbrev gaussianMSE {firstWidth secondWidth : Nat}
     (net : TwoHiddenNetwork firstWidth secondWidth) : Real :=
   MaxCaterpillar.FiniteSampleFiber.squaredRisk
     standardGaussian4 net.eval max4
+
+/-- Genuine real-valued mean squared error against `MAX4` under an arbitrary
+input measure. -/
+abbrev populationMSE {firstWidth secondWidth : Nat}
+    (inputLaw : Measure Point4)
+    (net : TwoHiddenNetwork firstWidth secondWidth) : Real :=
+  MaxCaterpillar.FiniteSampleFiber.squaredRisk inputLaw net.eval max4
 
 /-- Every fixed canonical network has integrable squared residual against
 `MAX4` under the standard Gaussian. -/
@@ -78,6 +86,42 @@ theorem finiteData_exists42_positiveGaussianMSE_lt
     MaxCaterpillar.FiniteSampleFiber.exists_lowerThresholdMax42_finiteSample_gaussianRisk_lt
       sample htolerance
   exact ⟨lower, hfit, gaussianSquaredResidual_integrable _, hpos, hsmall⟩
+
+/-- The `(4,2)` threshold construction approximates `MAX4` under every
+probability law with finite coordinate second moments. It fits an arbitrary
+finite sample exactly and has genuine MSE below any positive tolerance. Full
+support is not assumed, so strict positivity is not claimed here. -/
+theorem finiteData_exists42_populationMSE_lt_of_finiteSecondMoments
+    (inputLaw : Measure Point4) [IsProbabilityMeasure inputLaw]
+    (finiteSecondMoments :
+      ∀ i : Fin 4, Integrable (fun x : Point4 => (x i) ^ 2) inputLaw)
+    (sample : Finset Point4) {tolerance : Real} (htolerance : 0 < tolerance) :
+    ∃ lower : Real,
+      FitsMax4On sample (thresholdCore42 lower) ∧
+      Integrable
+        (fun x => ((thresholdCore42 lower).eval x - max4 x) ^ 2)
+        inputLaw ∧
+      populationMSE inputLaw (thresholdCore42 lower) < tolerance :=
+  MaxCaterpillar.FiniteSampleFiber.exists_lowerThresholdMax42_finiteSample_risk_lt_of_finiteSecondMoments
+    inputLaw finiteSecondMoments sample htolerance
+
+/-- No exact finite-data `(4,2)` interpolant has zero standard-Gaussian MSE.
+In fact, the global width obstruction excludes zero Gaussian MSE for every
+`(4,2)` network. -/
+theorem finiteData42_no_zeroGaussianMSE (sample : Finset Point4) :
+    ¬ ∃ net : TwoHiddenNetwork 4 2,
+      FitsMax4On sample net ∧ gaussianMSE net = 0 :=
+  MaxCaterpillar.FiniteSampleFiber.no_zeroGaussianRisk_in_max4_finiteSampleSet_42
+    sample
+
+/-- The infimum of standard-Gaussian MSE over the entire `(4,2)` exact
+finite-sample fiber is zero. Together with `finiteData42_no_zeroGaussianMSE`,
+this infimum is not attained. -/
+theorem finiteData42_gaussianMSE_sInf_eq_zero (sample : Finset Point4) :
+    sInf {risk : Real | ∃ net : TwoHiddenNetwork 4 2,
+      FitsMax4On sample net ∧ risk = gaussianMSE net} = 0 :=
+  MaxCaterpillar.FiniteSampleFiber.max4_finiteSampleSet_42_gaussianRisk_sInf_eq_zero
+    sample
 
 /-- At an unsampled query with at most two maximizing coordinates, one can
 hold an arbitrary prescribed gradient fixed throughout a family of minimal

@@ -2,7 +2,7 @@
 
 Companion to **A white rabbit in a minimal black box**: a short article and a separate Lean project about the gap between exact global representation and exact finite-data interpolation.
 
-The article draft is [docs/ARTICLE.md](docs/ARTICLE.md). The [proof appendix](docs/PROOFS.md), [complete global minimality proof](docs/MINIMALITY_APPENDIX.md), and [related-work comparison](docs/RELATED_WORK.md) provide the details. The declaration map is `docs/MINIMALITY_PROOF_MAP.txt`.
+The article draft is [docs/ARTICLE.md](docs/ARTICLE.md). The [proof appendix](docs/PROOFS.md), [global minimality proof](docs/MINIMALITY_APPENDIX.md), [finite-width proof](docs/FINITE_MINIMALITY_APPENDIX.md), and [related-work comparison](docs/RELATED_WORK.md) provide the details. The declaration map is `docs/MINIMALITY_PROOF_MAP.txt`.
 
 The model has real weights and biases, two hidden ReLU layers, a scalar affine output, and no skip connections. A gradient is a classical Fréchet derivative, including at a query where MAX4 itself may be nondifferentiable.
 
@@ -11,17 +11,18 @@ The standalone Lean package checks the following results:
 - No one-hidden-layer ReLU network computes MAX4 globally, even with an affine skip.
 - For biased shallow MAX2 networks without a skip, fitting every finite MAX2 sample requires exactly width two; representing MAX2 globally requires exactly width three.
 - Global MAX4 representation at two hidden layers is possible exactly at widths `h1 ≥ 6`, `h2 ≥ 3`.
-- Every finite MAX4-labelled dataset admits an exact `(4,2)` interpolant. This does not mean arbitrary labels can be fitted.
+- Fitting every finite MAX4-labelled dataset is possible exactly at widths `h1 ≥ 4`, `h2 ≥ 2`. The network may depend on the dataset. This does not mean arbitrary labels can be fitted.
 - At `(6,3)`, every finite MAX4-labelled dataset and every unseen query admit any prescribed output.
 - At `(6,3)`, joint arbitrary output and gradient are checked when the query has at most two maximizing coordinates and the requested output differs from MAX4 there. The same network can equal MAX4 on a neighborhood of every training input; unique-max training gradients remain the winning coordinate vector.
+- That joint construction is connected to a globally correct MAX4 network by a continuous raw-parameter path. Every intermediate network agrees with MAX4 near every sample. This establishes one such path, not connectedness of the entire fiber.
 - A secondary `(7,5)` construction gives joint arbitrary output and gradient for every unseen query and every requested output.
 - Under standard Gaussian input, zero mean squared error is equivalent to global MAX4 equality, so it has the same `(6,3)` width frontier.
 - Every finite MAX4 sample has a `(4,2)` exact interpolant with arbitrarily small, strictly positive Gaussian mean squared error.
+- The entire `(4,2)` exact finite-sample fiber has Gaussian mean squared error infimum zero and no zero-risk member.
+- Exact finite interpolation with arbitrarily small population mean squared error holds under every probability law with finite coordinate second moments, including laws with mass on coordinate ties. Strict positivity is not asserted for those general laws.
 - At `(6,3)`, Gaussian mean squared error is unbounded among finite-data interpolants with any fixed gradient at a query having at most two maximizers. This family does not fix a common query output.
 
-The parent research project additionally checks the exact finite-interpolation width frontier `h1 ≥ 4`, `h2 ≥ 2`. Its lower-bound proof is being extracted into this standalone package; the current package already checks the `(4,2)` upper bound. See the article's related-work note for the attribution to Safran, Reichman and Valiant and the distinct nonattainment claim.
-
-The full joint `(6,3)` theorem remains open. Minimality refers to global MAX4 representation at the minimum hidden depth, not to the minimum architecture of each interpolant's own realized function.
+The full joint `(6,3)` theorem remains open, as does arbitrary output at every preassigned unseen query within `(4,2)`. Global `(6,3)` minimality refers to MAX4 representation at the minimum hidden depth, not to the minimum architecture of each interpolant's own realized function. Finite `(4,2)` minimality refers to fitting every finite MAX4 restriction.
 
 **Package status:** independent build and exact type/axiom verification passed on VCA-CPU, allocation `49518384`. All exported declarations use only `propext`, `Classical.choice`, and `Quot.sound`. `Verification/BUILD.txt`, `Verification/CLAIMS.txt`, and `Verification/SOURCE_SHA256SUMS` record the commands, claims, and source identity. `PROVENANCE.md` records the extraction and dependency versions.
 

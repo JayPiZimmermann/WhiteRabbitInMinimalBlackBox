@@ -2,6 +2,8 @@
   ¬∀ (x : Max4Jets.Point4), Max4Jets.OneHiddenWithAffineSkip.eval net x = Max4Jets.max4 x
 Max4Jets.twoHidden_representsMax4_iff_widths : ∀ (firstWidth secondWidth : ℕ),
   (∃ net, Max4Jets.RepresentsMax4 net) ↔ 6 ≤ firstWidth ∧ 3 ≤ secondWidth
+Max4Jets.fitsEveryFiniteMax4Restriction_iff_widths : ∀ (firstWidth secondWidth : ℕ),
+  Max4Jets.FitsEveryFiniteMax4Restriction firstWidth secondWidth ↔ 4 ≤ firstWidth ∧ 2 ≤ secondWidth
 @Max4Jets.max2_finiteInterpolation_width_iff : ∀ {hiddenWidth : ℕ},
   (∀ (sample : Finset Max4Jets.Point2),
       ∃ net, ∀ x ∈ sample, MaxCaterpillar.FiniteSampleFiber.ShallowNetwork.eval net x = Max4Jets.max2 x) ↔
@@ -75,6 +77,17 @@ Max4Jets.finiteData_arbitraryOffSampleJet75 : ∀ (sample : Finset Max4Jets.Poin
               MaxCaterpillar.Network.eval net x = Max4Jets.affineJet query gradient output x) ∧
             MaxCaterpillar.Network.eval net query = output ∧
               HasFDerivAt (MaxCaterpillar.Network.eval net) (Max4Jets.inputGradientCLM gradient) query
+Max4Jets.finiteData_atMostTwoMaximizers_arbitraryJet_joinedToGlobal63 : ∀ (sample : Finset Max4Jets.Point4),
+  ∀ query ∉ sample,
+    Max4Jets.HasAtMostTwoMaximizers query →
+      ∀ (output : ℝ),
+        output ≠ Max4Jets.max4 query →
+          ∀ (gradient : Max4Jets.Point4),
+            ∃ start target,
+              Max4Jets.RepresentsMax4 start ∧
+                JoinedIn (Max4Jets.SampleGermFiber63 sample) start target ∧
+                  MaxCaterpillar.Network.eval target query = output ∧
+                    HasFDerivAt (MaxCaterpillar.Network.eval target) (Max4Jets.inputGradientCLM gradient) query
 @Max4Jets.gaussianSquaredResidual_integrable : ∀ {firstWidth secondWidth : ℕ}
   (net : Max4Jets.TwoHiddenNetwork firstWidth secondWidth),
   MeasureTheory.Integrable fun x => (MaxCaterpillar.Network.eval net x - Max4Jets.max4 x) ^ 2
@@ -96,6 +109,20 @@ Max4Jets.finiteData_exists42_positiveGaussianMSE_lt : ∀ (sample : Finset Max4J
             (MaxCaterpillar.Network.eval (Max4Jets.thresholdCore42 lower) x - Max4Jets.max4 x) ^ 2) ∧
           0 < Max4Jets.gaussianMSE (Max4Jets.thresholdCore42 lower) ∧
             Max4Jets.gaussianMSE (Max4Jets.thresholdCore42 lower) < tolerance
+Max4Jets.finiteData_exists42_populationMSE_lt_of_finiteSecondMoments : ∀
+  (inputLaw : MeasureTheory.Measure Max4Jets.Point4) [inst : MeasureTheory.IsProbabilityMeasure inputLaw],
+  (∀ (i : Fin 4), MeasureTheory.Integrable fun x => x i ^ 2) →
+    ∀ (sample : Finset Max4Jets.Point4) {tolerance : ℝ},
+      0 < tolerance →
+        ∃ lower,
+          Max4Jets.FitsMax4On sample (Max4Jets.thresholdCore42 lower) ∧
+            (MeasureTheory.Integrable fun x =>
+                (MaxCaterpillar.Network.eval (Max4Jets.thresholdCore42 lower) x - Max4Jets.max4 x) ^ 2) ∧
+              Max4Jets.populationMSE inputLaw (Max4Jets.thresholdCore42 lower) < tolerance
+Max4Jets.finiteData42_no_zeroGaussianMSE : ∀ (sample : Finset Max4Jets.Point4),
+  ¬∃ net, Max4Jets.FitsMax4On sample net ∧ Max4Jets.gaussianMSE net = 0
+Max4Jets.finiteData42_gaussianMSE_sInf_eq_zero : ∀ (sample : Finset Max4Jets.Point4),
+  sInf {risk | ∃ net, Max4Jets.FitsMax4On sample net ∧ risk = Max4Jets.gaussianMSE net} = 0
 Max4Jets.finiteData_fixedGradient63_gaussianMSE_unbounded : ∀ (sample : Finset Max4Jets.Point4),
   ∀ query ∉ sample,
     Max4Jets.HasAtMostTwoMaximizers query →
@@ -109,6 +136,7 @@ Max4Jets.finiteData_fixedGradient63_gaussianMSE_unbounded : ∀ (sample : Finset
                 ¬BddAbove (Set.range fun t => Max4Jets.gaussianMSE (family t))
 'Max4Jets.oneHiddenWithAffineSkip_cannotRepresentMax4' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Max4Jets.twoHidden_representsMax4_iff_widths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Max4Jets.fitsEveryFiniteMax4Restriction_iff_widths' depends on axioms: [propext, Quot.sound, Classical.choice]
 'Max4Jets.max2_finiteInterpolation_width_iff' depends on axioms: [propext, Quot.sound, Classical.choice]
 'Max4Jets.max2_globalRepresentation_width_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Max4Jets.max2_finiteWidthTwo_globalWidthThree' depends on axioms: [propext, Quot.sound, Classical.choice]
@@ -124,8 +152,16 @@ Max4Jets.finiteData_fixedGradient63_gaussianMSE_unbounded : ∀ (sample : Finset
 'Max4Jets.finiteData_atMostTwoMaximizers_arbitraryGradient63' depends on axioms: [propext, Quot.sound, Classical.choice]
 'Max4Jets.sampleGerm_hasTargetGradient63' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Max4Jets.finiteData_arbitraryOffSampleJet75' depends on axioms: [propext, Quot.sound, Classical.choice]
+'Max4Jets.finiteData_atMostTwoMaximizers_arbitraryJet_joinedToGlobal63' depends on axioms: [propext,
+ Quot.sound,
+ Classical.choice]
 'Max4Jets.gaussianSquaredResidual_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Max4Jets.gaussianMSE_zero_iff_global' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Max4Jets.gaussianZeroMSE_widths_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Max4Jets.finiteData_exists42_positiveGaussianMSE_lt' depends on axioms: [propext, Quot.sound, Classical.choice]
+'Max4Jets.finiteData_exists42_populationMSE_lt_of_finiteSecondMoments' depends on axioms: [Quot.sound,
+ propext,
+ Classical.choice]
+'Max4Jets.finiteData42_no_zeroGaussianMSE' depends on axioms: [propext, Quot.sound, Classical.choice]
+'Max4Jets.finiteData42_gaussianMSE_sInf_eq_zero' depends on axioms: [propext, Quot.sound, Classical.choice]
 'Max4Jets.finiteData_fixedGradient63_gaussianMSE_unbounded' depends on axioms: [propext, Quot.sound, Classical.choice]

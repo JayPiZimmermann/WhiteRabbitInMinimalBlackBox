@@ -26,6 +26,8 @@ Thus \(\forall S\text{ finite},\exists F_S\) does not give \(\exists F,\forall x
 
 There are exactly three savings compared with signed global transport: replace each signed coordinate \(x_2,x_4\) by a shifted nonnegative coordinate, saving two first-hidden-layer neurons; then carry the nonnegative \(B\) through one second-hidden-layer neuron instead of a signed pair, saving one more. The shift is restored by the output bias.
 
+These finite-data widths are sharp: fitting every finite MAX4 restriction at \((a,b)\) is possible exactly when \(a\ge4\) and \(b\ge2\). The [finite-width appendix](FINITE_MINIMALITY_APPENDIX.md) gives the upper bound, finite rank witness, and reduction to the shallow obstruction. The standalone theorem is `fitsEveryFiniteMax4Restriction_iff_widths` in `Max4Jets/FiniteWidth.lean`.
+
 ## Gaussian approximation without a zero-error network
 
 Let \(X\sim N(0,I_4)\) and \(R(F)=\mathbb E[(F(X)-f(X))^2]\). The checked global bound is
@@ -43,7 +45,9 @@ Strict positivity is stronger than failure of this particular threshold formula.
 
 This concerns input space \(\mathbb R^4\) with Gaussian measure. On a bounded domain, one finite threshold already makes this family exact everywhere on that domain. No approximation/representation separation on a fixed bounded box follows from this example.
 
-The formal interfaces are `finiteData_exists42_positiveGaussianMSE_lt`, `gaussianMSE_zero_iff_global`, and `gaussianZeroMSE_widths_iff` in `Max4Jets/Gaussian.lean`.
+The same domination proof works for every probability law with finite coordinate second moments, without any condition excluding coordinate ties. Strict positivity need not hold for such a law: its support might lie entirely in one threshold's exactness region.
+
+The formal interfaces in `Max4Jets/Gaussian.lean` include `finiteData_exists42_positiveGaussianMSE_lt`, `finiteData_exists42_populationMSE_lt_of_finiteSecondMoments`, `finiteData42_gaussianMSE_sInf_eq_zero`, and `finiteData42_no_zeroGaussianMSE`.
 
 ## A correction hidden from an arbitrary finite sample
 
@@ -110,6 +114,18 @@ This proves the stated joint theorem for one or two maximizing coordinates. Choo
 The strict choice of \(L\) makes \(F_L=f\) on a neighborhood of every sample, and the strict cutoff margin makes the correction zero there. Therefore \(F=f\) locally at every sampled input. At a sampled input with unique maximizer \(i\), the gradient is exactly \(e_i\). With several maximizing coordinates, the network retains MAX4's nondifferentiable local behavior. Ties among losing coordinates cause no such problem.
 
 The standalone theorem uses this unified pair-dominance proof. Its strict-margin helpers and construction replace the earlier separate unique- and double-maximum proofs.
+
+## A parameter path preserving all sample germs
+
+The endpoint above can be reached continuously from a globally exact MAX4 network of the same widths. First choose the coordinate permutation giving pair dominance at the query. In that ordering, start with the signed global construction. The path has five stages:
+
+- Move the signed carriers to a sufficiently low threshold while retaining their positive and negative parts; the function remains globally MAX4.
+- Remove the first-hidden-layer negative-carrier connections, which are inactive near the sample.
+- Remove the second-hidden-layer negative readout, also inactive near the sample.
+- Rewire the freed neurons into the prescribed correction while its output coefficient is zero.
+- Increase that coefficient to its required value; the correction vanishes near every sample.
+
+Every stage is a continuous path in the raw network parameters and preserves the MAX4 germ at every sampled point. The endpoint has the prescribed value and derivative at the query. The theorem `finiteData_atMostTwoMaximizers_arbitraryJet_joinedToGlobal63` in `Max4Jets/FiniteData/Paths63.lean` exports this statement. Its starting representation may depend on the query's coordinate permutation. It does not assert that every pair of sample-fitting networks can be joined.
 
 ## Why the global network needs more neurons
 

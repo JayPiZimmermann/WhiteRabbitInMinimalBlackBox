@@ -186,17 +186,17 @@ threshold construction give the advertised equivalence.
 
 The headline declaration is
 `max4_finitelyCompressibleAt_iff_widths` in
-[`FiniteMax4WidthMinimality.lean`](../../MaxCaterpillar/research/finite_sample_fibers_20261202/FiniteMax4WidthMinimality.lean).
+[`FiniteMax4WidthMinimality.lean`](../research/finite_sample_fibers_20261202/FiniteMax4WidthMinimality.lean).
 Its source hash in the checked workspace is
 `cd1d238d10508fee0c316e98e2e629a01635a69537295a43522f1b4e8b925046`.
 
 The explicit upper-bound formula is exposed in
 [`ThresholdCore42.lean`](../Max4Jets/FiniteData/ThresholdCore42.lean). The
 finite first-row-rank witness is in
-[`FiniteCompressionFirstWidth.lean`](../../MaxCaterpillar/research/finite_sample_fibers_20261202/FiniteCompressionFirstWidth.lean).
+[`FiniteCompressionFirstWidth.lean`](../research/finite_sample_fibers_20261202/FiniteCompressionFirstWidth.lean).
 The two-copy opening equivalence is in
-[`FiniteMax4Width41Reduction.lean`](../../MaxCaterpillar/research/finite_sample_fibers_20261202/FiniteMax4Width41Reduction.lean).
+[`FiniteMax4Width41Reduction.lean`](../research/finite_sample_fibers_20261202/FiniteMax4Width41Reduction.lean).
 The compactness obstruction and its MAX3-to-MAX4 slice are in
-[`FiniteShallowMaxThreeObstruction.lean`](../../MaxCaterpillar/research/finite_sample_fibers_20261202/FiniteShallowMaxThreeObstruction.lean)
+[`FiniteShallowMaxThreeObstruction.lean`](../research/finite_sample_fibers_20261202/FiniteShallowMaxThreeObstruction.lean)
 and
-[`FiniteShallowMaxThreeToFour.lean`](../../MaxCaterpillar/research/finite_sample_fibers_20261202/FiniteShallowMaxThreeToFour.lean).
+[`FiniteShallowMaxThreeToFour.lean`](../research/finite_sample_fibers_20261202/FiniteShallowMaxThreeToFour.lean).
