@@ -59,8 +59,10 @@ F|_S=f|_S,\qquad F(z)=o,\qquad \nabla F(z)=g.
 \]
 Sample locations are unrestricted; their labels are MAX₄. We can even require \(F=f\) on a neighborhood of every training input. Thus training gradients remain \(e_i\) at unique winners, while the unseen gradient is ours to choose. Allowing three or four maximizing coordinates at the query, or prescribing \(o=f(z)\) with an arbitrary gradient, remains open at these widths.
 
+Arbitrary finite value-and-gradient interpolation is already known; see [Czarnecki et al., Proposition 1](https://papers.neurips.cc/paper_files/paper/2017/file/758a06618c69880a6cee5314ee42d52f-Paper.pdf). The point here is how little architecture it takes, regardless of how many MAX-labelled samples we collect.
+
 The gradient truthfully reports this network's local sensitivity. But even a perfect finite exam does not make that sensitivity an explanation of the target function: we can prescribe it independently, in the same architecture that is just large enough to compute the target globally. This is an existence result, not a prediction about which network training will select.
 
 Mathematical counterexamples are magic tricks with the method published. They reveal the assumptions our intuition smuggled into the box.
 
-The companion [proofs](PROOFS.md) give the constructions; [related work](RELATED_WORK.md) places the trick alongside approximation theory and earlier LessWrong discussions.
+The companion [proofs](PROOFS.md) give the constructions; the [fiber guide](FIBERS.md) explains what remains undetermined by finite observations, and [related work](RELATED_WORK.md) gives the mathematical and LessWrong precedents.

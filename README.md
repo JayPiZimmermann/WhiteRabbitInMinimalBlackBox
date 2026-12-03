@@ -4,6 +4,8 @@ Companion to **A white rabbit in a minimal black box**: a short article and a se
 
 The article draft is [docs/ARTICLE.md](docs/ARTICLE.md). The [proof appendix](docs/PROOFS.md), [global minimality proof](docs/MINIMALITY_APPENDIX.md), [finite-width proof](docs/FINITE_MINIMALITY_APPENDIX.md), and [related-work comparison](docs/RELATED_WORK.md) provide the details. The declaration map is `docs/MINIMALITY_PROOF_MAP.txt`.
 
+The [fiber guide](docs/FIBERS.md) distinguishes parameter redundancy from off-sample functional freedom and records the relevant literature. The [figure gallery](figures/README.md) contains five article drafts with vector exports and reproducible sources. The guide explicitly identifies newer upstream results not yet exported by this standalone package.
+
 The model has real weights and biases, two hidden ReLU layers, a scalar affine output, and no skip connections. A gradient is a classical Fréchet derivative, including at a query where MAX4 itself may be nondifferentiable.
 
 The standalone Lean package checks the following results:

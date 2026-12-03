@@ -1,0 +1,27 @@
+Figure 03 — The moving threshold on the diagonal.
+On x=(t,t,t,t), the biased (4,2) construction reduces to F_L(t)=max(t,L).
+Every displayed L is below the four sampled values, so every curve passes
+through all sample points. Its error remains positive for t<L. Sending L to
+minus infinity moves this failure region away without producing a globally
+correct network at any finite threshold.
+
+Figure 04 — A constructed slice of the empirical parameter fiber.
+This is not a plot of the full empirical fiber in the 33-parameter (4,2)
+space; that fiber's global dimension is not asserted here. The coordinate L
+selects different sample-fitting functions F_L. At each fixed L, the two
+displayed coordinates are positive rescalings of two hidden neurons, with
+their outgoing weights rescaled inversely; they therefore change parameters
+without changing the realized function. There are four further independent
+neuron rescalings not shown. The finite-sample constraint admits every
+L<=L_S, while the global MAX4 function lies only at the escaping limit
+L=-infinity and has an empty function fiber at widths (4,2).
+
+Figure 05 — A bad off-sample value and gradient in a minimal (6,3) network.
+The target and constructed network are restricted to x=(1+u,v,-1,-2). The
+left panel magnifies a neighborhood of the unseen query: MAX4 has value 1,
+while the network has value 4 and is exactly the affine function 4-u+v
+there. The right panel returns to the global displayed slice; all four blue
+training inputs have zero error, while the thin correction strip contains
+the red query. This is one explicit illustrative instance of the checked
+construction; the surfaces are direct formula evaluations, not a numerical
+fit or proof.
