@@ -67,78 +67,57 @@ F(x)=F_L(x)+(o-f(z))H(x)
 \]
 fits \(S\) and has \(F(z)=o\), using six first-hidden-layer neurons and three second-hidden-layer neurons. This holds for every \(S,z,o\). The centered correction generally has a corner at \(z\), so this formula alone does not prescribe a classical gradient.
 
-## An affine patch at a unique-max query
+## An arbitrary affine patch at a unique-max query
 
-Suppose coordinate \(i\) uniquely wins at \(z\). Choose \(L\) strictly below the carrier coordinates of \(S\cup\{z\}\). The base network \(F_L\) then equals MAX4 near every sample and equals the plane \(x_i\) near \(z\).
+Duplicate a carrier and let the routing neurons choose how many copies survive. This gives any output and gradient at a unique-max query, preserving MAX4 near every sample, including tied samples.
 
-Put
+Permute coordinates so that \(z_1\) uniquely wins, and write \(m=z_1\). Keep the four first-hidden-layer features defining \(A,B\). Choose \(L\) strictly below the carrier coordinates on \(S\cup\{z\}\), and also below \(o\) and \(2m-o\). Put
 \[
-c=o-f(z)\ne0,\qquad
-a(x)=\frac{(e_i-g)\cdot(x-z)}{2c}.
+c=\frac{2m-L-o}{2}>0,\qquad
+a(x)=\left(e_1-\frac g2\right)\cdot(x-z),\qquad
+p_\pm=\sigma(c\pm M\ell+a).
 \]
-Add two first-hidden-layer neurons and one second-hidden-layer neuron:
+The two \(p_\pm\) are the remaining first-hidden-layer neurons. The three second-hidden-layer neurons, with unit output weights and bias \(L\), give
 \[
-p_\pm(x)=\sigma(1\pm M\ell(x)+a(x)),\qquad
-H(x)=\sigma\bigl(3-p_+(x)-p_-(x)\bigr).
+F=\sigma(B-A)+\sigma(A-p_-)+\sigma(A-p_+)+L.
 \]
-Set \(F=F_L+cH\) and choose \(M=3+\sum_{s\in S}|a(s)|\).
 
-At a sample, \(|\ell(s)|\ge1\), so one inner preactivation exceeds \(3\). Thus \(H=0\) on a neighborhood of that sample. Near \(z\), both inner preactivations and the outer preactivation are positive. Their opposite routing terms cancel, giving
+Choose \(M\) large enough that, for every sample,
 \[
-H=1-2a,\qquad
-F(x)=x_i+c-(e_i-g)\cdot(x-z)=o+g\cdot(x-z).
+M|\ell(s)|>A(s)+|c+a(s)|.
 \]
-That is the complete calculation. The construction uses exactly the two spare neurons in the first hidden layer and the one spare neuron in the second hidden layer. Ties among the losing coordinates do not matter.
-
-Every sampled MAX4 germ is preserved, including its nonsmooth behavior at tied samples. At unique-winner samples, the gradient is the correct \(e_j\). The division by \(c\) leaves the correct-output unique-query case open.
-
-This simplified proof is checked in `UniqueActiveHatMinimalFull.lean` and included in the standalone package. The earlier pair-dominance construction remains available for the separate sample-germ path and Gaussian refinements.
-
-## The correct answer with zero or half the true gradient
-
-At a unique-max query, `(6,3)` can also give the correct output with gradient zero or half the winning-coordinate gradient. This construction preserves MAX4 near every sample, including tied samples.
-
-Permute coordinates so that \(z_1\) uniquely wins, and write \(m=z_1\). Retain the four first-hidden-layer features defining \(A,B\), with \(L\) strictly below the carrier coordinates on \(S\cup\{z\}\). Add
+This is possible because the sample is finite and \(\ell(s)\ne0\). One router feature is then zero and the other strictly exceeds \(A(s)\). Exactly one copy of \(A\) survives:
 \[
-p_\pm=\sigma(1\pm M\ell+a),\qquad
-H=k-p_+-p_-,\qquad D=A-(m-L).
-\]
-Here \(a\) is affine and vanishes at \(z\). The three second-hidden-layer neurons and their signed output give
-\[
-F=\sigma(B-A)+\sigma(D-H)-\sigma(-H)+m.
-\]
-The quantities \(H,D\) are weighted sums, not additional neurons.
-
-For either choice below, \(k\le3\). Take
-\[
-M=5+\sum_{s\in S}\bigl(|a(s)|+|D(s)|\bigr).
-\]
-Since \(|\ell(s)|\ge1\), this makes \(H(s)<-|D(s)|\). Both transmitter neurons are therefore active near every sample, and their shared offset cancels:
-\[
-\sigma(D-H)-\sigma(-H)=D,\qquad
+\sigma(A-p_-)+\sigma(A-p_+)=A,\qquad
 F=\sigma(B-A)+A+L=f.
 \]
+The inequalities are strict, so the equality holds near every sample.
 
-Near the query, \(B<A\), \(D=x_1-m\), and both \(p_\pm\) are active. Hence \(H=k-2-2a\).
+At the query, \(A(z)=m-L\), \(B(z)<A(z)\), and \(p_+(z)=p_-(z)=c\). The choice of \(L\) gives
+\[
+A(z)-c=\frac{o-L}{2}>0.
+\]
+Both carrier copies are strictly active, while the comparator is strictly inactive. Nearby, \(A=x_1-L\), so
+\[
+F=2A-p_--p_++L
+ =2x_1-L-2c-2a(x)
+ =o+g\cdot(x-z).
+\]
+The separator terms cancel; the common affine subtraction sets the gradient. When \(o=m\), each router removes exactly half the carrier at the query. Ties among the losing coordinates do not matter because their pair appears only in the inactive comparator. No ReLU collision is needed for this query derivative.
 
-- For \(k=3\), \(a=0\), we have \(H=1\). Both transmitter neurons are inactive near \(z\), so \(F=m\): the correct answer with zero sensitivity.
-- For \(k=2\), \(a=-(x_1-m)/4\), we have \(H=D/2\). Thus \(F=m+\sigma(D/2)-\sigma(-D/2)=m+D/2\): the correct answer with gradient \(e_1/2\).
-
-In the second case, two internal gates meet at zero, but their signed combination is an affine function. The network has a genuine classical derivative there.
-
-These statements and their coordinate permutations are checked in `SignedTransmitter63.lean`. Combining the zero-gradient construction with the tied-query theorem below gives the correct output and zero gradient at **every** omitted query. That combined theorem retains MAX4 near all unique-winner samples; its tied-query branch only guarantees values at tied samples. Arbitrary gradients with the correct output at a unique-max query remain open.
+The physical network and arbitrary-output compiler are checked in `NonlinearRouter63Base.lean` and `NonlinearRouterAllOutput63.lean`. `NonlinearRouterDirectUniversal.lean` transports the construction to every unique winning coordinate. No division by the requested output error occurs.
 
 ## Completing the theorem at tied queries
 
 At a tied maximum, rearrange four first-hidden-layer neurons into two capped ramps. On the finite sample, one ramp is saturated and the other is zero, recovering the correct pairwise maximum. Near the query, both ramps are linear: their opposite routing terms cancel, leaving the chosen affine function. Their overflow switches off the third second-hidden-layer neuron on the sample and leaves it constant near the query. The two outer routes are related by swapping the coordinate pair, so only one needs a calculation. The [explicit capped-ramp proof](TIED_QUERY_CONSTRUCTION.md) gives all six first-hidden-layer features and all three second-hidden-layer features.
 
-This construction permits any output and gradient at a tied query, including the correct output. It preserves MAX4 locally at every unique-winner training input; arbitrary tied training inputs are still fitted in value. Combining it with the affine-hat construction at unique maxima gives the main theorem with no query tie condition. Choosing \(o=f(z)+1\) gives arbitrary-gradient freedom at every omitted query. Only the unique-max query with correct output and arbitrary gradient remains open.
+This construction permits any output and gradient at a tied query, including the correct output. It preserves MAX4 locally at every unique-winner training input; arbitrary tied training inputs are still fitted in value. Together with the carrier router at unique maxima, it proves the full theorem: every finite \(S\), every \(z\notin S\), and every \((o,g)\) are allowed at widths `(6,3)`. Only the unique-versus-tied query split remains.
 
-The main `(6,3)` interpolation proof ends here. Its checked symmetric version is `exists_same63_symmetric_universal_full_query_and_unique_sample_germs` in `GeneralQuadSymmetricUniversalSampleGerms.lean`. Gaussian error bounds and paths inside the parameter fiber are separate refinements; exact prescribed loss is not needed for this theorem.
+The main `(6,3)` interpolation proof ends here. The checked universal declaration is `NonlinearRouter63.exists_same63_direct_universal_full_query_and_unique_sample_germs` in `NonlinearRouterDirectUniversal.lean`. It returns the full affine query germ, exact sample values, and MAX4 germs at all unique-winner samples. Gaussian error bounds and paths inside the parameter fiber are separate refinements; exact prescribed loss is not needed for this theorem.
 
-## One extra neuron removes the output exception
+## An alternative two-threshold construction at `(6,4)`
 
-At widths `(6,4)`, every omitted query admits every output and gradient, including the correct output at a unique maximum. The two hidden layers still suffice.
+An independent construction at widths `(6,4)` also handles every output and gradient. It is now a wider alternative to the completed `(6,3)` theorem; its advantage is a particularly simple formula using two thresholds.
 
 For a unique winning coordinate \(i\), retain the same baseline \(F_L\) and separator \(\ell\), but now put
 \[
@@ -159,7 +138,7 @@ Adding it to \(F_L\) gives precisely \(o+g\cdot(x-z)\) near the query. In partic
 
 For a tied query, pad the existing `(6,3)` construction with one zero neuron in the second hidden layer. This proves the universal `(6,4)` statement for arbitrary finite \(S\), arbitrary \(z\notin S\), and arbitrary \(o,g\), preserving MAX4 near every unique-winner sample. It is checked in `TwoLevelHat64Unique.lean` and `TwoLevelHat64Universal.lean`. This is an upper bound; it does not prove that the fourth second-hidden-layer neuron is necessary.
 
-The unrestricted value-and-gradient bound was already implied by earlier results: the signed `(6,4)` admissible-pair construction covers the correct output at every unique-max query, and the `(6,3)` wrong-output and tied-query results cover the remaining cases after padding. The two-threshold argument is a simpler direct proof with an explicit training-neighborhood guarantee, not a new architecture bound.
+This two-threshold argument is retained as an independent construction with a wider second hidden layer. The main carrier-router theorem already provides the unrestricted query value and gradient at `(6,3)`.
 
 ## A parameter path preserving all sample germs
 

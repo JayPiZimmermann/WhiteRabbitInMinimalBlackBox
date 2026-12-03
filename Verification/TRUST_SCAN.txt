@@ -1,12 +1,13 @@
-Command (VCA-CPU job 49518384, node vca-mdc-0203-05.fe.hhi.de):
+Command (VCA-CPU job 49584755, node vca-mdc-0202-16.fe.hhi.de):
 
 find . -path ./.lake -prune -o -path ./.git -prune -o -name "*.lean" -type f -print0 | xargs -0 grep -nHE "(^|[^[:alnum:]_])(sorry|admit|axiom|unsafe|native_decide)([^[:alnum:]_]|$)"
 
-All eight token matches below occur in comments or docstrings and are uses of
+All nine token matches below occur in comments or docstrings and are uses of
 the English verb "admit". The exact axiom report in CLAIMS.txt contains no
 sorryAx; every exported claim uses only propext, Classical.choice, and
 Quot.sound.
 
+Max4Jets/FiniteData/Jets63.lean:290:every omitted query, every real output, and every input gradient admit a
 Max4Jets/FiniteData/Jets64.lean:12:/-- Every finite `MAX4` sample and every omitted query admit an arbitrary
 research/finite_sample_fibers_20261202/TwoHiddenJetReplacement.lean:123:/-- Every finite MAX4 design and every off-sample query admit a fixed
 research/finite_sample_fibers_20261202/Max63OffSampleFreedom.lean:13:/-- Any finite MAX dataset and any point outside it admit a continuous line

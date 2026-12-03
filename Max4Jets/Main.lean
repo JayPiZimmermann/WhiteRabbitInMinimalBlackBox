@@ -14,8 +14,8 @@ import Max4Jets.FiberGeometry
 /-!
 # `MAX4`: minimal exact representation and finite-data freedom
 
-This is the small public import root.  Widths `(6,4)` suffice for an arbitrary
-affine germ at every omitted query, including the correct `MAX4` output.  At
-the globally minimal widths `(6,3)`, the corresponding checked universal
-theorem currently requires an output distinct from `MAX4` at the query.
+This is the small public import root.  The globally minimal widths `(6,3)`
+suffice for an arbitrary affine germ at every omitted query, including the
+correct `MAX4` output.  The earlier `(6,4)` and `(7,5)` constructions remain
+available as simpler alternative compilers.
 -/

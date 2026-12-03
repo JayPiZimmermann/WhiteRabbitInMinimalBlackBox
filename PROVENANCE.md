@@ -168,8 +168,8 @@ off-target and tied-query `(6,3)` cases, although it had no named literal
 wrapper.  That historical composition was separately replayed in Lean; its
 receipt has SHA-256
 `1d9c001b598d9ef3d359e74485f73dc03b67c0caaf3f9e8f2f860dcb9d70d5aa`.
-This is not a minimality theorem: whether every correct-output query jet is
-attainable already at widths `(6,3)` remains open.
+The later nonlinear-router theorem below supersedes this as a width upper
+bound; the two-level hat remains a simpler direct `(6,4)` compiler.
 
 `SignedTransmitter63.lean` (SHA-256
 `472cb759465563a2ea3a581c3ac068c31c786104c050225b43c781d825381ae7`)
@@ -180,10 +180,67 @@ and complete `MAX4` germs at uniquely maximized samples.  At a uniquely
 maximized query, it realizes half the winning-coordinate gradient and
 preserves complete `MAX4` germs at every sample, including tied samples.  It
 combines with the off-target theorem to give every real query output with
-zero query gradient.  It does not prove an arbitrary prescribed gradient at
-correct query output.  The source is vendored byte-identically; its VCA-CPU checkpoint receipt has
+zero query gradient.  By itself it does not prove an arbitrary prescribed
+gradient at correct query output.  The source is vendored byte-identically;
+its VCA-CPU checkpoint receipt has
 SHA-256
 `cfbb64bbc6c9c01dc2363315a37fab1534647f02f5df3c589d8f484d07caf91f`.
+
+The unrestricted universal affine-germ theorem at the globally minimal
+widths `(6,3)` is vendored through
+`nonlinear_router/NonlinearRouter63Base.lean`,
+`nonlinear_router/NonlinearRouter63.lean`, and
+`NonlinearRouterUniversal.lean`.  Their upstream SHA-256 values are
+`08573d50e8b4bd3d4bf9e0ed46e2371298dee8fba1d63db9cdc92baf82b4fdff`,
+`059ef7b880910b4b9e3aa1a834eced8b54ab6cbc88adb7692337b5dd36f5443d`,
+and
+`6c826ceb4a5d8d948687c89b06182985c8682f7cfcc257981b0302a6f39c248a`.
+The Base file has package-local SHA-256
+`4c7c967935b8e8bc4bacfa55b2ac3f49d29eac45954d58ca4c366fe9d3c7c565`:
+its sole local change replaces an import of the explanatory scalar
+`NonlinearRouterCore` with the already-vendored `SignedTransmitter63`, which
+is the actual declaration dependency.  The scalar Core is therefore omitted;
+the universal wrapper is byte-identical.  The package-local compiler SHA-256
+is
+`450dd80a2d112915ca311351aeac24a61aaaceed83cacb2251d46fac4298ec38`;
+its sole change from the upstream compiler is replacing a stale draft-status
+sentence with pointers to the package verification receipts.  The canonical and
+universal VCA-CPU receipts have SHA-256 values
+`6cb796c04a68ce4754bfb4c2c1ca339fb14671b977aadd0ee315313a18b9c3c0`
+and
+`ebbd74407e05cc2dca56ad20e7cd92615ae65787b4b6beb8290a64555d581a95`.
+These receipts supersede stale draft-status docstrings in the frozen sources.
+
+The final direct arbitrary-output compiler adds the sources
+`nonlinear_router/NonlinearRouterAllOutputAlgebra.lean`,
+`nonlinear_router/NonlinearRouterAllOutput63.lean`, and
+`NonlinearRouterDirectUniversal.lean`, with SHA-256 values
+`c162f4bdc4eb07a95893d585b4faa0f9885b30429e1611c6ad4036b369e0d769`,
+`24c4bb47bc9d49acec882d33b65d3a804d98c05d01c4230375f1c34413ef04dc`,
+and
+`9d721578d276fac88083251fc82a15900ade2140b3bb0068409c31fa3836ef74`.
+The algebra and universal wrapper are byte-identical.  The package-local
+SHA-256 of `NonlinearRouterAllOutput63.lean` is
+`4e5ce0188ae9d9e5aee16284f5f5700d389e69d4c6028cbb4e45432895e4279b`;
+as for the earlier compiler, its sole change replaces the stale draft-status
+sentence with pointers to the package verification receipts.
+Its algebra and direct-universal VCA-CPU receipts have SHA-256 values
+`2f9d3537cf2bc31aea9c874abf31e788943db4cfbb00057e8c9d336c90d24a81`
+and
+`0946da607fe93d629b754ffaddbe8401391f2849bbe74b900d417604de7213aa`.
+The separate all-output permutation experiment is not vendored:
+`NonlinearRouterDirectUniversal.lean` contains its own checked permutation
+argument.
+
+For every finite sample, every omitted query, every real output, and every
+input gradient, the direct theorem produces a `(6,3)` network fitting all
+sample values, preserving complete `MAX4` germs at uniquely maximized
+samples, and realizing the complete prescribed affine query germ.  At a
+uniquely maximized query it preserves complete `MAX4` germs at every sample,
+including tied samples.  Its universal proof uses only the geometric
+unique-versus-tied query split.  The earlier three-source wrapper remains
+vendored for source and API compatibility, but the public unrestricted
+facades now use the direct theorem.
 
 The exact finite-interpolation width boundary is vendored through
 `FiniteMax4WidthMinimality.lean` (SHA-256

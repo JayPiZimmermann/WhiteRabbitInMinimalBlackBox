@@ -53,17 +53,17 @@ Now put the saved neurons back. Inside the globally minimal \((6,3)\) architectu
 
 Geometrically, draw a hyperplane through \(z\) that misses every training point, then a thin slab around it. Finitely many points leave room for this, even when \(z\) lies inside their convex hull: the samples can sit on both sides. More observations may demand a thinner region and larger weights, but no additional neurons.
 
-At a unique-max query, the saved neurons expose a tilted affine patch near \(z\), with the correction zero near the samples. A tied query needs one more idea: the MAX crease must also disappear. We rearrange four first-hidden-layer neurons into two capped ramps. Imagine two measuring cups coupled to opposite ends of a slider. At each sample, the winning coordinate's cup is full and the other empty. Near \(z\), both are partly full: the slider subtracts from one exactly what it adds to the other, so their sum exposes the chosen plane. Their overflow also switches the output correction off at the samples. The [illustrated proof](TIED_QUERY_CONSTRUCTION.md) gives the arithmetic.
+At a unique-max query, duplicate a carrier inside the second hidden layer. At each sample, the routing neurons suppress one copy. Near \(z\), both copies contribute; their shared affine subtraction chooses the output and slope. A tied query needs the MAX crease to disappear too. We rearrange four first-hidden-layer neurons into two capped ramps: two measuring cups coupled to opposite ends of a slider. At a sample one is full and the other empty; near \(z\), both are partly full and the slider's opposite motions cancel. The [proof appendix](PROOFS.md) and [illustrated tied-query construction](TIED_QUERY_CONSTRUCTION.md) give the arithmetic.
 
-**The checked result:** for any finite MAX₄-labelled sample \(S\), any \(z\notin S\), any real \(o\ne f(z)\), and any vector \(g\in\mathbb R^4\), some biased \((6,3)\) network satisfies
+**The checked result:** for any finite MAX₄-labelled sample \(S\), any \(z\notin S\), any real \(o\), and any vector \(g\in\mathbb R^4\), some biased \((6,3)\) network satisfies
 \[
 F|_S=f|_S,\qquad F(z)=o,\qquad \nabla F(z)=g.
 \]
 Moreover, at every training input with a unique winning coordinate \(i\), the same network has the correct gradient \(e_i\). It even equals MAX₄ on a neighborhood of each such input. Sample locations are unrestricted, including ties; their labels are MAX₄. At a training tie, MAX₄ itself has no classical gradient.
 
-There is no tie condition on the query: tied maxima are handled by a [signed rearrangement of the first hidden layer](TIED_QUERY_CONSTRUCTION.md). At tied queries we can also prescribe the correct output together with any gradient. At a unique maximum, the correct answer can already come with zero gradient or half the true gradient; an arbitrary gradient at that exact answer remains open for `(6,3)`. One extra neuron in the second hidden layer removes that exception: `(6,4)` handles every output and gradient at every omitted query.
+There is no tie condition and no exception for the correct answer. Even if we add the test \(F(z)=f(z)\), the gradient there can still be anything. The network can pass that extra question while improvising the entire local explanation.
 
-There is also a population-error version: `(6,3)` families can keep every training value and the prescribed unseen output and gradient fixed while their standard-Gaussian mean squared error grows without bound. This statement has no query tie restriction either. Its Gaussian argument is separate from the construction above; the training-gradient guarantee is not being inferred from it.
+There is also a population-error version: when the prescribed unseen output differs from MAX₄ there, `(6,3)` families can keep every training value and that output and gradient fixed while their standard-Gaussian mean squared error grows without bound. This statement has no query tie restriction either. Its Gaussian argument is separate; the training-gradient guarantee is not being inferred from it.
 
 Arbitrary finite value-and-gradient interpolation is already known; see [Czarnecki et al., Proposition 1](https://papers.neurips.cc/paper_files/paper/2017/file/758a06618c69880a6cee5314ee42d52f-Paper.pdf). The point here is how little architecture it takes, regardless of how many MAX-labelled samples we collect.
 

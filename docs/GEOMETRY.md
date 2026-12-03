@@ -6,13 +6,15 @@ A ReLU network partitions input space into regions where its output is affine. T
 \[
 F(x)=o+g\cdot(x-z).
 \]
-The requested output is its height at \(z\); the requested gradient is its slope. This statement has the main theorem's restriction \(o\ne\mathrm{MAX}_4(z)\); at tied queries, the construction also permits the correct output.
+The requested output is its height at \(z\); the requested gradient is its slope. Every output and slope are allowed, including the correct MAX4 output, at every omitted query.
 
 A hyperplane through \(z\) can miss every point of the finite sample. A sufficiently thin slab around it then contains no sample, even if \(z\) lies inside their convex hull. Samples can lie on both sides. The network's affine query region lies near \(z\), where its other activation inequalities also hold; it is not asserted to fill the whole slab.
 
 The [two-panel diagram](../figures/07_capped_ramp_geometry.svg) shows this input-space picture beside the scalar ramp mechanism.
 
-For a unique-max query, the base `(4,2)` network is already a plane locally. The spare two neurons in the first hidden layer and one in the second hidden layer supply an affine hat that changes its height and slope while vanishing near the samples. A tied query requires changing the base's MAX crease as well. Four first-hidden-layer neurons are rearranged into two capped ramps.
+For a unique-max query, the base `(4,2)` network is already a plane locally. The nonlinear router duplicates the winning pair's carrier in the second hidden layer. At a sample, one routing feature is zero and the other suppresses a carrier copy, so exactly one copy survives. Near the query, both copies survive; their separator terms cancel and their shared affine subtraction chooses the output and gradient. This still uses only six neurons in the first hidden layer and three in the second. The [proof appendix](PROOFS.md) gives the formula.
+
+A tied query requires changing the base's MAX crease as well. Four first-hidden-layer neurons are rearranged into two capped ramps, as shown next.
 
 ## Four neurons, three useful snapshots
 

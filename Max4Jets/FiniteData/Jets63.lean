@@ -3,6 +3,7 @@ import research.finite_sample_fibers_20261202.ActiveHatSampleGermsUnified
 import research.finite_sample_fibers_20261202.GeneralQuadSymmetricUniversalSampleGerms
 import research.finite_sample_fibers_20261202.GeneralQuadRawJointRampNormalForm
 import research.on_target_signed_transmitter_20261203.SignedTransmitter63
+import research.geometric_intuition_main_proof_20261203.NonlinearRouterDirectUniversal
 
 /-! # Same-architecture arbitrary jets for finite `MAX4` data -/
 
@@ -284,5 +285,68 @@ theorem finiteData_uniqueMaximum_onTargetHalfWinnerGradient63_preservingAllSampl
     MaxCaterpillar.FiniteSampleFiber.SignedTransmitter63.halfBasis] using
     (MaxCaterpillar.FiniteSampleFiber.SignedTransmitter63.exists_uniqueMaximum_ontarget_halfGradient
       sample query hquery hmax)
+
+/-- Unrestricted same-architecture theorem: every finite `MAX4` sample,
+every omitted query, every real output, and every input gradient admit a
+`(6,3)` network with the complete prescribed affine query germ. -/
+theorem finiteData_arbitraryOffSampleJet63
+    (sample : Finset Point4) (query : Point4) (hquery : query ∉ sample)
+    (output : Real) (gradient : Point4) :
+    ∃ net : TwoHiddenNetwork 6 3,
+      FitsMax4On sample net ∧
+      net.eval =ᶠ[nhds query] affineJet query gradient output ∧
+      net.eval query = output ∧
+      HasFDerivAt net.eval (inputGradientCLM gradient) query := by
+  obtain ⟨net, hfit, _hgerms, hlocal, hvalue, hderiv⟩ :=
+    MaxCaterpillar.FiniteSampleFiber.NonlinearRouter63.exists_same63_direct_universal_full_query_and_unique_sample_germs
+      sample query output gradient hquery
+  exact ⟨net, hfit, hlocal, hvalue, hderiv⟩
+
+/-- Strong unrestricted form: besides the arbitrary affine query germ, the
+network preserves the complete `MAX4` germ and the correct standard-basis
+derivative at every uniquely maximized sample.  The finite sample itself may
+contain arbitrary ties. -/
+theorem finiteData_arbitraryOffSampleAffineGerm63_preservingUniqueSampleDerivatives
+    (sample : Finset Point4) (query : Point4) (hquery : query ∉ sample)
+    (output : Real) (gradient : Point4) :
+    ∃ net : TwoHiddenNetwork 6 3,
+      FitsMax4On sample net ∧
+      (∀ x ∈ sample,
+        MaxCaterpillar.FiniteSampleFiber.HasUniqueMaximum x →
+          net.eval =ᶠ[nhds x] max4) ∧
+      (∀ x ∈ sample,
+        MaxCaterpillar.FiniteSampleFiber.HasUniqueMaximum x →
+          ∃ i : Fin 4,
+            (∀ j : Fin 4, j ≠ i → x j < x i) ∧
+            HasFDerivAt net.eval
+              (inputGradientCLM (standardBasisGradient i)) x) ∧
+      net.eval =ᶠ[nhds query] affineJet query gradient output ∧
+      net.eval query = output ∧
+      HasFDerivAt net.eval (inputGradientCLM gradient) query := by
+  obtain ⟨net, hfit, hgerms, hlocal, hvalue, hderiv⟩ :=
+    MaxCaterpillar.FiniteSampleFiber.NonlinearRouter63.exists_same63_direct_universal_full_query_and_unique_sample_germs
+      sample query output gradient hquery
+  refine ⟨net, hfit, hgerms, ?_, hlocal, hvalue, hderiv⟩
+  intro x hx hmax
+  exact sampleGerm_hasTargetGradient63 net x (hgerms x hx hmax) hmax
+
+/-- At a uniquely maximized omitted query, arbitrary output and arbitrary
+gradient coexist with the complete `MAX4` germ at every sampled point,
+including tied samples.  The query itself has the complete prescribed affine
+germ. -/
+theorem finiteData_uniqueMaximum_arbitraryOffSampleAffineGerm63_preservingAllSampleGerms
+    (sample : Finset Point4) (query : Point4) (hquery : query ∉ sample)
+    (hmax : MaxCaterpillar.FiniteSampleFiber.HasUniqueMaximum query)
+    (output : Real) (gradient : Point4) :
+    ∃ net : TwoHiddenNetwork 6 3,
+      FitsMax4On sample net ∧
+      (∀ x ∈ sample, net.eval =ᶠ[nhds x] max4) ∧
+      net.eval =ᶠ[nhds query] affineJet query gradient output ∧
+      net.eval query = output ∧
+      HasFDerivAt net.eval (inputGradientCLM gradient) query := by
+  obtain ⟨net, hfit, hgerms, hlocal, hvalue, hderiv⟩ :=
+    MaxCaterpillar.FiniteSampleFiber.NonlinearRouter63.exists_uniqueMaximum_arbitraryOutputGradient_full_sample_germs
+      sample query gradient output hquery hmax
+  exact ⟨net, hfit, hgerms, hlocal, hvalue, hderiv⟩
 
 end Max4Jets
