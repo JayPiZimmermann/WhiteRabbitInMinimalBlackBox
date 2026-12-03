@@ -79,6 +79,45 @@ infimum over the entire `(4,2)` sample fiber is zero but unattained.
 None of these results asserts arbitrary prescribed query output at widths
 `(4,2)`; that stronger question remains outside the verified claims.
 
+The fiber-geometry layer vendors five further checked families:
+
+- `ThresholdRescalingEmbedding42.lean` (SHA-256
+  `fa32546e255b26dfe4aaaf2e7f05ae03f70d78fe887e0094a4758d6fe3bc96d3`)
+  embeds a seven-parameter half-space into every finite `(4,2)` MAX4 fiber;
+- `Max63SampleComponentAllGaussianRisks.lean` (SHA-256
+  `d7e4abc4d0688f3a7596c75cbf609fa715c61a8898966aa849eaeb659810cdd4`)
+  realizes every nonnegative Gaussian MSE in the canonical global network's
+  `(6,3)` sample-germ path component;
+- `ConstantLabelFiber.lean` (upstream SHA-256
+  `32557204fb996307b4f3c99f38b2e1e0870cebf9c92f51e0d0556dfdaec4a60b`;
+  package-local SHA-256
+  `94cd3163bd62baee9fb7c9f9aaeb6d92e8c32075fcda2336fbc3b997e0c5ee2d`,
+  differing only by removal of one surplus blank line at end of file)
+  contracts constant-label and constant-function fibers and identifies the
+  one-observation fiber with the output-bias-free parameter product;
+- `AbsFunctionFiberDisconnected.lean` (SHA-256
+  `b88a520456f775ccd7b71c772a7a2e14f86a455aa1665e86948386ab43ac7109`)
+  separates two all-input absolute-value components which an explicit
+  two-sample empirical path joins;
+- `EmpiricalFiberSemialgebraic.lean` (SHA-256
+  `a615a24699e39b1f136f3ce31ea86728311c9870ae1d4ff25d678b60b6889e52`)
+  proves semialgebraicity of every finite empirical parameter fiber by an
+  explicit finite observed-gate decomposition.
+
+These are statements about unquotiented physical parameter space. The
+embedded chart is a dimension lower bound for a subset, not a complete
+fiber-dimension theorem; the checked paths do not assert connectedness of an
+entire fiber. No global Tarski--Seidenberg result for all-input function
+fibers is included in the exported claims.
+
+One vendored dependency, `ActualPolynomialCellBridge.lean`, differs from its
+upstream source (SHA-256
+`943c6381259b3a6272fba20d520b56b551106c173569ae5782ad4799f25e9aa6`)
+only by a larger `synthInstance.maxHeartbeats` option. A cold standalone build
+needs this budget for a final set-extensionality simplification; no
+declaration or proof term is changed. Its package-local identity is recorded
+by the source manifest.
+
 The dependency is pinned to Lean `v4.4.0` and Mathlib revision
 `cf8e23a62939ed7cc530fbb68e83539730f32f86`. A local `.lake/packages` symlink
 may be used as an untracked dependency cache; the package's own source modules

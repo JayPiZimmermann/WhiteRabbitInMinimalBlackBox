@@ -134,6 +134,35 @@ Max4Jets.finiteData_fixedGradient63_gaussianMSE_unbounded : ∀ (sample : Finset
               (∀ (t : ℝ),
                   MeasureTheory.Integrable fun x => (MaxCaterpillar.Network.eval (family t) x - Max4Jets.max4 x) ^ 2) ∧
                 ¬BddAbove (Set.range fun t => Max4Jets.gaussianMSE (family t))
+Max4Jets.ThresholdChart42.exists_embeddedSevenParameterHalfSpace : ∀ (sample : Finset Max4Jets.Point4),
+  ∃ B, ∃ (hB : ∀ x ∈ sample, B ≤ x 1 ∧ B ≤ x 3), Embedding (Max4Jets.ThresholdChart42.inFiber sample B hB)
+Max4Jets.ThresholdChart42.sameRealization_iff_sameThreshold : ∀ (u v : Max4Jets.ThresholdChart42.Parameters),
+  MaxCaterpillar.Network.eval (MaxCaterpillar.FiniteSampleFiber.ThresholdRescalingEmbedding42.thresholdScale42 u) =
+      MaxCaterpillar.Network.eval (MaxCaterpillar.FiniteSampleFiber.ThresholdRescalingEmbedding42.thresholdScale42 v) ↔
+    u.1 = v.1
+Max4Jets.sampleGermComponent63_attainsEveryGaussianMSE : ∀ (sample : Finset Max4Jets.Point4) (risk : ℝ),
+  0 ≤ risk →
+    ∃ net,
+      JoinedIn (Max4Jets.SampleGermFiber63 sample) Max4Jets.canonicalMax4Network63 net ∧ Max4Jets.gaussianMSE net = risk
+@Max4Jets.constantLabelFiber_contractible : ∀ {N hidden₁ hidden₂ sampleCount : ℕ}
+  (samples : Fin sampleCount → MaxCaterpillar.Point N) (label : ℝ),
+  ContractibleSpace (Max4Jets.ConstantLabelFiber samples label)
+@Max4Jets.constantFunctionFiber_contractible : ∀ {N hidden₁ hidden₂ : ℕ} (label : ℝ),
+  ContractibleSpace (Max4Jets.ConstantFunctionFiber label)
+@Max4Jets.oneObservationFiberHomeomorphParameters : {N hidden₁ hidden₂ : ℕ} →
+  (input : MaxCaterpillar.Point N) →
+    (label : ℝ) →
+      ↑(MaxCaterpillar.FiniteSampleFiber.OneObservationSet input label) ≃ₜ
+        MaxCaterpillar.FiniteSampleFiber.OutputBiasFreeParameterSpace N hidden₁ hidden₂
+Max4Jets.AbsoluteValueExample.functionFiber_disconnected_but_twoSampleFiber_joins : connectedComponentIn
+      Max4Jets.AbsoluteValueExample.functionFiber Max4Jets.AbsoluteValueExample.positiveOrdering ≠
+    connectedComponentIn Max4Jets.AbsoluteValueExample.functionFiber Max4Jets.AbsoluteValueExample.negativeOrdering ∧
+  JoinedIn Max4Jets.AbsoluteValueExample.twoSampleFiber Max4Jets.AbsoluteValueExample.positiveOrdering
+    Max4Jets.AbsoluteValueExample.negativeOrdering
+@Max4Jets.Semialgebraic.empiricalParameterFiber_isSemialgebraic : ∀ {N hidden₁ hidden₂ sampleCount : ℕ}
+  (inputs : Fin sampleCount → MaxCaterpillar.Point N) (labels : Fin sampleCount → ℝ),
+  MaxCaterpillar.FiniteSampleFiber.EmpiricalFiberSemialgebraic.IsSemialgebraic
+    (Max4Jets.Semialgebraic.EmpiricalParameterFiber inputs labels)
 'Max4Jets.oneHiddenWithAffineSkip_cannotRepresentMax4' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Max4Jets.twoHidden_representsMax4_iff_widths' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Max4Jets.fitsEveryFiniteMax4Restriction_iff_widths' depends on axioms: [propext, Quot.sound, Classical.choice]
@@ -165,3 +194,16 @@ Max4Jets.finiteData_fixedGradient63_gaussianMSE_unbounded : ∀ (sample : Finset
 'Max4Jets.finiteData42_no_zeroGaussianMSE' depends on axioms: [propext, Quot.sound, Classical.choice]
 'Max4Jets.finiteData42_gaussianMSE_sInf_eq_zero' depends on axioms: [propext, Quot.sound, Classical.choice]
 'Max4Jets.finiteData_fixedGradient63_gaussianMSE_unbounded' depends on axioms: [propext, Quot.sound, Classical.choice]
+'Max4Jets.ThresholdChart42.exists_embeddedSevenParameterHalfSpace' depends on axioms: [propext,
+ Quot.sound,
+ Classical.choice]
+'Max4Jets.ThresholdChart42.sameRealization_iff_sameThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Max4Jets.sampleGermComponent63_attainsEveryGaussianMSE' depends on axioms: [propext, Quot.sound, Classical.choice]
+'Max4Jets.constantLabelFiber_contractible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Max4Jets.constantFunctionFiber_contractible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Max4Jets.AbsoluteValueExample.functionFiber_disconnected_but_twoSampleFiber_joins' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Max4Jets.Semialgebraic.empiricalParameterFiber_isSemialgebraic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

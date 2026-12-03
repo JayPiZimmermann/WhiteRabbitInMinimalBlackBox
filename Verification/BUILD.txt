@@ -6,9 +6,10 @@ build_command=env -u LEAN_PATH -u LEAN_SRC_PATH lake -KmaxJobs=2 build Max4Jets 
 claims_command=env -u LEAN_PATH -u LEAN_SRC_PATH lake env lean Verification/Claims.lean
 result=both exit 0
 original_commit=e39c3488a9f05369de1b49523bc19043baabf490
-standalone_checkpoint=4caab3bde8e310e4b1948b12ebbe3a5f13f5f4fa
-source_manifest_entries=90
+standalone_checkpoint=76ff786280bba0840494826d39487394b6d9b40f
+source_manifest_entries=115 (113 Lean sources + lean-toolchain + lake-manifest.json)
 source_manifest_check=exit 0
 trust_scan=6 comment/docstring matches; no proof token
 local_import_audit=exit 0
 package_build_symlinked_olean_audit=exit 0
+original_workspace_path_audit=exit 0

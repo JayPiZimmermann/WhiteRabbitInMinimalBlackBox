@@ -8,6 +8,7 @@ import Max4Jets.FiniteData.Jets63
 import Max4Jets.FiniteData.Jets75
 import Max4Jets.FiniteData.Paths63
 import Max4Jets.Gaussian
+import Max4Jets.FiberGeometry
 
 /-!
 # `MAX4`: minimal exact representation and finite-data freedom

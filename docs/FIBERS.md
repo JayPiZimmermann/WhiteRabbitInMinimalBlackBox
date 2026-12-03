@@ -33,7 +33,7 @@ Consequently, these parameter fibers have well-defined semialgebraic dimensions,
 
 The quotient distinction is substantive. [Flinth, Mereta and Pernice](https://arxiv.org/html/2606.02826v2), Lemmas 1.4 and 1.10, prove that joint evaluation and the all-input functional-equivalence relation are semialgebraic. Their Theorem A and Example 3.10 show that a realized-function space can nevertheless fail to be the geometric semialgebraic quotient of parameter space. We therefore do not transfer the parameter-fiber conclusions to that quotient.
 
-The upstream Lean development checks the finite empirical statement through explicit polynomial activation pieces in `EmpiricalFiberSemialgebraic.lean`. `MaximumFunctionFiberSemialgebraic.lean` also checks the all-input MAX argument conditional on an explicit Tarski–Seidenberg projection-closure hypothesis. This is not a completed Lean quantifier-elimination formalization.
+The standalone [fiber-geometry interface](../Max4Jets/FiberGeometry.lean) checks the finite empirical statement through explicit polynomial activation pieces. The upstream `MaximumFunctionFiberSemialgebraic.lean` also checks the all-input MAX argument conditional on an explicit Tarski–Seidenberg projection-closure hypothesis. This is not a completed Lean quantifier-elimination formalization.
 
 ## What dimension measures
 
@@ -55,13 +55,13 @@ For our biased scalar-output two-hidden-layer model,
 \[
 P=h_1(4+1)+h_2(h_1+1)+(h_2+1).
 \]
-This gives 33 parameters at `(4,2)` and 55 at `(6,3)`. These are ambient dimensions, not fiber dimensions. For a *single* observation, however, there is an exact global answer: separate the output bias \(c\) from the remaining parameters \(\eta\), and write \(F_{\eta,c}(x)=G_\eta(x)+c\). The constraint uniquely sets \(c=y-G_\eta(x)\). Hence the one-observation fiber is homeomorphic to \(\mathbb R^{P-1}\): dimensions 32 and 54 respectively. The upstream `ConstantLabelFiber.lean` checks this homeomorphism.
+This gives 33 parameters at `(4,2)` and 55 at `(6,3)`. These are ambient dimensions, not fiber dimensions. For a *single* observation, however, there is an exact global answer: separate the output bias \(c\) from the remaining parameters \(\eta\), and write \(F_{\eta,c}(x)=G_\eta(x)+c\). The constraint uniquely sets \(c=y-G_\eta(x)\). Hence the one-observation fiber is homeomorphic to \(\mathbb R^{P-1}\): dimensions 32 and 54 respectively. The standalone fiber-geometry interface exports this homeomorphism.
 
 ## A concrete picture inside the `(4,2)` fiber
 
 For every finite MAX4 sample, the threshold family supplies \(F_L\) for every \(L\le B\), with \(B\) depending on the sample. Each of its six hidden neurons also has a positive-rescaling symmetry: multiply its incoming weights and bias by \(s>0\), and divide its outgoing weights by \(s\).
 
-The upstream `ThresholdRescalingEmbedding42.lean` proves an actual embedding
+The vendored `ThresholdRescalingEmbedding42.lean` proves an actual embedding
 \[
 (-\infty,B]\times(0,\infty)^6\hookrightarrow\mathcal E_{S,\mathrm{MAX}_4}.
 \]
@@ -91,3 +91,47 @@ For MAX4, we have a different strong statement: for every finite \(S\), the `(6,
 Parameter cardinality is usually uninformative: symmetry already creates continua. Ambient Lebesgue volume is also misleading. For a nonempty dataset, the empirical fiber lies in the graph fixing the output bias from one observation, so it has zero \(P\)-dimensional volume. Different fibers can all have zero ambient volume while having very different intrinsic dimensions and topology.
 
 Useful quantities include local and global dimension, connected-component count, the dimension left after functional equivalence, and the range of meaningful observables such as \(F_\theta(z)\), \(\nabla F_\theta(z)\), or population loss. A distribution over trained parameters would be needed to turn any of these geometric facts into a probability that training selects a bad solution.
+
+## Adding gradient observations
+
+For prescribed gradients \(g_i\in\mathbb R^4\), distinguish
+\[
+\mathcal E^0_{S,y}=\{\theta:F_\theta(x_i)=y_i\},\qquad
+\mathcal E^1_{S,y,g}=\{\theta:F_\theta(x_i)=y_i,\ F_\theta\text{ differentiable at }x_i,
+\ \nabla F_\theta(x_i)=g_i\}.
+\]
+The second is a subset of the first. Requiring a value and gradient at an additional query \(z\) takes a further subset of either one. These are constraints on the classical derivative, not a software convention for a ReLU at zero.
+
+On a fixed strict activation region of parameter space, combine the values and gradients into the observation map \(J_S\). It has \(5k\) scalar outputs. At a point where its rank is locally constant, the local dimension of its fiber is \(P-\operatorname{rank}DJ_S\). Gradient observations add at most \(4k\) independent differential constraints; they need not add that many. Positive neuron rescalings still preserve every observation because they preserve the entire function.
+
+For MAX4, two different questions must be separated. At a unique winner, the correct gradient is the corresponding \(e_i\). At a top tie, MAX4 has no classical gradient; specifying one there asks for a differentiable interpolant with a different local behavior. Arbitrary gradient labels at the samples may also be incompatible with a chosen small architecture.
+
+Correct sampled gradients do not remove our counterexample. Taking the `(4,2)` threshold strictly below all sampled carrier coordinates makes the network equal MAX4 on a neighborhood of every sample. Every unique-winner sample therefore has the correct gradient throughout this threshold family and under all six rescaling symmetries. The off-sample function still changes with the threshold.
+
+For finite ReLU networks, a true value and gradient determine the entire local affine germ: differentiability forces the function to be exactly affine on some neighborhood. The generic finite-CPWL statement is now checked upstream in `FiniteCPWLDifferentiableGerm.lean`. Thus at a unique-winner MAX4 sample, correct value and gradient are equivalent to agreement with MAX4 on some neighborhood of that point. The neighborhood is not prescribed in advance and may shrink as the network changes.
+
+Likewise, the checked `(6,3)` construction preserves the full MAX4 germ near every training input while prescribing an off-sample value and gradient when the query has at most two maximizers and the requested output differs from MAX4. Consequently, imposing correct gradients at every unique-winner training sample leaves that off-sample freedom intact. The size of the preserved neighborhoods may depend on the constructed network; this is not agreement on a fixed neighborhood chosen in advance.
+
+A stronger upstream theorem, `FixedJetCarrierSampleGermRisk.lean`, now keeps that query value and gradient fixed while making Gaussian mean squared error unbounded. Thus, for any finite sample of unique-winner inputs, correct values and correct gradients at every training input coexist with a prescribed query value, a prescribed query gradient, and arbitrarily large population error. The query still must have at most two maximizing coordinates, and its prescribed output must differ from MAX4. This theorem does not yet prescribe every positive risk exactly. Its source SHA is `6f95cd5c39b97fe906961d2d946951c3bad3e28a4d07922f90320d01a7a143be`; its VCA-CPU receipt records only the standard axioms.
+
+Adding genuine derivative constraints also changes a basic topological property. Value fibers are closed, but value-and-gradient fibers need not be. Consider the fixed-architecture family
+\[
+f_t(x)=\sigma(x-t),\qquad t>0.
+\]
+Every member has value zero and derivative zero at the sampled input zero. Its parameters converge as \(t\downarrow0\), but the limit \(f_0=\sigma\) is not differentiable there. This is checked upstream in `NonclosedTrueJetFiber.lean`, using a biased `(1,1)` two-hidden-layer realization. The same phenomenon is possible with one hidden layer. The example concerns the true derivative of the realized function, independently of any automatic-differentiation convention at a kink.
+
+The fixed finite value-and-gradient fiber is still semialgebraic by the usual Tarski–Seidenberg argument: derivative existence and its prescribed value can be expressed by a first-order remainder condition over the reals. Consequently it has finitely many connected components. This standard consequence is not yet a Lean theorem in the package. Shrinking a fiber by gradient constraints can remove or split connected components; it cannot connect points that were in different components of the original fiber.
+
+## Moving or adding the samples
+
+For \(S\subseteq T\), one has \(\mathcal E_{T,f}\subseteq\mathcal E_{S,f}\). Adding observations cannot merge two components of the old fiber: every connected subset of the new fiber is still connected in the old one. It can split a surviving component or remove components. Set inclusion therefore does not imply a monotone component count.
+
+Even for `(4,2)`, the number of observations alone is insufficient to describe the fiber. One observation gives \(\mathbb R^{32}\). Any finite sample lying on one MAX4 level set has common labels, so its fiber is contractible, however many distinct points it contains.
+
+A new upstream Lean theorem, `Max42EmpiricalDisconnected.lean`, supplies the other side: one finite MAX4 sample has **at least two connected components** in its `(4,2)` parameter fiber. That sample forces the square first-hidden-layer matrix \(W_1\) to be invertible in every fitting network. Its determinant therefore cannot change sign along a connected subset of the fiber. Swapping two first-hidden neurons preserves every output and reverses the determinant, producing points on both sides. The positive-determinant sector is both open and closed relative to the fiber.
+
+This is a statement about labelled physical parameters. The two sides are exchanged by a neuron permutation, so the argument does not establish disconnection after quotienting those permutations. It also does not determine the exact number of components. The current finite witness is large, and the smallest sample producing disconnection remains open.
+
+The same witness already consists entirely of unique-winner MAX4 inputs. The upstream theorem `Max42CorrectGradientFiberDisconnected.lean` proves that its fiber remains nonempty and has at least two connected components after imposing every correct classical training gradient. A sufficiently low threshold gives a member; relabelling two first-hidden neurons preserves its whole function and all derivatives while reversing the determinant. Thus both the value-only and value-plus-gradient fibers exhibit this raw-parameter disconnection. The source SHA is `a0a817aa54267faa18e0a624ad788d70488bf32997f8e86da56520b6e061fa2e`.
+
+There is a useful general control on design dependence. For a fixed architecture and fixed \(k\), the joint set of parameters and MAX-labelled input tuples satisfying the observations is semialgebraic. Hardt's triviality theorem partitions the input-design space into finitely many semialgebraic pieces over each of which the parameter fibers are semialgebraically homeomorphic. Thus only finitely many topological types occur at fixed \(k\); the theorem does not tell us their component counts or supply the partition for `(4,2)`. This is a consequence of standard real algebraic geometry, not a completed Lean classification here. See [Hardt triviality, Theorem 2.25](https://people.orie.cornell.edu/aslewis/publications/13-semi.pdf).

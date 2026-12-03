@@ -4,7 +4,7 @@ Companion to **A white rabbit in a minimal black box**: a short article and a se
 
 The article draft is [docs/ARTICLE.md](docs/ARTICLE.md). The [proof appendix](docs/PROOFS.md), [global minimality proof](docs/MINIMALITY_APPENDIX.md), [finite-width proof](docs/FINITE_MINIMALITY_APPENDIX.md), and [related-work comparison](docs/RELATED_WORK.md) provide the details. The declaration map is `docs/MINIMALITY_PROOF_MAP.txt`.
 
-The [fiber guide](docs/FIBERS.md) distinguishes parameter redundancy from off-sample functional freedom and records the relevant literature. The [figure gallery](figures/README.md) contains five article drafts with vector exports and reproducible sources. The guide explicitly identifies newer upstream results not yet exported by this standalone package.
+The [fiber guide](docs/FIBERS.md) distinguishes parameter redundancy from off-sample functional freedom and records the relevant literature. The [geometric guide](docs/GEOMETRY.md) explains the two hidden layers using zonotopes and convex hulls; the [shallow comparison](docs/SHALLOW_COMPARISON.md) gives a four-kink obstruction at minimal shallow MAX2 width. The [figure gallery](figures/README.md) contains five article drafts with vector exports and reproducible sources. These guides explicitly identify newer upstream results not yet exported by this standalone package.
 
 The model has real weights and biases, two hidden ReLU layers, a scalar affine output, and no skip connections. A gradient is a classical Fréchet derivative, including at a query where MAX4 itself may be nondifferentiable.
 
@@ -23,6 +23,9 @@ The standalone Lean package checks the following results:
 - The entire `(4,2)` exact finite-sample fiber has Gaussian mean squared error infimum zero and no zero-risk member.
 - Exact finite interpolation with arbitrarily small population mean squared error holds under every probability law with finite coordinate second moments, including laws with mass on coordinate ties. Strict positivity is not asserted for those general laws.
 - At `(6,3)`, Gaussian mean squared error is unbounded among finite-data interpolants with any fixed gradient at a query having at most two maximizers. This family does not fix a common query output.
+- The fiber-geometry interface checks finite empirical semialgebraicity, a seven-parameter `(4,2)` threshold/rescaling embedding, contractibility for constant labels, the one-observation fiber homeomorphism, and explicit distinctions between function-fiber and empirical-fiber connectivity. It also checks every Gaussian risk in one `(6,3)` sample-germ path component, without fixing a query value and gradient.
+
+Newer upstream checks, documented in the fiber guide, show sample-dependent disconnection at `(4,2)`, persistence of the threshold chart under correct sampled gradients, and unbounded Gaussian error while simultaneously fixing an off-sample value and gradient and preserving every sample germ at `(6,3)`. These newer sources are not yet vendored into this package.
 
 The full joint `(6,3)` theorem remains open, as does arbitrary output at every preassigned unseen query within `(4,2)`. Global `(6,3)` minimality refers to MAX4 representation at the minimum hidden depth, not to the minimum architecture of each interpolant's own realized function. Finite `(4,2)` minimality refers to fitting every finite MAX4 restriction.
 

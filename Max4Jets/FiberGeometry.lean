@@ -1,0 +1,179 @@
+import Max4Jets.Gaussian
+import Max4Jets.FiniteData.Paths63
+import research.finite_sample_fibers_20261202.ThresholdRescalingEmbedding42
+import research.finite_sample_fibers_20261202.Max63SampleComponentAllGaussianRisks
+import research.finite_sample_fibers_20261202.ConstantLabelFiber
+import research.finite_sample_fibers_20261202.AbsFunctionFiberDisconnected
+import research.finite_sample_fibers_20261202.EmpiricalFiberSemialgebraic
+
+/-!
+# Geometry and topology of finite-data parameter fibers
+
+All statements concern the ordinary, unquotiented physical parameter space.
+An embedded seven-parameter chart is a certified subset, not an assertion
+that the complete fiber has dimension seven. A constructed path between two
+points does not assert that the complete fiber is connected.
+-/
+
+set_option autoImplicit false
+noncomputable section
+
+namespace Max4Jets
+
+open Set
+
+namespace ThresholdChart42
+
+/-- One threshold and six positive hidden-neuron rescaling coordinates. -/
+abbrev Parameters :=
+  MaxCaterpillar.FiniteSampleFiber.ThresholdRescalingEmbedding42.ThresholdScaleParameters
+
+/-- The half-space restricting the threshold coordinate to `threshold ≤ B`. -/
+abbrev HalfSpace (B : Real) :=
+  MaxCaterpillar.FiniteSampleFiber.ThresholdRescalingEmbedding42.ThresholdScaleHalfSpace B
+
+/-- The checked chart, with codomain restricted to the exact finite-data
+`MAX4` fiber. -/
+abbrev inFiber :=
+  MaxCaterpillar.FiniteSampleFiber.ThresholdRescalingEmbedding42.thresholdScale42InFiber
+
+/-- Every finite `MAX4` sample fiber at widths `(4,2)` contains an embedded
+copy of `(-∞,B] × (0,∞)^6` for some sample-dependent bound `B`. -/
+theorem exists_embeddedSevenParameterHalfSpace (sample : Finset Point4) :
+    ∃ (B : Real) (hB : ∀ x ∈ sample, B ≤ x 1 ∧ B ≤ x 3),
+      Embedding (inFiber sample B hB) :=
+  MaxCaterpillar.FiniteSampleFiber.ThresholdRescalingEmbedding42.exists_embedded_thresholdScale42_halfSpace
+    sample
+
+/-- Within the chart, two parameter points realize the same global function
+exactly when their threshold coordinates agree. -/
+theorem sameRealization_iff_sameThreshold (u v : Parameters) :
+    (MaxCaterpillar.FiniteSampleFiber.ThresholdRescalingEmbedding42.thresholdScale42 u).eval =
+      (MaxCaterpillar.FiniteSampleFiber.ThresholdRescalingEmbedding42.thresholdScale42 v).eval ↔
+      u.1 = v.1 :=
+  MaxCaterpillar.FiniteSampleFiber.ThresholdRescalingEmbedding42.thresholdScale42_same_realization_iff
+    u v
+
+end ThresholdChart42
+
+/-- The canonical globally correct `(6,3)` `MAX4` network used as the base
+point for the checked sample-germ component. -/
+abbrev canonicalMax4Network63 : TwoHiddenNetwork 6 3 :=
+  MaxCaterpillar.Frontier.maxFourNet
+
+theorem canonicalMax4Network63_representsMax4 :
+    RepresentsMax4 canonicalMax4Network63 :=
+  MaxCaterpillar.Frontier.maxFourNet_eval
+
+/-- For every finite sample, every nonnegative standard-Gaussian MSE is
+attained inside the same sample-germ path component as the canonical global
+`MAX4` network. This does not simultaneously prescribe a query jet. -/
+theorem sampleGermComponent63_attainsEveryGaussianMSE
+    (sample : Finset Point4) (risk : Real) (hrisk : 0 ≤ risk) :
+    ∃ net : TwoHiddenNetwork 6 3,
+      JoinedIn (SampleGermFiber63 sample) canonicalMax4Network63 net ∧
+      gaussianMSE net = risk :=
+  MaxCaterpillar.FiniteSampleFiber.max63_sampleGerm_globalComponent_attains_every_gaussianRisk
+    sample risk hrisk
+
+/-! ## Contractible and one-observation fibers -/
+
+/-- Networks fitting a common scalar label on an indexed finite sample. -/
+abbrev ConstantLabelFiber {N hidden₁ hidden₂ sampleCount : Nat}
+    (samples : Fin sampleCount → MaxCaterpillar.Point N) (label : Real) :=
+  MaxCaterpillar.FiniteSampleFiber.ConstantLabelFiber
+    (h₁ := hidden₁) (h₂ := hidden₂) samples label
+
+/-- Every finite constant-label empirical fiber is contractible, for every
+input dimension and pair of hidden widths. -/
+theorem constantLabelFiber_contractible
+    {N hidden₁ hidden₂ sampleCount : Nat}
+    (samples : Fin sampleCount → MaxCaterpillar.Point N) (label : Real) :
+    ContractibleSpace
+      (ConstantLabelFiber (hidden₁ := hidden₁) (hidden₂ := hidden₂)
+        samples label) :=
+  MaxCaterpillar.FiniteSampleFiber.constantLabelFiber_contractibleSpace
+    samples label
+
+/-- Networks representing a fixed constant function on every input. -/
+abbrev ConstantFunctionFiber {N hidden₁ hidden₂ : Nat} (label : Real) :=
+  MaxCaterpillar.FiniteSampleFiber.ConstantFunctionFiber
+    (N := N) (h₁ := hidden₁) (h₂ := hidden₂) label
+
+/-- Every all-input constant-function fiber is contractible. -/
+theorem constantFunctionFiber_contractible
+    {N hidden₁ hidden₂ : Nat} (label : Real) :
+    ContractibleSpace
+      (ConstantFunctionFiber (N := N) (hidden₁ := hidden₁)
+        (hidden₂ := hidden₂) label) :=
+  MaxCaterpillar.FiniteSampleFiber.constantFunctionFiber_contractibleSpace label
+
+/-- The parameter arrays other than the single scalar output bias. -/
+abbrev OutputBiasFreeParameters (N hidden₁ hidden₂ : Nat) :=
+  MaxCaterpillar.FiniteSampleFiber.OutputBiasFreeParameterSpace
+    N hidden₁ hidden₂
+
+/-- Exact shape of a one-observation empirical fiber: it is homeomorphic to
+all network parameters except the output bias, which the observation fixes
+as a graph over the remaining parameters. -/
+abbrev oneObservationFiberHomeomorphParameters
+    {N hidden₁ hidden₂ : Nat} (input : MaxCaterpillar.Point N) (label : Real) :=
+  MaxCaterpillar.FiniteSampleFiber.oneObservationFiberHomeomorphParameters
+    (h₁ := hidden₁) (h₂ := hidden₂) input label
+
+/-! ## Function fibers versus empirical fibers -/
+
+namespace AbsoluteValueExample
+
+/-- The seven physical parameters of a biased shallow width-two network with
+an affine scalar output. -/
+abbrev Parameters := MaxCaterpillar.FiniteSampleFiber.Grigsby.MarkedParams
+
+abbrev functionFiber : Set Parameters :=
+  MaxCaterpillar.FiniteSampleFiber.Grigsby.affineShallowAbsFiber
+abbrev twoSampleFiber : Set Parameters :=
+  MaxCaterpillar.FiniteSampleFiber.Grigsby.affineShallowTwoSampleFiber
+abbrev positiveOrdering : Parameters :=
+  MaxCaterpillar.FiniteSampleFiber.Grigsby.positiveOrdering
+abbrev negativeOrdering : Parameters :=
+  MaxCaterpillar.FiniteSampleFiber.Grigsby.negativeOrdering
+
+/-- The two neuron orderings lie in different connected components of the
+all-input absolute-value fiber but are joined after retaining only the two
+observations at `-1` and `1`. -/
+theorem functionFiber_disconnected_but_twoSampleFiber_joins :
+    connectedComponentIn functionFiber positiveOrdering ≠
+        connectedComponentIn functionFiber negativeOrdering ∧
+      JoinedIn twoSampleFiber positiveOrdering negativeOrdering :=
+  MaxCaterpillar.FiniteSampleFiber.Grigsby.affineShallow_finiteSamples_merge_allInput_components
+
+end AbsoluteValueExample
+
+/-! ## Semialgebraic finite empirical fibers -/
+
+namespace Semialgebraic
+
+/-- Coordinate-space empirical fiber of a canonical two-hidden-layer ReLU
+network on an indexed finite batch. -/
+abbrev EmpiricalParameterFiber {N hidden₁ hidden₂ sampleCount : Nat}
+    (inputs : Fin sampleCount → MaxCaterpillar.Point N)
+    (labels : Fin sampleCount → Real) :=
+  MaxCaterpillar.FiniteSampleFiber.EmpiricalFiberSemialgebraic.CoordinateActualBatchFiber
+    (h₁ := hidden₁) (h₂ := hidden₂) inputs labels
+
+/-- Every finite empirical parameter fiber is semialgebraic in the physical
+parameter coordinates. No quotient, global function fiber, manifold, or
+dimension statement is included. -/
+theorem empiricalParameterFiber_isSemialgebraic
+    {N hidden₁ hidden₂ sampleCount : Nat}
+    (inputs : Fin sampleCount → MaxCaterpillar.Point N)
+    (labels : Fin sampleCount → Real) :
+    MaxCaterpillar.FiniteSampleFiber.EmpiricalFiberSemialgebraic.IsSemialgebraic
+      (EmpiricalParameterFiber (hidden₁ := hidden₁) (hidden₂ := hidden₂)
+        inputs labels) :=
+  MaxCaterpillar.FiniteSampleFiber.EmpiricalFiberSemialgebraic.isSemialgebraic_coordinateActualBatchFiber
+    inputs labels
+
+end Semialgebraic
+
+end Max4Jets
