@@ -161,4 +161,33 @@ theorem finiteData_atMostTwoMaximizers_fixedJet63_exactPositiveGaussianMSE
   MaxCaterpillar.FiniteSampleFiber.exists_same63_atMostTwoMaximizers_fixed_jet_every_positive_gaussianRisk_carrier
     sample query hquery hmax output houtput gradient risk hrisk
 
+/-- The exact-positive-risk construction also preserves the correct
+standard-basis derivative at every uniquely maximized sampled input. In fact,
+it preserves the complete `MAX4` germ at every sample, including tied ones;
+the derivative conclusion is restricted to unique winners because `MAX4` is
+nondifferentiable at ties. -/
+theorem finiteData_atMostTwoMaximizers_fixedJet63_exactPositiveGaussianMSE_preservingSampleDerivatives
+    (sample : Finset Point4) (query : Point4) (hquery : query ∉ sample)
+    (hmax : HasAtMostTwoMaximizers query)
+    (output : Real) (houtput : output ≠ max4 query)
+    (gradient : Point4) (risk : Real) (hrisk : 0 < risk) :
+    ∃ net : TwoHiddenNetwork 6 3,
+      FitsMax4On sample net ∧
+      (∀ x ∈ sample, net.eval =ᶠ[nhds x] max4) ∧
+      (∀ x ∈ sample,
+        MaxCaterpillar.FiniteSampleFiber.HasUniqueMaximum x →
+          ∃ i : Fin 4,
+            (∀ j : Fin 4, j ≠ i → x j < x i) ∧
+            HasFDerivAt net.eval
+              (inputGradientCLM (standardBasisGradient i)) x) ∧
+      net.eval query = output ∧
+      HasFDerivAt net.eval (inputGradientCLM gradient) query ∧
+      gaussianMSE net = risk := by
+  obtain ⟨net, hfit, hgerms, hvalue, hderiv, hrisk'⟩ :=
+    finiteData_atMostTwoMaximizers_fixedJet63_exactPositiveGaussianMSE
+      sample query hquery hmax output houtput gradient risk hrisk
+  refine ⟨net, hfit, hgerms, ?_, hvalue, hderiv, hrisk'⟩
+  intro x hx hunique
+  exact sampleGerm_hasTargetGradient63 net x (hgerms x hx) hunique
+
 end Max4Jets

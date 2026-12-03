@@ -83,4 +83,6 @@ The overflow gets a second job: it guards the query correction. On the samples, 
 
 ## Exact scope
 
-The sample is arbitrary, including tied MAX4 inputs. This theorem guarantees their values; it does not assert preservation of the full MAX4 germ at every tied training input. Nor does it yet control Gaussian MSE. Combining it with the earlier unique-maximum construction yields arbitrary off-target output and arbitrary gradient at every omitted query, with no tie assumption. Correct output with arbitrary gradient at a unique-max query remains open.
+The sample is arbitrary, including tied MAX4 inputs. A checked strengthening also preserves MAX4 on a neighborhood of every training input with a unique maximizer. In particular, if coordinate \(i\) uniquely wins at \(s\), then \(\nabla F(s)=e_i\). The routing inequalities can be chosen strict, so the selected coordinate and the inactive correction remain unchanged nearby. This is checked upstream in `GeneralQuadRawJointSampleGerms.lean` and `GeneralQuadRawJointSampleGermPermutation.lean`.
+
+At tied training inputs, the theorem guarantees the correct value but does not assert preservation of the full MAX4 germ. MAX4 itself has no classical gradient there. Nor does this theorem yet control Gaussian MSE. Combining the tied-query construction with the earlier unique-maximum construction yields arbitrary off-target output and arbitrary gradient at every omitted query, with no tie assumption. Correct output with arbitrary gradient at a unique-max query remains open.

@@ -25,8 +25,12 @@ core `ActiveHatSampleGermsCore.lean` (SHA-256
 and the unified pair-dominance proof `ActiveHatSampleGermsUnified.lean`
 (SHA-256
 `668de8434e216476bdb469f2555bf868c6e6c53db7b65cc3756104d05738daac`).
-The earlier duplicated unique/double-maximum headline proof is not part of
-this package.
+The earlier duplicated unique/double-maximum headline proof
+`ActiveHatSampleGerms.lean` is now included solely because the checked
+universal unique-sample-germ wrapper imports its unique-query theorem and
+derivative helper. The split Core/Unified pair remains the primary public
+dependency for the stronger all-sample-germ result on the at-most-two query
+stratum.
 
 The universal finite-value joint-jet theorem is vendored through
 `GeneralQuadRawJointUniversalWrongOutput.lean` (upstream SHA-256
@@ -49,6 +53,31 @@ and, for the universal wrapper,
 The only package-local changes replace stale draft-status docstrings with the
 status established by the dependency-aware VCA-CPU replays; theorem and proof
 text is unchanged.
+
+`GeneralQuadRawJointUniversalSampleGerms.lean` (SHA-256
+`a129d54adfdefde934631092ff652b987a88844abab1be5694176a934e4e9912`)
+strengthens the universal wrong-output theorem at the sample points. For an
+arbitrary finite sample, including tied inputs, it preserves the complete
+`MAX4` germ and hence the correct standard-basis derivative at every sampled
+input with a unique maximizer. It makes no germ or derivative assertion at
+tied sampled inputs. The selected-pair source and permutation wrapper have
+upstream SHA-256 values
+`f1daae2131c3d3e276a65a634b5ac7ae48b1993e39ae057617766f67d08d97ac`
+and
+`0536b5e311a213682ec8f19895c490225f14ae69605d510c9e0ff0c8b1bbdcea`.
+The former is vendored byte-identically; the latter has package-local SHA-256
+`44cc1f680d306b449682b671e9c9c79d737e07ac1c6f7dfd80794212a3579333`
+after the same comment-only checked-status repair used above.
+
+The checked construction explanation is completed by
+`GeneralQuadRawJointRampNormalForm.lean` (SHA-256
+`04bed77474da480849ba2cb9d41a97ea480db75039badc99423928df0078f698`).
+It rewrites the signed raw pair as two truncated ramps and proves the low,
+high, central, and overflow regimes used to read the construction. Its sole
+new proof dependency is `GeneralQuadRawJointSmallRisk.lean` (SHA-256
+`ab8f28b750892bff789594571cd063a7a6a70767aae16d7659f4c1fd3dd581ab`).
+These internal scalar normal forms are compiled with the public module but
+are intentionally kept out of the paper-facing theorem type.
 
 An unused import of the finite-valued Lukasiewicz-network development was
 removed from `TwoHiddenJetReplacement.lean`. Consequently no `MaxNN` source

@@ -1,8 +1,10 @@
 import Max4Jets.FiniteData.Jets
 import research.finite_sample_fibers_20261202.ActiveHatSampleGermsUnified
 import research.finite_sample_fibers_20261202.GeneralQuadRawJointUniversalWrongOutput
+import research.finite_sample_fibers_20261202.GeneralQuadRawJointUniversalSampleGerms
+import research.finite_sample_fibers_20261202.GeneralQuadRawJointRampNormalForm
 
-/-! # Same-architecture arbitrary jets on the at-most-two-maximizer stratum -/
+/-! # Same-architecture arbitrary jets for finite `MAX4` data -/
 
 set_option autoImplicit false
 
@@ -128,5 +130,62 @@ theorem sampleGerm_hasTargetGradient63
   obtain ⟨i, hi⟩ := hmax
   refine ⟨i, hi, ?_⟩
   exact (max4_hasFDerivAt_of_uniqueWinner x i hi).congr_of_eventuallyEq hgerm
+
+/-- At every unsampled query, with no restriction on the query's maximizing
+coordinates, arbitrary wrong output and arbitrary gradient coexist with the
+correct `MAX4` germ and standard-basis derivative at every uniquely maximized
+sampled input. The finite sample itself is arbitrary and may contain ties;
+no germ or derivative assertion is made at its tied inputs. -/
+theorem finiteData_arbitraryOffSampleWrongOutputJet63_preservingUniqueSampleDerivatives
+    (sample : Finset Point4) (query : Point4) (hquery : query ∉ sample)
+    (output : Real) (houtput : output ≠ max4 query) (gradient : Point4) :
+    ∃ net : TwoHiddenNetwork 6 3,
+      FitsMax4On sample net ∧
+      (∀ x ∈ sample,
+        MaxCaterpillar.FiniteSampleFiber.HasUniqueMaximum x →
+          net.eval =ᶠ[nhds x] max4) ∧
+      (∀ x ∈ sample,
+        MaxCaterpillar.FiniteSampleFiber.HasUniqueMaximum x →
+          ∃ i : Fin 4,
+            (∀ j : Fin 4, j ≠ i → x j < x i) ∧
+            HasFDerivAt net.eval
+              (inputGradientCLM (standardBasisGradient i)) x) ∧
+      net.eval query = output ∧
+      HasFDerivAt net.eval (inputGradientCLM gradient) query := by
+  obtain ⟨net, hfit, hgerms, hvalue, hderiv⟩ :=
+    MaxCaterpillar.FiniteSampleFiber.exists_same63_universal_arbitrary_offtarget_jet_preserving_unique_sample_germs
+      sample query output gradient hquery houtput
+  refine ⟨net, hfit, hgerms, ?_, hvalue, hderiv⟩
+  intro x hx hmax
+  exact sampleGerm_hasTargetGradient63 net x (hgerms x hx hmax) hmax
+
+/-- With the query output left free, every input gradient occurs at every
+unsampled query in the exact `(6,3)` architecture, with no restriction on the
+query's maximizing coordinates. The network preserves the full `MAX4` germ
+and correct standard-basis derivative at each uniquely maximized sampled
+input; the arbitrary finite sample may also contain ties. -/
+theorem finiteData_arbitraryGradient63_preservingUniqueSampleDerivatives
+    (sample : Finset Point4) (query : Point4) (hquery : query ∉ sample)
+    (gradient : Point4) :
+    ∃ net : TwoHiddenNetwork 6 3,
+      FitsMax4On sample net ∧
+      (∀ x ∈ sample,
+        MaxCaterpillar.FiniteSampleFiber.HasUniqueMaximum x →
+          net.eval =ᶠ[nhds x] max4) ∧
+      (∀ x ∈ sample,
+        MaxCaterpillar.FiniteSampleFiber.HasUniqueMaximum x →
+          ∃ i : Fin 4,
+            (∀ j : Fin 4, j ≠ i → x j < x i) ∧
+            HasFDerivAt net.eval
+              (inputGradientCLM (standardBasisGradient i)) x) ∧
+      HasFDerivAt net.eval (inputGradientCLM gradient) query := by
+  let output : Real := max4 query + 1
+  have houtput : output ≠ max4 query := by
+    dsimp only [output]
+    linarith
+  obtain ⟨net, hfit, hgerms, hsampleDerivatives, _hvalue, hderiv⟩ :=
+    finiteData_arbitraryOffSampleWrongOutputJet63_preservingUniqueSampleDerivatives
+      sample query hquery output houtput gradient
+  exact ⟨net, hfit, hgerms, hsampleDerivatives, hderiv⟩
 
 end Max4Jets

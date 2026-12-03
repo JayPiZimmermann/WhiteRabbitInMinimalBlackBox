@@ -49,17 +49,19 @@ The threshold changes with the exam. No finite exam contains negative infinity.
 
 Under standard Gaussian input, sending \(L\) to \(-\infty\) also makes the mean squared error tend to zero. Every finite threshold still has positive error; indeed, every \((4,2)\) network does. [Safran, Reichman and Valiant](https://arxiv.org/abs/2307.09212v2) already showed fixed-architecture approximation by diverging weights. Here a moving bias gives exact finite interpolation inside an architecture whose population-error infimum is unattainable.
 
-Now put the saved neurons back. Inside the globally minimal \((6,3)\) architecture, they can implement a correction that vanishes on the sample and activates at a chosen unseen input \(z\). Its height changes the output; its tilt changes the input gradient.
+Now put the saved neurons back. Inside the globally minimal \((6,3)\) architecture, we can hide a prescribed affine function near a chosen unseen input \(z\), while keeping the sample answers correct. Its height specifies the output; its tilt specifies the gradient.
 
-The hiding place is an affine projection \(\ell\) with \(\ell(z)=0\) and \(|\ell(s)|\ge1\) for every sample. Choose a direction perpendicular to none of the finitely many vectors \(s-z\), then rescale. The saved two first-hidden-layer neurons and one second-hidden-layer neuron turn that projection into the correction.
+The hiding place starts with an affine projection \(\ell\) with \(\ell(z)=0\) and \(|\ell(s)|\ge1\) for every sample. Choose a direction perpendicular to none of the finitely many vectors \(s-z\), then rescale. At a unique-max query, the two extra first-hidden-layer neurons and one extra second-hidden-layer neuron implement the correction. At a tied query, we also rearrange the existing first-hidden-layer neurons into two capped ramps: saturated on the sample, linear near the query.
 
 **The checked result:** for any finite MAX₄-labelled sample \(S\), any \(z\notin S\), any real \(o\ne f(z)\), and any vector \(g\in\mathbb R^4\), some biased \((6,3)\) network satisfies
 \[
 F|_S=f|_S,\qquad F(z)=o,\qquad \nabla F(z)=g.
 \]
-Sample locations are unrestricted; their labels are MAX₄. There is now no tie condition on the query: tied maxima are handled by a [signed rearrangement of the first hidden layer](TIED_QUERY_CONSTRUCTION.md). At tied queries we can also prescribe the correct output together with any gradient. The remaining case is a unique maximum with the correct output and an arbitrary gradient.
+Moreover, at every training input with a unique winning coordinate \(i\), the same network has the correct gradient \(e_i\). It even equals MAX₄ on a neighborhood of each such input. Sample locations are unrestricted, including ties; their labels are MAX₄. At a training tie, MAX₄ itself has no classical gradient.
 
-For queries with at most two maximizing coordinates, a stronger result keeps \(F=f\) on a neighborhood of every training input and lets us choose the standard-Gaussian mean squared error to be **any positive number**. Training gradients remain \(e_i\) at unique winners, while the unseen output and gradient stay fixed. All these risks occur in one path component of the constrained parameter fiber. Extending this Gaussian statement to three- and four-way query ties remains open. Zero is excluded because the prescribed unseen output is wrong.
+There is no tie condition on the query: tied maxima are handled by a [signed rearrangement of the first hidden layer](TIED_QUERY_CONSTRUCTION.md). At tied queries we can also prescribe the correct output together with any gradient. The remaining case is a unique maximum with the correct output and an arbitrary gradient.
+
+There is also a population-error version: `(6,3)` families can keep every training value and the prescribed unseen output and gradient fixed while their standard-Gaussian mean squared error grows without bound. This statement has no query tie restriction either. Its Gaussian argument is separate from the construction above; the training-gradient guarantee is not being inferred from it.
 
 Arbitrary finite value-and-gradient interpolation is already known; see [Czarnecki et al., Proposition 1](https://papers.neurips.cc/paper_files/paper/2017/file/758a06618c69880a6cee5314ee42d52f-Paper.pdf). The point here is how little architecture it takes, regardless of how many MAX-labelled samples we collect.
 

@@ -109,11 +109,19 @@ F(x)&=A(x)+L+c\left(1-\frac{A(x)-A(z)}c
 \]
 The realized network is differentiable at the query even though MAX4 itself is not. Cancellation is an identity of functions, not a choice of derivative convention at a ReLU corner.
 
-This proves the stated joint theorem for one or two maximizing coordinates. Choosing \(o=f(z)+1\) gives arbitrary-gradient freedom without prescribing an output on the same query class. The construction divides by \(c\); it does not settle \(o=f(z)\). Three- and four-way maximizing ties also remain outside this theorem. These are gaps in the construction, not architecture impossibility results.
+This proves the joint theorem for one or two maximizing coordinates. The construction divides by \(c\), so it does not settle \(o=f(z)\). Its pair-dominance condition also excludes three- and four-way query ties. The capped-ramp construction below supplies those tied-query cases.
 
 The strict choice of \(L\) makes \(F_L=f\) on a neighborhood of every sample, and the strict cutoff margin makes the correction zero there. Therefore \(F=f\) locally at every sampled input. At a sampled input with unique maximizer \(i\), the gradient is exactly \(e_i\). With several maximizing coordinates, the network retains MAX4's nondifferentiable local behavior. Ties among losing coordinates cause no such problem.
 
 The standalone theorem uses this unified pair-dominance proof. Its strict-margin helpers and construction replace the earlier separate unique- and double-maximum proofs.
+
+## Completing the theorem at tied queries
+
+At a tied maximum, rearrange the first four first-hidden-layer neurons into two capped ramps. On the finite sample, one ramp is saturated and the other is zero, recovering the correct pairwise maximum. Near the query, both ramps are linear, and their sum becomes the prescribed affine function. Their overflow switches off the third second-hidden-layer neuron on the sample and leaves it constant near the query. The [explicit capped-ramp proof](TIED_QUERY_CONSTRUCTION.md) gives all six first-hidden-layer features and all three second-hidden-layer features.
+
+This construction permits any output and gradient at a tied query, including the correct output. It preserves MAX4 locally at every unique-winner training input; arbitrary tied training inputs are still fitted in value. Combining it with the affine-hat construction at unique maxima gives the main theorem with no query tie condition. Choosing \(o=f(z)+1\) gives arbitrary-gradient freedom at every omitted query. Only the unique-max query with correct output and arbitrary gradient remains open.
+
+The main interpolation proof ends here. Gaussian error bounds and paths inside the parameter fiber are separate refinements; exact prescribed loss is not needed for this theorem.
 
 ## A parameter path preserving all sample germs
 
