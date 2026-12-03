@@ -4,7 +4,7 @@ Here is an exercise that sounds like a contradiction.
 
 Let \(f(x)=\max(x_1,x_2,x_3,x_4)\). Computing it **everywhere** requires at least two hidden ReLU layers. With exactly two, the smallest possible widths are \((6,3)\): six neurons in the first hidden layer, three in the second. Biases are allowed; skip connections are not.
 
-Yet **every finite dataset labelled by \(f\) can be fitted exactly by a \((4,2)\) network.** Any number of samples. Any placement. All four coordinates can take turns winning.
+Yet **every finite dataset labelled by \(f\) can be fitted exactly by a \((4,2)\) network.** Any number of samples. Any placement. All four coordinates can take turns winning. These widths are themselves minimal for this finite-sample requirement.
 
 Where did the missing neurons go?
 
@@ -47,6 +47,8 @@ The distinction is
 \]
 The threshold changes with the exam. No finite exam contains negative infinity.
 
+Under standard Gaussian input, sending \(L\) to \(-\infty\) also makes the mean squared error tend to zero. Every finite threshold still has positive error; indeed, every \((4,2)\) network does. [Safran, Reichman and Valiant](https://arxiv.org/abs/2307.09212v2) already showed fixed-architecture approximation by diverging weights. Here a moving bias gives exact finite interpolation inside an architecture whose population-error infimum is unattainable.
+
 Now put the saved neurons back. Inside the globally minimal \((6,3)\) architecture, they can implement a correction that vanishes on the sample and activates at a chosen unseen input \(z\). Its height changes the output; its tilt changes the input gradient.
 
 The hiding place is an affine projection \(\ell\) with \(\ell(z)=0\) and \(|\ell(s)|\ge1\) for every sample. Choose a direction perpendicular to none of the finitely many vectors \(s-z\), then rescale. The saved two first-hidden-layer neurons and one second-hidden-layer neuron turn that projection into the correction.
@@ -60,3 +62,5 @@ Sample locations are unrestricted; their labels are MAX₄. We can even require 
 The gradient truthfully reports this network's local sensitivity. But even a perfect finite exam does not make that sensitivity an explanation of the target function: we can prescribe it independently, in the same architecture that is just large enough to compute the target globally. This is an existence result, not a prediction about which network training will select.
 
 Mathematical counterexamples are magic tricks with the method published. They reveal the assumptions our intuition smuggled into the box.
+
+The companion [proofs](PROOFS.md) give the constructions; [related work](RELATED_WORK.md) places the trick alongside approximation theory and earlier LessWrong discussions.

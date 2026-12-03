@@ -1,0 +1,99 @@
+import Max4Jets.FiniteData.Jets63
+import Max4Jets.FiniteData.ThresholdCore42
+import research.finite_sample_fibers_20261202.GaussianZeroRiskMinimality
+import research.finite_sample_fibers_20261202.GaussianThresholdApproximation
+import research.finite_sample_fibers_20261202.FixedGradientGaussianDoubleMax
+
+/-!
+# Standard-Gaussian population error
+
+These are paper-facing forms of three complementary facts. Zero Gaussian MSE
+is exactly global equality with `MAX4`, hence has the global `(6,3)` width
+frontier. The finite-data `(4,2)` threshold networks instead have arbitrarily
+small but strictly positive Gaussian MSE. At widths `(6,3)`, fitting arbitrary
+finite data and prescribing a query gradient can coexist with unbounded
+Gaussian MSE on the at-most-two-maximizer query stratum.
+-/
+
+set_option autoImplicit false
+noncomputable section
+
+namespace Max4Jets
+
+open MeasureTheory Set
+
+/-- The canonical product of four standard one-dimensional Gaussian
+measures used throughout the package. -/
+abbrev standardGaussian4 : Measure Point4 :=
+  MaxCaterpillar.FiniteSampleFiber.standardGaussian 4
+
+/-- Genuine real-valued mean squared error against `MAX4` under standard
+Gaussian input. -/
+abbrev gaussianMSE {firstWidth secondWidth : Nat}
+    (net : TwoHiddenNetwork firstWidth secondWidth) : Real :=
+  MaxCaterpillar.FiniteSampleFiber.squaredRisk
+    standardGaussian4 net.eval max4
+
+/-- Every fixed canonical network has integrable squared residual against
+`MAX4` under the standard Gaussian. -/
+theorem gaussianSquaredResidual_integrable
+    {firstWidth secondWidth : Nat}
+    (net : TwoHiddenNetwork firstWidth secondWidth) :
+    Integrable (fun x => (net.eval x - max4 x) ^ 2) standardGaussian4 :=
+  MaxCaterpillar.FiniteSampleFiber.Network.integrable_sq_error_maximum_standardGaussian net
+
+/-- For a fixed network, zero standard-Gaussian MSE is equivalent to global
+equality with `MAX4`. The integrability conjunct makes the statement immune
+to the Bochner integral's convention for nonintegrable functions. -/
+theorem gaussianMSE_zero_iff_global
+    {firstWidth secondWidth : Nat}
+    (net : TwoHiddenNetwork firstWidth secondWidth) :
+    (Integrable (fun x => (net.eval x - max4 x) ^ 2) standardGaussian4 ∧
+      gaussianMSE net = 0) ↔ RepresentsMax4 net :=
+  MaxCaterpillar.FiniteSampleFiber.standardGaussian_maximum_zeroLoss_iff_global net
+
+/-- Standard-Gaussian population zero loss for `MAX4` is possible exactly at
+the global two-hidden-layer width frontier `(6,3)`. -/
+theorem gaussianZeroMSE_widths_iff
+    {firstWidth secondWidth : Nat} :
+    (∃ net : TwoHiddenNetwork firstWidth secondWidth,
+      Integrable (fun x => (net.eval x - max4 x) ^ 2) standardGaussian4 ∧
+      gaussianMSE net = 0) ↔
+      6 ≤ firstWidth ∧ 3 ≤ secondWidth :=
+  MaxCaterpillar.FiniteSampleFiber.max4_standardGaussian_zeroLoss_widths_iff
+
+/-- Every finite `MAX4` dataset has a biased `(4,2)` threshold interpolant
+whose standard-Gaussian MSE is positive but smaller than any prescribed
+positive tolerance. -/
+theorem finiteData_exists42_positiveGaussianMSE_lt
+    (sample : Finset Point4) {tolerance : Real} (htolerance : 0 < tolerance) :
+    ∃ lower : Real,
+      FitsMax4On sample (thresholdCore42 lower) ∧
+      Integrable
+        (fun x => ((thresholdCore42 lower).eval x - max4 x) ^ 2)
+        standardGaussian4 ∧
+      0 < gaussianMSE (thresholdCore42 lower) ∧
+      gaussianMSE (thresholdCore42 lower) < tolerance := by
+  obtain ⟨lower, hfit, hpos, hsmall⟩ :=
+    MaxCaterpillar.FiniteSampleFiber.exists_lowerThresholdMax42_finiteSample_gaussianRisk_lt
+      sample htolerance
+  exact ⟨lower, hfit, gaussianSquaredResidual_integrable _, hpos, hsmall⟩
+
+/-- At an unsampled query with at most two maximizing coordinates, one can
+hold an arbitrary prescribed gradient fixed throughout a family of minimal
+`(6,3)` interpolants while their standard-Gaussian MSE is unbounded above. -/
+theorem finiteData_fixedGradient63_gaussianMSE_unbounded
+    (sample : Finset Point4) (query : Point4) (hquery : query ∉ sample)
+    (hmax : HasAtMostTwoMaximizers query) (gradient : Point4) :
+    ∃ family : Real → TwoHiddenNetwork 6 3,
+      (∀ t, FitsMax4On sample (family t)) ∧
+      (∀ t,
+        HasFDerivAt (family t).eval (inputGradientCLM gradient) query) ∧
+      (∀ t,
+        Integrable (fun x => ((family t).eval x - max4 x) ^ 2)
+          standardGaussian4) ∧
+      ¬ BddAbove (Set.range fun t => gaussianMSE (family t)) :=
+  MaxCaterpillar.FiniteSampleFiber.max4_minimal_finite_gaussian_MSE_unbounded_fixedGradient_atMostTwoMaximizers
+    sample query hquery hmax gradient
+
+end Max4Jets

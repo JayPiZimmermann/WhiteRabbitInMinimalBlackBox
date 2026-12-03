@@ -15,6 +15,11 @@ import Max4Jets.Main
 #check @Max4Jets.finiteData_atMostTwoMaximizers_arbitraryGradient63
 #check @Max4Jets.sampleGerm_hasTargetGradient63
 #check @Max4Jets.finiteData_arbitraryOffSampleJet75
+#check @Max4Jets.gaussianSquaredResidual_integrable
+#check @Max4Jets.gaussianMSE_zero_iff_global
+#check @Max4Jets.gaussianZeroMSE_widths_iff
+#check @Max4Jets.finiteData_exists42_positiveGaussianMSE_lt
+#check @Max4Jets.finiteData_fixedGradient63_gaussianMSE_unbounded
 
 #print axioms Max4Jets.oneHiddenWithAffineSkip_cannotRepresentMax4
 #print axioms Max4Jets.twoHidden_representsMax4_iff_widths
@@ -31,3 +36,8 @@ import Max4Jets.Main
 #print axioms Max4Jets.finiteData_atMostTwoMaximizers_arbitraryGradient63
 #print axioms Max4Jets.sampleGerm_hasTargetGradient63
 #print axioms Max4Jets.finiteData_arbitraryOffSampleJet75
+#print axioms Max4Jets.gaussianSquaredResidual_integrable
+#print axioms Max4Jets.gaussianMSE_zero_iff_global
+#print axioms Max4Jets.gaussianZeroMSE_widths_iff
+#print axioms Max4Jets.finiteData_exists42_positiveGaussianMSE_lt
+#print axioms Max4Jets.finiteData_fixedGradient63_gaussianMSE_unbounded

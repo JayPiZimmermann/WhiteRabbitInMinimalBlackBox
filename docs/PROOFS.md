@@ -2,7 +2,7 @@
 
 Throughout, \(\sigma(t)=\max(0,t)\), \(f(x)=\max_{1\le i\le4}x_i\), and networks have real weights and biases, two hidden ReLU layers, an affine scalar output, and no skip connections. A width pair counts the first and second hidden layers. All finite datasets below carry the labels \(f(s)\).
 
-The core MAX4 statements below have an independent standalone Lean build and exact declaration/axiom audit in this package. The detailed lower-bound discussion is a proof outline; its complete coordinate argument is preserved in the minimality proof map and Lean sources.
+The core MAX4 construction and Gaussian statements below have an independent standalone Lean build and exact declaration/axiom audit in this package. The global lower-bound discussion here is an outline; the [complete minimality proof](MINIMALITY_APPENDIX.md) gives the coordinate argument, and `MINIMALITY_PROOF_MAP.txt` records the Lean declarations. The [related-work note](RELATED_WORK.md) distinguishes our statements from their approximation-theoretic and interpretability precedents.
 
 ## The finite-data saving
 
@@ -25,6 +25,25 @@ At \((t,t,t,t)\) with \(t<L\), all four first-hidden-layer activations vanish an
 Thus \(\forall S\text{ finite},\exists F_S\) does not give \(\exists F,\forall x\). Increasing the sample may require a new threshold. The construction also works on any bounded set, since a lower bound for its relevant coordinates exists. It makes no claim about fitting arbitrary labels.
 
 There are exactly three savings compared with signed global transport: replace each signed coordinate \(x_2,x_4\) by a shifted nonnegative coordinate, saving two first-hidden-layer neurons; then carry the nonnegative \(B\) through one second-hidden-layer neuron instead of a signed pair, saving one more. The shift is restored by the output bias.
+
+## Gaussian approximation without a zero-error network
+
+Let \(X\sim N(0,I_4)\) and \(R(F)=\mathbb E[(F(X)-f(X))^2]\). The checked global bound is
+\[
+0\le F_L(x)-f(x)
+\le\max\{\sigma(L-x_2),\sigma(L-x_4)\}.
+\]
+For every fixed input, the residual eventually vanishes as \(L\to-\infty\). For \(L\le0\), its square is bounded by the Gaussian-integrable function
+\[
+\left(1+\sum_{i=1}^4|x_i|\right)^2.
+\]
+Dominated convergence gives \(R(F_L)\to0\). Choosing a sufficiently negative threshold also fits any prescribed finite sample exactly. Thus, for every finite \(S\) and every \(\varepsilon>0\), some \((4,2)\) network fits \(S\) and has \(0<R(F)<\varepsilon\).
+
+Strict positivity is stronger than failure of this particular threshold formula. Every network has a continuous, square-integrable residual. Since the Gaussian assigns positive measure to every nonempty open set, zero risk would imply equality with MAX4 everywhere. The global width lower bound rules this out for every \((4,2)\) network. Therefore the Gaussian-risk infimum within each finite-data \((4,2)\) fiber is zero and is not attained.
+
+This concerns input space \(\mathbb R^4\) with Gaussian measure. On a bounded domain, one finite threshold already makes this family exact everywhere on that domain. No approximation/representation separation on a fixed bounded box follows from this example.
+
+The formal interfaces are `finiteData_exists42_positiveGaussianMSE_lt`, `gaussianMSE_zero_iff_global`, and `gaussianZeroMSE_widths_iff` in `Max4Jets/Gaussian.lean`.
 
 ## A correction hidden from an arbitrary finite sample
 
@@ -118,7 +137,7 @@ The two width lower bounds require more work. Their proof structure is:
 - First-layer rows with nonnegative diagonal slope must span the four-dimensional dual space; so must those with nonpositive slope. Both positive and negative slopes occur. Five or fewer rows would therefore mean exactly one positive, three zero, and one negative slope.
 - A rigidity argument for the three zero-slope ReLU coordinates forces an input coordinate on which all three corresponding linear forms are nonzero. Lowering just that input coordinate creates a three-way top tie for MAX4, while freezing all three first-hidden-layer signs. The remaining local computation has the one-hidden-layer odd-linearity property, giving the same contradiction. Thus the first width is at least six.
 
-The complete coordinate calculation, dependency map, and exact Lean declarations for these lower bounds are recorded in `MINIMALITY_PROOF_MAP.txt`. Together with the explicit witness and width padding, they establish global representability exactly when \(h_1\ge6\) and \(h_2\ge3\). This is componentwise minimality at two hidden layers, not a neuron-count comparison across every possible depth.
+The [complete coordinate calculation](MINIMALITY_APPENDIX.md) and declaration map in `MINIMALITY_PROOF_MAP.txt` supply these lower bounds. Together with the explicit witness and width padding, they establish global representability exactly when \(h_1\ge6\) and \(h_2\ge3\). This is componentwise minimality at two hidden layers, not a neuron-count comparison across every possible depth.
 
 ## What the gradient does explain
 

@@ -2,7 +2,7 @@
 
 Companion to **A white rabbit in a minimal black box**: a short article and a separate Lean project about the gap between exact global representation and exact finite-data interpolation.
 
-The article draft is `docs/ARTICLE.md`. The proof appendix is `docs/PROOFS.md`; the detailed minimality proof map is `docs/MINIMALITY_PROOF_MAP.txt`.
+The article draft is [docs/ARTICLE.md](docs/ARTICLE.md). The [proof appendix](docs/PROOFS.md), [complete global minimality proof](docs/MINIMALITY_APPENDIX.md), and [related-work comparison](docs/RELATED_WORK.md) provide the details. The declaration map is `docs/MINIMALITY_PROOF_MAP.txt`.
 
 The model has real weights and biases, two hidden ReLU layers, a scalar affine output, and no skip connections. A gradient is a classical Fréchet derivative, including at a query where MAX4 itself may be nondifferentiable.
 
@@ -15,6 +15,11 @@ The standalone Lean package checks the following results:
 - At `(6,3)`, every finite MAX4-labelled dataset and every unseen query admit any prescribed output.
 - At `(6,3)`, joint arbitrary output and gradient are checked when the query has at most two maximizing coordinates and the requested output differs from MAX4 there. The same network can equal MAX4 on a neighborhood of every training input; unique-max training gradients remain the winning coordinate vector.
 - A secondary `(7,5)` construction gives joint arbitrary output and gradient for every unseen query and every requested output.
+- Under standard Gaussian input, zero mean squared error is equivalent to global MAX4 equality, so it has the same `(6,3)` width frontier.
+- Every finite MAX4 sample has a `(4,2)` exact interpolant with arbitrarily small, strictly positive Gaussian mean squared error.
+- At `(6,3)`, Gaussian mean squared error is unbounded among finite-data interpolants with any fixed gradient at a query having at most two maximizers. This family does not fix a common query output.
+
+The parent research project additionally checks the exact finite-interpolation width frontier `h1 ≥ 4`, `h2 ≥ 2`. Its lower-bound proof is being extracted into this standalone package; the current package already checks the `(4,2)` upper bound. See the article's related-work note for the attribution to Safran, Reichman and Valiant and the distinct nonattainment claim.
 
 The full joint `(6,3)` theorem remains open. Minimality refers to global MAX4 representation at the minimum hidden depth, not to the minimum architecture of each interpolant's own realized function.
 

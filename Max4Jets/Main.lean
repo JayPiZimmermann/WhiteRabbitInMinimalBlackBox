@@ -5,6 +5,7 @@ import Max4Jets.FiniteData.ThresholdCore42
 import Max4Jets.FiniteData.OutputFreedom63
 import Max4Jets.FiniteData.Jets63
 import Max4Jets.FiniteData.Jets75
+import Max4Jets.Gaussian
 
 /-!
 # `MAX4`: minimal exact representation and finite-data freedom

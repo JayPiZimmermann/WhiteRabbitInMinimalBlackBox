@@ -39,6 +39,24 @@ The shallow `MAX2` warm-up uses the small canonical
 `5f801b8b55b55cf72ad674e11681c59cb342dfb6450d0118701bea3274337f4f`.
 This avoids the older planar-CPWL/DFS dependency chain entirely.
 
+The Gaussian population-error layer uses the canonical product law
+`Measure.pi (fun _ : Fin N => gaussianReal 0 1)` from
+`GaussianMeasure.lean`.  Its analytic closure consists of Gaussian moments,
+linear-growth integrability, full-support risk bounds, and the two exact
+finite-data constructions.  In particular, the three headline vendored
+sources are byte-identical to the checked research files:
+
+- `GaussianZeroRiskMinimality.lean` (SHA-256
+  `9dac480f59dd64bafa91ba42e57dedc8be904c266de00ca65e87eead4ccd5a0f`),
+- `GaussianThresholdApproximation.lean` (SHA-256
+  `5801c5afc894de675131c0ea3ca65790a13b4ca7be54657df4b33cae8270f8cb`),
+- `FixedGradientGaussianDoubleMax.lean` (SHA-256
+  `fea28b915030fdae628889f8fc375b67582b54a82128eba2dbf3557051219e3c`).
+
+The fixed-gradient theorem holds the derivative at the query fixed while the
+Gaussian MSE is unbounded; it does not prescribe a common query output for
+the family.
+
 The dependency is pinned to Lean `v4.4.0` and Mathlib revision
 `cf8e23a62939ed7cc530fbb68e83539730f32f86`. A local `.lake/packages` symlink
 may be used as an untracked dependency cache; the package's own source modules
