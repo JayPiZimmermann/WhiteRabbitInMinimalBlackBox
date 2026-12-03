@@ -1,4 +1,40 @@
-# Two hidden layers as convex-hull operations
+# Two geometric pictures of the construction
+
+## An unseen affine patch
+
+A ReLU network partitions input space into regions where its output is affine. The construction keeps the appropriate MAX4 plane near every unique-winner training point, while making a different plane active near the omitted query:
+\[
+F(x)=o+g\cdot(x-z).
+\]
+The requested output is its height at \(z\); the requested gradient is its slope. This statement has the main theorem's restriction \(o\ne\mathrm{MAX}_4(z)\); at tied queries, the construction also permits the correct output.
+
+A hyperplane through \(z\) can miss every point of the finite sample. A sufficiently thin slab around it then contains no sample, even if \(z\) lies inside their convex hull. Samples can lie on both sides. The network's affine query region lies near \(z\), where its other activation inequalities also hold; it is not asserted to fill the whole slab.
+
+The [two-panel diagram](../figures/07_capped_ramp_geometry.svg) shows this input-space picture beside the scalar ramp mechanism.
+
+For a unique-max query, the base `(4,2)` network is already a plane locally. The spare two neurons in the first hidden layer and one in the second hidden layer supply an affine hat that changes its height and slope while vanishing near the samples. A tied query requires changing the base's MAX crease as well. Four first-hidden-layer neurons are rearranged into two capped ramps.
+
+## Four neurons, three useful snapshots
+
+Write the ramp features in the order used in the [explicit construction](TIED_QUERY_CONSTRUCTION.md). Their signed sum and overflow are
+\[
+P=-r_1+r_2+r_3-r_4,\qquad G=r_1+r_4.
+\]
+The proof uses these three strict activation patterns:
+
+| Location | Active ramp neurons | Their job |
+|---|---|---|
+| A sample routed to the second coordinate | `1100` | Recover \(x_2-L\) |
+| Near the query | `0110` | Pass the chosen affine signal |
+| A sample routed to the first coordinate | `0011` | Recover \(x_1-L\) |
+
+The two endpoint neurons also control \(G\): it exceeds one at the samples and is zero near the query. The last neuron in the second hidden layer, \(\sigma(1-G)\), therefore disables the output correction on the sample and enables it near the query. The other two neurons compare \(P\) with the second coordinate pair. A strict one-unit margin makes the affine query signal win that comparison locally.
+
+These are three snapshots used by the proof, not an exhaustive list of activation regions. Intermediate patterns can occur. The routing projection is chosen to preserve the pair winner at every sample; merely missing the samples would not suffice.
+
+More observations may require a smaller margin and larger weights, while the number of neurons stays fixed. The labels retain their MAX4 structure, so this is not arbitrary-label memorization. Correct training gradients preserve local affine regions around the observed points; they do not determine the affine region at the unseen query.
+
+## The support-function picture
 
 Write \(h_P(x)=\max_{p\in P}\langle p,x\rangle\) for a polytope's support function. The basic dictionary is
 \[

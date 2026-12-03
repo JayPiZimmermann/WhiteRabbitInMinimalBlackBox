@@ -67,53 +67,32 @@ F(x)=F_L(x)+(o-f(z))H(x)
 \]
 fits \(S\) and has \(F(z)=o\), using six first-hidden-layer neurons and three second-hidden-layer neurons. This holds for every \(S,z,o\). The centered correction generally has a corner at \(z\), so this formula alone does not prescribe a classical gradient.
 
-## Prescribing a gradient as well
+## An affine patch at a unique-max query
 
-Let \(c=o-f(z)\ne0\). Add two first-hidden-layer neurons
-\[
-p_+(x)=\sigma(1+M\ell(x)+a(x)),\qquad
-p_-(x)=\sigma(1-M\ell(x)+a(x)),
-\]
-where \(a\) is affine and \(a(z)=0\). Use the third second-hidden-layer neuron for
-\[
-H(x)=\sigma\bigl(3+K(x)-p_+(x)-p_-(x)\bigr).
-\]
-Here \(K\) is an affine combination of the four existing first-hidden-layer activations, with \(K(z)=0\). It costs no new neurons. Choose
-\[
-M=3+\sum_{s\in S}\bigl(|a(s)|+|K(s)|\bigr).
-\]
-At a sampled input, one of the two separator preactivations is strictly greater than \(3+|K(s)|\). Hence the outer preactivation is strictly negative. By continuity, \(H\) vanishes on a neighborhood of every sample, not just at the sample itself. The formula also covers the empty sample.
+Suppose coordinate \(i\) uniquely wins at \(z\). Choose \(L\) strictly below the carrier coordinates of \(S\cup\{z\}\). The base network \(F_L\) then equals MAX4 near every sample and equals the plane \(x_i\) near \(z\).
 
-At \(z\), both inner preactivations equal one, and the outer preactivation also equals one. They remain positive on a neighborhood. On that neighborhood the separator terms cancel:
+Put
 \[
-H(x)=1+K(x)-2a(x).
+c=o-f(z)\ne0,\qquad
+a(x)=\frac{(e_i-g)\cdot(x-z)}{2c}.
 \]
-The resulting network is \(F=F_L+cH\).
-
-When at most two coordinates maximize, put every maximizer in the first pair by permuting coordinates. Then
+Add two first-hidden-layer neurons and one second-hidden-layer neuron:
 \[
-\max(z_3,z_4)<\max(z_1,z_2).
+p_\pm(x)=\sigma(1\pm M\ell(x)+a(x)),\qquad
+H(x)=\sigma\bigl(3-p_+(x)-p_-(x)\bigr).
 \]
-Choose \(L\) strictly below the relevant coordinates of \(S\cup\{z\}\). Now \(A(z)>B(z)\), and locally \(F_L=A+L\). This one observation handles both unique and double maxima. The function \(A\) may have a corner, which we cancel using the existing features:
+Set \(F=F_L+cH\) and choose \(M=3+\sum_{s\in S}|a(s)|\).
+
+At a sample, \(|\ell(s)|\ge1\), so one inner preactivation exceeds \(3\). Thus \(H=0\) on a neighborhood of that sample. Near \(z\), both inner preactivations and the outer preactivation are positive. Their opposite routing terms cancel, giving
 \[
-K(x)=-\frac{A(x)-A(z)}c,\qquad
-a(x)=-\frac{g\cdot(x-z)}{2c}.
+H=1-2a,\qquad
+F(x)=x_i+c-(e_i-g)\cdot(x-z)=o+g\cdot(x-z).
 \]
-Consequently, throughout a neighborhood of \(z\),
-\[
-\begin{aligned}
-F(x)&=A(x)+L+c\left(1-\frac{A(x)-A(z)}c
-                   +\frac{g\cdot(x-z)}c\right)\\
-    &=o+g\cdot(x-z).
-\end{aligned}
-\]
-The realized network is differentiable at the query even though MAX4 itself is not. Cancellation is an identity of functions, not a choice of derivative convention at a ReLU corner.
+That is the complete calculation. The construction uses exactly the two spare neurons in the first hidden layer and the one spare neuron in the second hidden layer. Ties among the losing coordinates do not matter.
 
-This proves the joint theorem for one or two maximizing coordinates. The construction divides by \(c\), so it does not settle \(o=f(z)\). Its pair-dominance condition also excludes three- and four-way query ties. The capped-ramp construction below supplies those tied-query cases.
+Every sampled MAX4 germ is preserved, including its nonsmooth behavior at tied samples. At unique-winner samples, the gradient is the correct \(e_j\). The division by \(c\) leaves the correct-output unique-query case open.
 
-The strict choice of \(L\) makes \(F_L=f\) on a neighborhood of every sample, and the strict cutoff margin makes the correction zero there. Therefore \(F=f\) locally at every sampled input. At a sampled input with unique maximizer \(i\), the gradient is exactly \(e_i\). With several maximizing coordinates, the network retains MAX4's nondifferentiable local behavior. Ties among losing coordinates cause no such problem.
-
-The standalone theorem uses this unified pair-dominance proof. Its strict-margin helpers and construction replace the earlier separate unique- and double-maximum proofs.
+This simplified proof is checked upstream in `UniqueActiveHatMinimalFull.lean`; its receipt is `research/unique_activehat_simplification_20261203/CHECKPOINT_RECEIPT.md`. The standalone package currently retains the earlier, more general pair-dominance proof as well.
 
 ## Completing the theorem at tied queries
 
@@ -125,7 +104,7 @@ The main interpolation proof ends here. Gaussian error bounds and paths inside t
 
 ## A parameter path preserving all sample germs
 
-The endpoint above can be reached continuously from a globally exact MAX4 network of the same widths. First choose the coordinate permutation giving pair dominance at the query. In that ordering, start with the signed global construction. The path has five stages:
+A separate checked refinement uses the pair-dominance construction for queries with at most two maximizing coordinates. Its endpoint can be reached continuously from a globally exact MAX4 network of the same widths. First choose the coordinate permutation giving pair dominance at the query. In that ordering, start with the signed global construction. The path has five stages:
 
 - Move the signed carriers to a sufficiently low threshold while retaining their positive and negative parts; the function remains globally MAX4.
 - Remove the first-hidden-layer negative-carrier connections, which are inactive near the sample.

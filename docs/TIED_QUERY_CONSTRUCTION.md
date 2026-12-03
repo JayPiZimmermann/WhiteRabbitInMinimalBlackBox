@@ -2,6 +2,8 @@
 
 This construction fits MAX4 on an arbitrary finite sample \(S\), while prescribing any output \(o\) and any true gradient \(g\) at an omitted query \(z\) with at least two maximizing coordinates. It uses real weights and biases, two hidden ReLU layers of widths `(6,3)`, and no skip connections. It is checked upstream in `GeneralQuadRawJoint63.lean` and `GeneralQuadRawJointPermutation.lean`.
 
+The geometric idea is to reserve an activation region around \(z\) containing no sample. At the samples, two capped ramps select the correct coordinate; near \(z\), both ramps are linear and add to a freely chosen affine function. A hyperplane through \(z\) avoids the finite sample, and a small tilt of the pair-comparison hyperplane sends each sampled pair to its correct outer region. The query region is determined by all the activation inequalities below; it need not be a bounded ball or the entire slab around that hyperplane.
+
 Permute coordinates so that \(z_1=z_2\ge z_3,z_4\). Put
 \[
 d(x)=x_1-x_2.

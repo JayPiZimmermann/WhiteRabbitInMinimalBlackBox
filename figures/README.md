@@ -2,7 +2,7 @@
 
 These are deterministic evaluations and diagrams of explicit constructions. They are illustrations, not numerical proof searches. SVG and PDF files are available beside each PNG; the scripts in `src/` reproduce them on an allocated VCA-CPU node.
 
-For the short article, the strongest sequence is the moving threshold followed by the prescribed-jet example. The identity and circuit are useful for the proof appendix; the fiber slice belongs beside the longer explanation of parameter redundancy.
+Start with the moving threshold, then the sample-free region and capped ramps. The prescribed-jet example shows the resulting local plane. The identity and circuit are useful for the proof appendix; the fiber slice belongs beside the explanation of parameter redundancy.
 
 ## The identity
 
@@ -40,4 +40,10 @@ The input slice is \(x=(1+u,v,-1,-2)\). At the red query, MAX4 equals 1, while t
 
 The square shows only the universal set inclusions. The lower cards state two checked, architecture-specific facts: the correct-gradient `(4,2)` fiber retains an embedded seven-parameter threshold-and-rescaling chart, while the `(6,3)` sample-jet fiber still admits the prescribed off-sample jet under the displayed hypotheses. With that query jet fixed, every Gaussian mean squared error \(R>0\) is attainable. Box shape and area are schematic. [SVG](06_jet_fiber_hierarchy.svg) · [PDF](06_jet_fiber_hierarchy.pdf).
 
-Source scripts: [identity and circuit](src/identity_circuit.py), [threshold, fiber slice and jet](src/fiber_badnetwork.py), and [sample/query-jet hierarchy](src/jet_fiber_hierarchy.py). No fitting, optimization, or Monte Carlo estimate is used.
+## Hiding a different local rule
+
+![A hyperplane through an omitted query avoids the samples, while two capped ramps expose a different affine rule in the query activation region.](07_capped_ramp_geometry.png)
+
+The left panel places the query inside the samples' convex hull: avoiding finitely many points requires no halfspace separation. The right panel shows the checked scalar ramp identities at the actual tied-query specialization \(T=U=4\), \(h=1\), \(y=2\). The pair carrier equals 4 in both outer sample modes and 5 in the central query mode. The cutoff is zero at the sample snapshots and one near the query. The activation words label three selected strict regions; unshaded transitions are not classified. This is a geometric illustration of the gadget, not a plot of the full four-dimensional network or its parameter fiber. [SVG](07_capped_ramp_geometry.svg) · [PDF](07_capped_ramp_geometry.pdf).
+
+Source scripts: [identity and circuit](src/identity_circuit.py), [threshold, fiber slice and jet](src/fiber_badnetwork.py), [sample/query-jet hierarchy](src/jet_fiber_hierarchy.py), and [capped-ramp geometry](src/capped_ramp_geometry.py). No fitting, optimization, or Monte Carlo estimate is used.

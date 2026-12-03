@@ -51,7 +51,9 @@ Under standard Gaussian input, sending \(L\) to \(-\infty\) also makes the mean 
 
 Now put the saved neurons back. Inside the globally minimal \((6,3)\) architecture, we can hide a prescribed affine function near a chosen unseen input \(z\), while keeping the sample answers correct. Its height specifies the output; its tilt specifies the gradient.
 
-The hiding place starts with an affine projection \(\ell\) with \(\ell(z)=0\) and \(|\ell(s)|\ge1\) for every sample. Choose a direction perpendicular to none of the finitely many vectors \(s-z\), then rescale. At a unique-max query, the two extra first-hidden-layer neurons and one extra second-hidden-layer neuron implement the correction. At a tied query, we also rearrange the existing first-hidden-layer neurons into two capped ramps: saturated on the sample, linear near the query.
+Geometrically, draw a hyperplane through \(z\) that misses every training point, then a thin slab around it. Finitely many points leave room for this, even when \(z\) lies inside their convex hull: the samples can sit on both sides. More observations may demand a thinner region and larger weights, but no additional neurons.
+
+At a unique-max query, the saved neurons expose a tilted affine patch near \(z\), with the correction zero near the samples. A tied query needs one more idea: the MAX crease must also disappear. We rearrange four first-hidden-layer neurons into two capped ramps. Their routing projection selects the correct pair winner at each sample. Near \(z\), both ramps become linear and their sum becomes the chosen plane. The [proof appendix](TIED_QUERY_CONSTRUCTION.md) makes these activation regions explicit.
 
 **The checked result:** for any finite MAX₄-labelled sample \(S\), any \(z\notin S\), any real \(o\ne f(z)\), and any vector \(g\in\mathbb R^4\), some biased \((6,3)\) network satisfies
 \[

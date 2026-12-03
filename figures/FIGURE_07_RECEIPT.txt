@@ -1,0 +1,58 @@
+Figure 07 deterministic-render receipt
+======================================
+
+Artifact: 07_capped_ramp_geometry
+Status: deterministic explanatory schematic of a Lean-checked construction
+
+Standalone files and SHA-256
+----------------------------
+
+ada569b8ec3e19c617e763a5a0a012be7437455f84dc2cf8ae851627c393df18  src/capped_ramp_geometry.py
+f9f3d6efc8b4465d57c702212d056bda909e85a09892bcf3fbe9f1cecd96c461  CAPTION_07.txt
+d32e3557aa01cf8641dbbad5e1f627423526f687b89e7cdb8db94aecf0e58288  07_capped_ramp_geometry.svg
+0ba5d678528ef1cfdc40f0121b45323512e608a4e04eaa1323d3624f06956c6e  07_capped_ramp_geometry.pdf
+7a2d16af15acd0d467dcb4a2aad2598351e0fbb4bf9a5066918f4240f2cbbb7e  07_capped_ramp_geometry.png
+
+Render verification
+-------------------
+
+- Rendered through vca-cpu-headnode.fe.hhi.de on VCA-CPU job 49518384,
+  compute node vca-mdc-0203-05, with one CPU process.
+- Two consecutive renders produced identical SVG, PDF, and PNG hashes.
+- The generator uses fixed SVG identifiers and a fixed source-date epoch.
+- No fitting, optimization, solver, Monte Carlo estimate, or numerical proof
+  search is used.  The curves are direct evaluations of displayed formulas.
+
+Mathematical backing and exact plotted specialization
+-----------------------------------------------------
+
+The checked three-mode scalar interface is
+
+  P = R_T(y) + R_U(T+h-y),
+  G = sigma(y-T) + sigma(T+h-y-U),
+  R_a(t) = sigma(t) - sigma(t-a).
+
+The plot specializes the tied query to
+
+  T = U = 4,  d = 0,  h = 1,  y = T/2 = 2.
+
+Thus the central query signal is P=T+1=5, strictly above both outer carrier
+levels P=T=U=4.  The words 0011, 0110, and 1100 are selected strict sample/
+query snapshots, not an exhaustive activation-word list.  The unshaded
+transition regions are not used by the construction.
+
+Upstream checked source:
+
+04bed77474da480849ba2cb9d41a97ea480db75039badc99423928df0078f698  GeneralQuadRawJointRampNormalForm.lean
+
+Upstream universal sample-germ receipt:
+
+eb0d79d9af1f7e574fb64978b99bc1f615c58802bf0ab29041807d777404d0ed  GENERAL_QUAD_RAW_JOINT_UNIVERSAL_SAMPLE_GERMS_RECEIPT.md
+
+Scope boundary
+--------------
+
+Panel A is a two-dimensional schematic of finite affine avoidance.  Panel B
+is a scalar normal-form plot.  The figure is not the complete four-dimensional
+network, a plot of its parameter fiber, a claim of half-space separation, or
+an assertion that the shaded slab is the whole central activation cell.
