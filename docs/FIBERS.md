@@ -82,6 +82,8 @@ joins those parameter orderings and fits the dataset throughout. At its midpoint
 
 Constant-label empirical fibers are particularly simple: they are contractible. Scale the output weights to zero while moving the output bias to the common label, then move the hidden parameters freely. The same argument contracts a constant-function fiber. Both statements are checked in `ConstantLabelFiber.lean`.
 
+A four-point MAX4 example now shows that **adding correct gradients can create disconnection**. Take \(S=\{e_1,e_2,e_3,e_4\}\). Every target value is one, so its value-only `(4,2)` fiber is contractible. Require also \(\nabla F(e_i)=e_i\). Every genuine input gradient lies in the span of the first-hidden-layer weight rows, even when internal gates are at ties. The four basis gradients therefore force the square matrix \(W_1\) to be invertible. Its determinant cannot change sign along a path in the value-plus-gradient fiber. A sufficiently low threshold gives a member, and swapping two first-hidden neurons gives another with the opposite determinant sign while preserving the whole function. The gradient fiber consequently has at least two connected components. This is checked upstream in `Max42FourJetFiberDisconnected.lean` (source SHA `eb737b4763dbb273498fb96ff6a08ad92e43fb78f4d6dd1e790423afb73dc20d`). The exact count is open; this determinant argument concerns labelled parameters and does not establish a disconnected permutation quotient.
+
 General nonconstant fibers need not have this topology. [Nguyen's connectivity theorem](https://proceedings.mlr.press/v97/nguyen19a.html) gives connected ReLU loss sublevel sets under substantial width assumptions; its ReLU theorem requires every hidden layer to have width at least twice the number of samples. It does not settle minimal MAX4 architectures. Permuting neurons alone also does not prove disconnection: one must rule out paths through degenerate representations.
 
 For MAX4, we have a different strong statement: for every finite \(S\), the `(6,3)` sample-germ path component containing the canonical global MAX4 network contains a network of every prescribed Gaussian MSE \(R\ge0\). Every path member agrees with MAX4 near every sample. This is checked in `Max63SampleComponentAllGaussianRisks.lean`; it neither proves that the whole empirical fiber is connected nor simultaneously fixes a query output and gradient.
@@ -123,6 +125,18 @@ f_t(x)=\sigma(x-t),\qquad t>0.
 Every member has value zero and derivative zero at the sampled input zero. Its parameters converge as \(t\downarrow0\), but the limit \(f_0=\sigma\) is not differentiable there. This is checked upstream in `NonclosedTrueJetFiber.lean`, using a biased `(1,1)` two-hidden-layer realization. The same phenomenon is possible with one hidden layer. The example concerns the true derivative of the realized function, independently of any automatic-differentiation convention at a kink.
 
 The fixed finite value-and-gradient fiber is still semialgebraic by the usual Tarski–Seidenberg argument: derivative existence and its prescribed value can be expressed by a first-order remainder condition over the reals. Consequently it has finitely many connected components. This standard consequence is not yet a Lean theorem in the package. Shrinking a fiber by gradient constraints can remove or split connected components; it cannot connect points that were in different components of the original fiber.
+
+Correct target gradients and independently assigned gradients are different interpolation problems. The upstream `SimultaneousSampleJets.lean` gives arbitrary values and arbitrary gradients at any \(k\) distinct inputs using widths \((2k,k)\). Those widths grow with the sample. In contrast, `ZeroSampleJetObstruction.lean` gives explicit MAX4-labelled samples for which prescribing zero gradients is impossible at fixed widths: nine inputs obstruct `(4,2)`, and fifteen obstruct `(6,3)`. These are checked sufficient sample counts for a counterexample, not optimal counts.
+
+The obstruction is an elementary count along the line
+\[
+x(t)=(t,t-1,t-2,t-3),\qquad t=0,\ldots,k-1.
+\]
+The target values are \(t\). Zero gradients force a locally flat interval at each sampled input; two consecutive distinct heights therefore need at least two breakpoints between them. A two-hidden-layer network has at most \((h_1+1)(h_2+1)\) affine pieces on a line. Hence these particular prescribed jets require
+\[
+2k-1\le (h_1+1)(h_2+1).
+\]
+Thus finite MAX4 values are always feasible at `(4,2)`, and correct unique-winner gradients are also always feasible there, while arbitrary gradient labels can make the fiber empty.
 
 ## Moving or adding the samples
 

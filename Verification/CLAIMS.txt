@@ -134,6 +134,19 @@ Max4Jets.finiteData_fixedGradient63_gaussianMSE_unbounded : ∀ (sample : Finset
               (∀ (t : ℝ),
                   MeasureTheory.Integrable fun x => (MaxCaterpillar.Network.eval (family t) x - Max4Jets.max4 x) ^ 2) ∧
                 ¬BddAbove (Set.range fun t => Max4Jets.gaussianMSE (family t))
+Max4Jets.finiteData_atMostTwoMaximizers_fixedJet63_exactPositiveGaussianMSE : ∀ (sample : Finset Max4Jets.Point4),
+  ∀ query ∉ sample,
+    Max4Jets.HasAtMostTwoMaximizers query →
+      ∀ (output : ℝ),
+        output ≠ Max4Jets.max4 query →
+          ∀ (gradient : Max4Jets.Point4) (risk : ℝ),
+            0 < risk →
+              ∃ net,
+                Max4Jets.FitsMax4On sample net ∧
+                  (∀ x ∈ sample, MaxCaterpillar.Network.eval net =ᶠ[nhds x] Max4Jets.max4) ∧
+                    MaxCaterpillar.Network.eval net query = output ∧
+                      HasFDerivAt (MaxCaterpillar.Network.eval net) (Max4Jets.inputGradientCLM gradient) query ∧
+                        Max4Jets.gaussianMSE net = risk
 Max4Jets.ThresholdChart42.exists_embeddedSevenParameterHalfSpace : ∀ (sample : Finset Max4Jets.Point4),
   ∃ B, ∃ (hB : ∀ x ∈ sample, B ≤ x 1 ∧ B ≤ x 3), Embedding (Max4Jets.ThresholdChart42.inFiber sample B hB)
 Max4Jets.ThresholdChart42.sameRealization_iff_sameThreshold : ∀ (u v : Max4Jets.ThresholdChart42.Parameters),
@@ -159,6 +172,8 @@ Max4Jets.AbsoluteValueExample.functionFiber_disconnected_but_twoSampleFiber_join
     connectedComponentIn Max4Jets.AbsoluteValueExample.functionFiber Max4Jets.AbsoluteValueExample.negativeOrdering ∧
   JoinedIn Max4Jets.AbsoluteValueExample.twoSampleFiber Max4Jets.AbsoluteValueExample.positiveOrdering
     Max4Jets.AbsoluteValueExample.negativeOrdering
+Max4Jets.TrueInputJetExample.zeroValueGradientFiber11_not_isClosed : ¬IsClosed
+    Max4Jets.TrueInputJetExample.ZeroValueGradientFiber11
 @Max4Jets.Semialgebraic.empiricalParameterFiber_isSemialgebraic : ∀ {N hidden₁ hidden₂ sampleCount : ℕ}
   (inputs : Fin sampleCount → MaxCaterpillar.Point N) (labels : Fin sampleCount → ℝ),
   MaxCaterpillar.FiniteSampleFiber.EmpiricalFiberSemialgebraic.IsSemialgebraic
@@ -194,6 +209,9 @@ Max4Jets.AbsoluteValueExample.functionFiber_disconnected_but_twoSampleFiber_join
 'Max4Jets.finiteData42_no_zeroGaussianMSE' depends on axioms: [propext, Quot.sound, Classical.choice]
 'Max4Jets.finiteData42_gaussianMSE_sInf_eq_zero' depends on axioms: [propext, Quot.sound, Classical.choice]
 'Max4Jets.finiteData_fixedGradient63_gaussianMSE_unbounded' depends on axioms: [propext, Quot.sound, Classical.choice]
+'Max4Jets.finiteData_atMostTwoMaximizers_fixedJet63_exactPositiveGaussianMSE' depends on axioms: [propext,
+ Quot.sound,
+ Classical.choice]
 'Max4Jets.ThresholdChart42.exists_embeddedSevenParameterHalfSpace' depends on axioms: [propext,
  Quot.sound,
  Classical.choice]
@@ -204,6 +222,9 @@ Max4Jets.AbsoluteValueExample.functionFiber_disconnected_but_twoSampleFiber_join
 'Max4Jets.AbsoluteValueExample.functionFiber_disconnected_but_twoSampleFiber_joins' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'Max4Jets.TrueInputJetExample.zeroValueGradientFiber11_not_isClosed' depends on axioms: [Quot.sound,
+ propext,
+ Classical.choice]
 'Max4Jets.Semialgebraic.empiricalParameterFiber_isSemialgebraic' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

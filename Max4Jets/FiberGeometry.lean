@@ -5,6 +5,7 @@ import research.finite_sample_fibers_20261202.Max63SampleComponentAllGaussianRis
 import research.finite_sample_fibers_20261202.ConstantLabelFiber
 import research.finite_sample_fibers_20261202.AbsFunctionFiberDisconnected
 import research.finite_sample_fibers_20261202.EmpiricalFiberSemialgebraic
+import research.empirical_jet_fibers_20261203.NonclosedTrueJetFiber
 
 /-!
 # Geometry and topology of finite-data parameter fibers
@@ -148,6 +149,27 @@ theorem functionFiber_disconnected_but_twoSampleFiber_joins :
   MaxCaterpillar.FiniteSampleFiber.Grigsby.affineShallow_finiteSamples_merge_allInput_components
 
 end AbsoluteValueExample
+
+/-! ## A nonclosed true input-jet fiber -/
+
+namespace TrueInputJetExample
+
+/-- The value-zero, genuine input-derivative-zero fiber at the origin for
+biased scalar networks with input dimension one and hidden widths `(1,1)`. -/
+abbrev ZeroValueGradientFiber11 :
+    Set (MaxCaterpillar.Network 1 1 1) :=
+  MaxCaterpillar.FiniteSampleFiber.ZeroTrueInputJetFiber11
+
+/-- True value-and-input-gradient fibers of fixed-width ReLU networks need
+not be closed in physical parameter space. The checked example is the limit
+`x ↦ relu (x - t)` as positive `t` tends to zero: every positive shift has
+zero value and derivative at the origin, while the limiting ReLU kink is not
+differentiable there. -/
+theorem zeroValueGradientFiber11_not_isClosed :
+    ¬ IsClosed ZeroValueGradientFiber11 :=
+  MaxCaterpillar.FiniteSampleFiber.zeroTrueInputJetFiber11_not_isClosed
+
+end TrueInputJetExample
 
 /-! ## Semialgebraic finite empirical fibers -/
 

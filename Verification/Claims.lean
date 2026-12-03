@@ -25,6 +25,7 @@ import Max4Jets.Main
 #check @Max4Jets.finiteData42_no_zeroGaussianMSE
 #check @Max4Jets.finiteData42_gaussianMSE_sInf_eq_zero
 #check @Max4Jets.finiteData_fixedGradient63_gaussianMSE_unbounded
+#check @Max4Jets.finiteData_atMostTwoMaximizers_fixedJet63_exactPositiveGaussianMSE
 #check @Max4Jets.ThresholdChart42.exists_embeddedSevenParameterHalfSpace
 #check @Max4Jets.ThresholdChart42.sameRealization_iff_sameThreshold
 #check @Max4Jets.sampleGermComponent63_attainsEveryGaussianMSE
@@ -32,6 +33,7 @@ import Max4Jets.Main
 #check @Max4Jets.constantFunctionFiber_contractible
 #check @Max4Jets.oneObservationFiberHomeomorphParameters
 #check @Max4Jets.AbsoluteValueExample.functionFiber_disconnected_but_twoSampleFiber_joins
+#check @Max4Jets.TrueInputJetExample.zeroValueGradientFiber11_not_isClosed
 #check @Max4Jets.Semialgebraic.empiricalParameterFiber_isSemialgebraic
 
 #print axioms Max4Jets.oneHiddenWithAffineSkip_cannotRepresentMax4
@@ -59,10 +61,12 @@ import Max4Jets.Main
 #print axioms Max4Jets.finiteData42_no_zeroGaussianMSE
 #print axioms Max4Jets.finiteData42_gaussianMSE_sInf_eq_zero
 #print axioms Max4Jets.finiteData_fixedGradient63_gaussianMSE_unbounded
+#print axioms Max4Jets.finiteData_atMostTwoMaximizers_fixedJet63_exactPositiveGaussianMSE
 #print axioms Max4Jets.ThresholdChart42.exists_embeddedSevenParameterHalfSpace
 #print axioms Max4Jets.ThresholdChart42.sameRealization_iff_sameThreshold
 #print axioms Max4Jets.sampleGermComponent63_attainsEveryGaussianMSE
 #print axioms Max4Jets.constantLabelFiber_contractible
 #print axioms Max4Jets.constantFunctionFiber_contractible
 #print axioms Max4Jets.AbsoluteValueExample.functionFiber_disconnected_but_twoSampleFiber_joins
+#print axioms Max4Jets.TrueInputJetExample.zeroValueGradientFiber11_not_isClosed
 #print axioms Max4Jets.Semialgebraic.empiricalParameterFiber_isSemialgebraic

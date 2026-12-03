@@ -4,6 +4,7 @@ import research.finite_sample_fibers_20261202.GaussianZeroRiskMinimality
 import research.finite_sample_fibers_20261202.GaussianThresholdApproximation
 import research.finite_sample_fibers_20261202.FixedGradientGaussianDoubleMax
 import research.finite_sample_fibers_20261202.DistributionThresholdApproximation
+import research.finite_sample_fibers_20261202.FixedJetCarrierExactGaussianRisksPermutation
 
 /-!
 # Standard-Gaussian population error
@@ -139,5 +140,25 @@ theorem finiteData_fixedGradient63_gaussianMSE_unbounded
       ¬ BddAbove (Set.range fun t => gaussianMSE (family t)) :=
   MaxCaterpillar.FiniteSampleFiber.max4_minimal_finite_gaussian_MSE_unbounded_fixedGradient_atMostTwoMaximizers
     sample query hquery hmax gradient
+
+/-- At an unsampled query with at most two maximizing coordinates, every
+strictly positive standard-Gaussian MSE is compatible with an arbitrary
+prescribed wrong output and arbitrary gradient in the minimal global
+architecture `(6,3)`. The network also agrees with `MAX4` on a neighborhood
+of every sampled input. The hypotheses `output ≠ max4 query` and `0 < risk`
+are part of the checked boundary. -/
+theorem finiteData_atMostTwoMaximizers_fixedJet63_exactPositiveGaussianMSE
+    (sample : Finset Point4) (query : Point4) (hquery : query ∉ sample)
+    (hmax : HasAtMostTwoMaximizers query)
+    (output : Real) (houtput : output ≠ max4 query)
+    (gradient : Point4) (risk : Real) (hrisk : 0 < risk) :
+    ∃ net : TwoHiddenNetwork 6 3,
+      FitsMax4On sample net ∧
+      (∀ x ∈ sample, net.eval =ᶠ[nhds x] max4) ∧
+      net.eval query = output ∧
+      HasFDerivAt net.eval (inputGradientCLM gradient) query ∧
+      gaussianMSE net = risk :=
+  MaxCaterpillar.FiniteSampleFiber.exists_same63_atMostTwoMaximizers_fixed_jet_every_positive_gaussianRisk_carrier
+    sample query hquery hmax output houtput gradient risk hrisk
 
 end Max4Jets

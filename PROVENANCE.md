@@ -57,6 +57,27 @@ The fixed-gradient theorem holds the derivative at the query fixed while the
 Gaussian MSE is unbounded; it does not prescribe a common query output for
 the family.
 
+`FixedJetCarrierExactGaussianRisksPermutation.lean` (SHA-256
+`413c570e99bc79fa697913dfc87fef924bf67949f06475a4b9767b19ee62dcc7`)
+strengthens this on the one-or-two-maximizer query stratum: after fixing an
+arbitrary wrong query output, arbitrary query gradient, and the complete
+`MAX4` germ at every sampled point, every strictly positive Gaussian MSE is
+attained by a `(6,3)` network. Its checked pair-dominant and small-risk roots
+have SHA-256 values
+`8c2cea53e0b4ab7e2f1494bd6320212cce77c90b8c248eb325b0a554cbff1fda`
+and
+`3e166f42f3188b06a7015b769b65afa6d3d5e634563c880002045d546931910b`.
+The result does not include zero risk: the theorem assumes both a query
+output different from `MAX4` and a target risk `R > 0`.
+One analytic dependency, `ContinuousNetworkMaximumRisk.lean`, renames its
+local first-countability instance to avoid a declaration-name collision with
+the previously vendored sample-component module. Its upstream SHA-256 is
+`011ffc496a9b4e08857c9b309d757e02793eb35120ef62e1f38d917dbbf9e852` and
+its package-local SHA-256 is
+`b4ede1a4eeda6e884ac2a1f1795f713d5b4ec5ce2d0c252fc17f5d88400b967b`.
+Only the private helper name changes; its type, body, and all theorem
+statements are unchanged.
+
 The exact finite-interpolation width boundary is vendored through
 `FiniteMax4WidthMinimality.lean` (SHA-256
 `cd1d238d10508fee0c316e98e2e629a01635a69537295a43522f1b4e8b925046`).
@@ -79,7 +100,7 @@ infimum over the entire `(4,2)` sample fiber is zero but unattained.
 None of these results asserts arbitrary prescribed query output at widths
 `(4,2)`; that stronger question remains outside the verified claims.
 
-The fiber-geometry layer vendors five further checked families:
+The fiber-geometry layer vendors six further checked families:
 
 - `ThresholdRescalingEmbedding42.lean` (SHA-256
   `fa32546e255b26dfe4aaaf2e7f05ae03f70d78fe887e0094a4758d6fe3bc96d3`)
@@ -102,7 +123,11 @@ The fiber-geometry layer vendors five further checked families:
 - `EmpiricalFiberSemialgebraic.lean` (SHA-256
   `a615a24699e39b1f136f3ce31ea86728311c9870ae1d4ff25d678b60b6889e52`)
   proves semialgebraicity of every finite empirical parameter fiber by an
-  explicit finite observed-gate decomposition.
+  explicit finite observed-gate decomposition;
+- `NonclosedTrueJetFiber.lean` (SHA-256
+  `50ff5f8d36e398642bfe55b11a9d653205c64c889b3c53861896829a27ed26f0`)
+  gives a fixed-width one-dimensional true value-and-input-gradient fiber
+  which is not closed in physical parameter space.
 
 These are statements about unquotiented physical parameter space. The
 embedded chart is a dimension lower bound for a subset, not a complete
