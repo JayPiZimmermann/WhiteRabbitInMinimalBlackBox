@@ -1,102 +1,47 @@
-import Max4Jets.Main
+import Max4
 
-#check @Max4Jets.oneHiddenWithAffineSkip_cannotRepresentMax4
-#check @Max4Jets.twoHidden_representsMax4_iff_widths
-#check @Max4Jets.fitsEveryFiniteMax4Restriction_iff_widths
-#check @Max4Jets.max2_finiteInterpolation_width_iff
-#check @Max4Jets.max2_globalRepresentation_width_iff
-#check @Max4Jets.max2_finiteWidthTwo_globalWidthThree
-#check @Max4Jets.thresholdCore42_eval
-#check @Max4Jets.thresholdCore42_eq_max4_of_lowerBounds
-#check @Max4Jets.thresholdCore42_fails_below
-#check @Max4Jets.everyFiniteRestriction_fits42_butNotGlobally
-#check @Max4Jets.finiteData_arbitraryOffSampleOutput63
-#check @Max4Jets.finiteData_atMostTwoMaximizers_arbitraryJet63
-#check @Max4Jets.finiteData_arbitraryOffSampleWrongOutputJet63
-#check @Max4Jets.finiteData_atMostTwoMaximizers_arbitraryJetPreservingSampleGerms63
-#check @Max4Jets.finiteData_atMostTwoMaximizers_arbitraryGradient63
-#check @Max4Jets.sampleGerm_hasTargetGradient63
-#check @Max4Jets.finiteData_arbitraryOffSampleWrongOutputAffineGerm63_preservingUniqueSampleDerivatives
-#check @Max4Jets.finiteData_arbitraryOffSampleWrongOutputJet63_preservingUniqueSampleDerivatives
-#check @Max4Jets.finiteData_arbitraryGradient63_preservingUniqueSampleDerivatives
-#check @Max4Jets.finiteData_onTargetZeroGradient63_preservingUniqueSampleGerms
-#check @Max4Jets.finiteData_arbitraryOffSampleOutputZeroGradient63_preservingUniqueSampleGerms
-#check @Max4Jets.finiteData_uniqueMaximum_onTargetHalfWinnerGradient63_preservingAllSampleGerms
-#check @Max4Jets.finiteData_arbitraryOffSampleJet63
-#check @Max4Jets.finiteData_arbitraryOffSampleAffineGerm63_preservingUniqueSampleDerivatives
-#check @Max4Jets.finiteData_uniqueMaximum_arbitraryOffSampleAffineGerm63_preservingAllSampleGerms
-#check @Max4Jets.finiteData_arbitraryOffSampleJet64
-#check @Max4Jets.finiteData_arbitraryOffSampleJet64_preservingUniqueSampleDerivatives
-#check @Max4Jets.finiteData_arbitraryOffSampleJet75
-#check @Max4Jets.finiteData_atMostTwoMaximizers_arbitraryJet_joinedToGlobal63
-#check @Max4Jets.gaussianSquaredResidual_integrable
-#check @Max4Jets.gaussianMSE_zero_iff_global
-#check @Max4Jets.gaussianZeroMSE_widths_iff
-#check @Max4Jets.finiteData_exists42_positiveGaussianMSE_lt
-#check @Max4Jets.finiteData_exists42_populationMSE_lt_of_finiteSecondMoments
-#check @Max4Jets.finiteData42_no_zeroGaussianMSE
-#check @Max4Jets.finiteData42_gaussianMSE_sInf_eq_zero
-#check @Max4Jets.finiteData_fixedGradient63_gaussianMSE_unbounded
-#check @Max4Jets.finiteData_atMostTwoMaximizers_fixedJet63_exactPositiveGaussianMSE
-#check @Max4Jets.finiteData_atMostTwoMaximizers_fixedJet63_exactPositiveGaussianMSE_preservingSampleDerivatives
-#check @Max4Jets.ThresholdChart42.exists_embeddedSevenParameterHalfSpace
-#check @Max4Jets.ThresholdChart42.sameRealization_iff_sameThreshold
-#check @Max4Jets.sampleGermComponent63_attainsEveryGaussianMSE
-#check @Max4Jets.tiedQueryFiber63_containsFunctionallyDistinctR5
-#check @Max4Jets.finiteData63_existsEmbeddedAllJetsOneUniqueSampleGermComponent
-#check @Max4Jets.constantLabelFiber_contractible
-#check @Max4Jets.constantFunctionFiber_contractible
-#check @Max4Jets.oneObservationFiberHomeomorphParameters
-#check @Max4Jets.AbsoluteValueExample.functionFiber_disconnected_but_twoSampleFiber_joins
-#check @Max4Jets.TrueInputJetExample.zeroValueGradientFiber11_not_isClosed
-#check @Max4Jets.Semialgebraic.empiricalParameterFiber_isSemialgebraic
+/-!
+# Claims
 
-#print axioms Max4Jets.oneHiddenWithAffineSkip_cannotRepresentMax4
-#print axioms Max4Jets.twoHidden_representsMax4_iff_widths
-#print axioms Max4Jets.fitsEveryFiniteMax4Restriction_iff_widths
-#print axioms Max4Jets.max2_finiteInterpolation_width_iff
-#print axioms Max4Jets.max2_globalRepresentation_width_iff
-#print axioms Max4Jets.max2_finiteWidthTwo_globalWidthThree
-#print axioms Max4Jets.thresholdCore42_eval
-#print axioms Max4Jets.thresholdCore42_eq_max4_of_lowerBounds
-#print axioms Max4Jets.thresholdCore42_fails_below
-#print axioms Max4Jets.everyFiniteRestriction_fits42_butNotGlobally
-#print axioms Max4Jets.finiteData_arbitraryOffSampleOutput63
-#print axioms Max4Jets.finiteData_atMostTwoMaximizers_arbitraryJet63
-#print axioms Max4Jets.finiteData_arbitraryOffSampleWrongOutputJet63
-#print axioms Max4Jets.finiteData_atMostTwoMaximizers_arbitraryJetPreservingSampleGerms63
-#print axioms Max4Jets.finiteData_atMostTwoMaximizers_arbitraryGradient63
-#print axioms Max4Jets.sampleGerm_hasTargetGradient63
-#print axioms Max4Jets.finiteData_arbitraryOffSampleWrongOutputAffineGerm63_preservingUniqueSampleDerivatives
-#print axioms Max4Jets.finiteData_arbitraryOffSampleWrongOutputJet63_preservingUniqueSampleDerivatives
-#print axioms Max4Jets.finiteData_arbitraryGradient63_preservingUniqueSampleDerivatives
-#print axioms Max4Jets.finiteData_onTargetZeroGradient63_preservingUniqueSampleGerms
-#print axioms Max4Jets.finiteData_arbitraryOffSampleOutputZeroGradient63_preservingUniqueSampleGerms
-#print axioms Max4Jets.finiteData_uniqueMaximum_onTargetHalfWinnerGradient63_preservingAllSampleGerms
-#print axioms Max4Jets.finiteData_arbitraryOffSampleJet63
-#print axioms Max4Jets.finiteData_arbitraryOffSampleAffineGerm63_preservingUniqueSampleDerivatives
-#print axioms Max4Jets.finiteData_uniqueMaximum_arbitraryOffSampleAffineGerm63_preservingAllSampleGerms
-#print axioms Max4Jets.finiteData_arbitraryOffSampleJet64
-#print axioms Max4Jets.finiteData_arbitraryOffSampleJet64_preservingUniqueSampleDerivatives
-#print axioms Max4Jets.finiteData_arbitraryOffSampleJet75
-#print axioms Max4Jets.finiteData_atMostTwoMaximizers_arbitraryJet_joinedToGlobal63
-#print axioms Max4Jets.gaussianSquaredResidual_integrable
-#print axioms Max4Jets.gaussianMSE_zero_iff_global
-#print axioms Max4Jets.gaussianZeroMSE_widths_iff
-#print axioms Max4Jets.finiteData_exists42_positiveGaussianMSE_lt
-#print axioms Max4Jets.finiteData_exists42_populationMSE_lt_of_finiteSecondMoments
-#print axioms Max4Jets.finiteData42_no_zeroGaussianMSE
-#print axioms Max4Jets.finiteData42_gaussianMSE_sInf_eq_zero
-#print axioms Max4Jets.finiteData_fixedGradient63_gaussianMSE_unbounded
-#print axioms Max4Jets.finiteData_atMostTwoMaximizers_fixedJet63_exactPositiveGaussianMSE
-#print axioms Max4Jets.finiteData_atMostTwoMaximizers_fixedJet63_exactPositiveGaussianMSE_preservingSampleDerivatives
-#print axioms Max4Jets.ThresholdChart42.exists_embeddedSevenParameterHalfSpace
-#print axioms Max4Jets.ThresholdChart42.sameRealization_iff_sameThreshold
-#print axioms Max4Jets.sampleGermComponent63_attainsEveryGaussianMSE
-#print axioms Max4Jets.tiedQueryFiber63_containsFunctionallyDistinctR5
-#print axioms Max4Jets.finiteData63_existsEmbeddedAllJetsOneUniqueSampleGermComponent
-#print axioms Max4Jets.constantLabelFiber_contractible
-#print axioms Max4Jets.constantFunctionFiber_contractible
-#print axioms Max4Jets.AbsoluteValueExample.functionFiber_disconnected_but_twoSampleFiber_joins
-#print axioms Max4Jets.TrueInputJetExample.zeroValueGradientFiber11_not_isClosed
-#print axioms Max4Jets.Semialgebraic.empiricalParameterFiber_isSemialgebraic
+The headline statements of the `Max4` package and the axioms they depend on.
+`lake env lean Verification/Claims.lean` prints both; `Verification/CLAIMS.txt`
+records the output. Every claim should depend only on `propext`,
+`Classical.choice` and `Quot.sound`.
+-/
+
+open Max4
+
+-- The `(4,2)` threshold network.
+#check @threshold_eval_eq_max
+#check @threshold_eq_max4
+#check @threshold_diagonal
+#check @fits_every_finite_sample
+
+-- Fitting every finite sample needs exactly widths `(4,2)`.
+#check @fitsEveryFiniteSample_iff
+
+-- A prescribed affine germ at an unseen input inside widths `(6,3)`.
+#check @exists_hidden_patch
+
+-- Computing `max4` everywhere needs five first-layer neurons.
+#check @five_le_of_eval_eq_max4
+#check @eval_ne_max4
+
+-- Gaussian mean squared error.
+#check @mse_eq_zero_iff
+#check @mse_threshold_pos
+#check @tendsto_mse_threshold
+#check @exists_mse_lower_bound
+
+#print axioms threshold_eval_eq_max
+#print axioms threshold_eq_max4
+#print axioms threshold_diagonal
+#print axioms fits_every_finite_sample
+#print axioms fitsEveryFiniteSample_iff
+#print axioms exists_hidden_patch
+#print axioms five_le_of_eval_eq_max4
+#print axioms eval_ne_max4
+#print axioms mse_eq_zero_iff
+#print axioms mse_threshold_pos
+#print axioms tendsto_mse_threshold
+#print axioms exists_mse_lower_bound

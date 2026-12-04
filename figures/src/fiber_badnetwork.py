@@ -89,7 +89,7 @@ def threshold_family():
                zorder=8, label="finite sample")
     ax.axvspan(t.min(), min(levels), color=RED, alpha=0.045)
     ax.set(xlim=(t.min(), t.max()), ylim=(-4.2, 3.0), xlabel=r"diagonal input $(t,t,t,t)$",
-           ylabel="output", title="Every threshold passes the finite exam")
+           ylabel="output", title="Every threshold fits the sample")
     ax.grid(color="#D9DEE7", lw=0.7, alpha=0.8)
     ax.legend(loc="upper left", fontsize=8.6)
     ax.text(-4.0, -3.78, "failure is pushed left", color=RED, fontsize=9)
@@ -251,7 +251,7 @@ def prescribed_jet():
     local_ax.text(-0.038, 0.034, 4.11, r"$\nabla_{u,v}F=(-1,1)$",
                   color=RED, fontsize=9)
     local_ax.text(0.002, 0.002, 2.25, "output gap 3", color=RED, fontsize=8.5)
-    local_ax.text(-0.038, -0.039, 3.88, "network germ", color=DARK, fontsize=9)
+    local_ax.text(-0.038, -0.039, 3.88, "network near z", color=DARK, fontsize=9)
     local_ax.text(0.014, -0.039, 1.08, r"MAX$_4$", color=BLUE, fontsize=9)
     local_ax.set(
         xlabel="$u$", ylabel="$v$", zlabel="",

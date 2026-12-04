@@ -5,4 +5,3 @@ build/
 *.log
 *.tmp
 .DS_Store
-/research/virtual_extended_formulations*/
