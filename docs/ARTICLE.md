@@ -63,6 +63,8 @@ Moreover, at every training input with a unique winning coordinate \(i\), the sa
 
 There is no tie condition and no exception for the correct answer. Even if we add the test \(F(z)=f(z)\), the gradient there can still be anything. The network can pass that extra question while improvising the entire local explanation.
 
+For fixed \(S\) and \(z\), all five choices can vary continuously while the training answers and their unique-winner gradients stay correct. The rabbit has knobs.
+
 There is also a population-error version: when the prescribed unseen output differs from MAX₄ there, `(6,3)` families can keep every training value and that output and gradient fixed while their standard-Gaussian mean squared error grows without bound. This statement has no query tie restriction either. Its Gaussian argument is separate; the training-gradient guarantee is not being inferred from it.
 
 Arbitrary finite value-and-gradient interpolation is already known; see [Czarnecki et al., Proposition 1](https://papers.neurips.cc/paper_files/paper/2017/file/758a06618c69880a6cee5314ee42d52f-Paper.pdf). The point here is how little architecture it takes, regardless of how many MAX-labelled samples we collect.

@@ -285,6 +285,36 @@ realization map is injective.  Thus its five directions change the global
 function.  This is a certified subset of the fiber, not a dimension or
 component classification of the whole fiber.
 
+The all-query component chart is vendored through seven byte-identical
+sources in
+`research/fiber_questions_20261203/q1_connectivity/router_component`:
+
+- `UniqueRouterContinuousScale.lean` — SHA-256
+  `80568577305601e81d23c1457eab5f038a2ef3243fd0ce021bc3aeb9bcb6921c`,
+- `UniqueRouterRecovery.lean` — SHA-256
+  `593ca818dd6abc84585804cee203954225515e1fd563de87a87d819c6e5a7658`,
+- `UniqueRouterSemantics.lean` — SHA-256
+  `70ef2981afa01f831ca8d55bf33a64b15d5287c0ae7737b427306d050b098a1a`,
+- `UniqueRouterJetEmbedding.lean` — SHA-256
+  `44335cf8af5c251eca0d84ab14d7ed4cd434326deb19aa3366a99aa3b1979b33`,
+- `UniqueRouterJetComponent.lean` — SHA-256
+  `03d7934db07318261f2fe98401f3adef812b76ce8dfc78f9c3a6bcf412bde76e`,
+- `UniqueRouterJetComponentPermutation.lean` — SHA-256
+  `1e12b8e98254e97c4cf81a2899cfa38d9441bea6afb4703e79d157f001b42fd8`,
+- `UniversalEmbeddedJetChart.lean` — SHA-256
+  `29a05110b6ebb0a7ba18d85992a105143cbd69bb102ef8bf5a5de70c95eecae9`.
+
+The final VCA-CPU receipt has SHA-256
+`da322a9508905bbde15659d9026eb6f0d0f61c676eed49a37e276fd6ecc3b2a9`.
+The package keeps the checked source byte-identical.  For every finite sample
+and every omitted query, the result exhibits one component of the physical
+`(6,3)` empirical fiber containing an embedded copy of `Point4 × Real` whose
+query affine-germ coordinate is onto.  The public facade strengthens the
+ambient set of the displayed paths to networks that also preserve the full
+`MAX4` germ at each uniquely maximized sample, directly from the chart's
+fields.  It does not assert connectivity of the whole fiber, access from an
+arbitrary interpolant, or the same property for every component.
+
 The fiber-geometry layer vendors six further checked families:
 
 - `ThresholdRescalingEmbedding42.lean` (SHA-256

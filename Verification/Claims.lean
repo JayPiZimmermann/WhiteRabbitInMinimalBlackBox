@@ -43,6 +43,7 @@ import Max4Jets.Main
 #check @Max4Jets.ThresholdChart42.sameRealization_iff_sameThreshold
 #check @Max4Jets.sampleGermComponent63_attainsEveryGaussianMSE
 #check @Max4Jets.tiedQueryFiber63_containsFunctionallyDistinctR5
+#check @Max4Jets.finiteData63_existsEmbeddedAllJetsOneUniqueSampleGermComponent
 #check @Max4Jets.constantLabelFiber_contractible
 #check @Max4Jets.constantFunctionFiber_contractible
 #check @Max4Jets.oneObservationFiberHomeomorphParameters
@@ -93,6 +94,7 @@ import Max4Jets.Main
 #print axioms Max4Jets.ThresholdChart42.sameRealization_iff_sameThreshold
 #print axioms Max4Jets.sampleGermComponent63_attainsEveryGaussianMSE
 #print axioms Max4Jets.tiedQueryFiber63_containsFunctionallyDistinctR5
+#print axioms Max4Jets.finiteData63_existsEmbeddedAllJetsOneUniqueSampleGermComponent
 #print axioms Max4Jets.constantLabelFiber_contractible
 #print axioms Max4Jets.constantFunctionFiber_contractible
 #print axioms Max4Jets.AbsoluteValueExample.functionFiber_disconnected_but_twoSampleFiber_joins

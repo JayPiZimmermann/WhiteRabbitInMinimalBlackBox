@@ -7,6 +7,7 @@ import research.finite_sample_fibers_20261202.AbsFunctionFiberDisconnected
 import research.finite_sample_fibers_20261202.EmpiricalFiberSemialgebraic
 import research.finite_sample_fibers_20261202.GeneralQuadSymmetricJetFunctionalEmbedding
 import research.empirical_jet_fibers_20261203.NonclosedTrueJetFiber
+import research.fiber_questions_20261203.q1_connectivity.router_component.UniversalEmbeddedJetChart
 
 /-!
 # Geometry and topology of finite-data parameter fibers
@@ -97,6 +98,58 @@ theorem tiedQueryFiber63_containsFunctionallyDistinctR5
       Function.Injective (fun p => (J.family p).eval) :=
   MaxCaterpillar.FiniteSampleFiber.exists_same63_tiedMaximum_functionally_distinct_allJets_embedding
     sample query hquery htie
+
+/-! ## An all-query embedded jet chart in one component -/
+
+/-- The unique-sample-germ part of the finite `MAX4` fiber at widths `(6,3)`.
+Tied samples are still fitted exactly, but this set imposes a neighborhood
+identity only at uniquely maximized samples. -/
+abbrev UniqueSampleGermFiber63 (sample : Finset Point4) :
+    Set (TwoHiddenNetwork 6 3) :=
+  {net | FitsMax4On sample net ∧
+    ∀ x ∈ sample,
+      MaxCaterpillar.FiniteSampleFiber.HasUniqueMaximum x →
+        net.eval =ᶠ[nhds x] max4}
+
+/-- A physical-parameter embedding indexed by the four query-gradient
+coordinates and one query-output coordinate. -/
+abbrev UniversalEmbeddedJetChart63 (sample : Finset Point4)
+    (query : Point4) :=
+  MaxCaterpillar.FiniteSampleFiber.UniversalEmbeddedJetChart sample query
+
+/-- For every finite sample and every omitted query, one path component of
+the unique-sample-germ fiber contains a topologically embedded copy of
+`Point4 × Real ≅ ℝ⁵`. Its query-germ coordinate is onto: every affine query
+jet occurs inside that same component. This does not assert that the whole
+fiber is connected, that every component has this property, or that an
+arbitrary interpolating network joins the displayed chart. -/
+theorem finiteData63_existsEmbeddedAllJetsOneUniqueSampleGermComponent
+    (sample : Finset Point4) (query : Point4) (hquery : query ∉ sample) :
+    ∃ J : UniversalEmbeddedJetChart63 sample query,
+      (∀ p q, JoinedIn (UniqueSampleGermFiber63 sample)
+        (J.family p) (J.family q)) ∧
+      (∀ gradient output,
+        ∃ net ∈ Set.range J.family,
+          net.eval =ᶠ[nhds query]
+            affineJet query gradient output) := by
+  obtain ⟨J⟩ :=
+    MaxCaterpillar.FiniteSampleFiber.exists_universalEmbeddedJetChart
+      sample query hquery
+  have hrange : Set.range J.family ⊆ UniqueSampleGermFiber63 sample := by
+    rintro _ ⟨p, rfl⟩
+    exact ⟨J.fits p, J.uniqueSampleGerms p⟩
+  have hjoined : ∀ p q, JoinedIn (UniqueSampleGermFiber63 sample)
+      (J.family p) (J.family q) := by
+    intro p q
+    have hconnected : IsPathConnected (Set.range J.family) := by
+      have h := isPathConnected_univ.image J.continuous_family
+      simpa only [Set.image_univ] using h
+    exact (hconnected.joinedIn (J.family p) ⟨p, rfl⟩
+      (J.family q) ⟨q, rfl⟩).mono hrange
+  refine ⟨J, hjoined, ?_⟩
+  intro gradient output
+  exact ⟨J.family (gradient, output), ⟨(gradient, output), rfl⟩,
+    J.queryGerm (gradient, output)⟩
 
 /-! ## Contractible and one-observation fibers -/
 
