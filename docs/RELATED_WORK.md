@@ -26,7 +26,7 @@ There is an even closer precedent for the algebraic mechanism: [Lindsey, *The Ge
 
 Semialgebraicity of fixed-function parameter fibers is established in [Valluri and Campbell](https://arxiv.org/abs/2109.03362) (2021). [Grigsby, Lindsey, Meyerhoff and Wu](https://arxiv.org/abs/2209.04036) develop functional dimension and give disconnected function-fiber examples. [Flinth, Mereta and Pernice](https://arxiv.org/html/2606.02826v2) (2026) distinguish the semialgebraic functional-equivalence relation from a realized-function quotient, which need not exist as a geometric semialgebraic quotient. These are background for the [fiber guide](FIBERS.md), not claimed contributions.
 
-The MAX-specific results are the exact finite/global architecture separation, universal omitted-query value-and-gradient interpolation at fixed `(6,3)` widths, the explicit threshold-and-rescaling chart in every finite `(4,2)` fiber, and the range of Gaussian errors within one `(6,3)` sample-germ path component. The one-observation homeomorphism, constant-fiber contractions, and rank-gap formula are useful elementary structure rather than headline novelty claims.
+The results formalized here are the exact finite/global architecture separation, universal omitted-query value-and-gradient interpolation at fixed `(6,3)` widths, and the Gaussian error and parameter-escape statements for `(4,2)`. The package does not formalize a classification of fibers or their path components.
 
 ## Close LessWrong precedents
 
@@ -38,6 +38,6 @@ The MAX-specific results are the exact finite/global architecture separation, un
 - [evhub, *Learning the prior and generalization*](https://www.lesswrong.com/posts/YhQr36yGkhe6x8Fyn) (2020) supplies the broader inductive-bias framing: training fit alone does not determine behavior elsewhere. Our theorem makes a restricted version concrete without treating all hypothesis classes as interchangeable.
 - [Belrose and Pope, *Counting arguments provide no evidence for AI doom*](https://www.lesswrong.com/posts/YsFZF3K9tuzbfrLxo/counting-arguments-provide-no-evidence-for-ai-doom) (2024) explains why the existence or abundance of bad interpolants does not determine what training selects. We use this methodological point, without requiring the essay's wider conclusions.
 
-The article fits this discussion as a small exact counterexample with an unusually tight architecture constraint. Its message is that finite MAX4 observations leave substantial freedom even in a globally minimal architecture. The input gradient remains the true sensitivity of whichever network is selected. Neither this theorem nor its unbounded-loss variant predicts the behavior of SGD.
+The article fits this discussion as a small exact counterexample with an unusually tight architecture constraint. Its message is that finite MAX4 observations leave substantial freedom even in a globally minimal architecture. The input gradient remains the true sensitivity of whichever network is selected. The theorem does not predict the behavior of SGD.
 
 No claim of mathematical novelty or absence of closer prior art follows from this bounded literature search.

@@ -132,71 +132,16 @@ compression at width \(a\).
 
 ## The shallow finite obstruction
 
-Here is the one proof-heavy lemma used by the second-width argument.
+For each shallow width \(h\), the proof constructs a finite MAX4 sample that no one-hidden-layer network of that width fits. The sample contains \(h+1\) frames of three directions carrying an affine relation, evaluated at \(h+1\) pairs of scales and their negatives.
 
-**Fixed-width shallow obstruction.** For every finite \(a\), there is a
-finite MAX3-labelled sample that no biased one-hidden-layer ReLU network of
-width \(a\) fits exactly.
+For one ReLU unit, its odd difference between opposite inputs is linear in the direction while both inputs lie on one side of the gate. Once they straddle the gate, that difference is a linear term plus a bias term independent of scale. Subtracting odd differences at two scales therefore removes the bias, provided the unit remains in one regime over the whole frame. Two finite counting arguments supply a frame and a pair of scales for which this holds simultaneously for all \(h\) units. The resulting shallow-network values satisfy the frame's affine relation; the MAX4 values violate it.
 
-This lemma is formally proved by a compactification argument; the following
-paragraph records its structure, not an elementary substitute for the
-proof. If every finite restriction were fitted, choose a fitting width-
-\(a\) network for each finite set. Normalize its finitely many incoming
-affine gate forms to a compact sphere and pass to a convergent filter
-refinement. A generic finite frame avoids the limiting central gate walls.
-At two sufficiently small radii, all gates have a common stable regime on
-that frame. Subtracting the two odd secants cancels hidden biases and forces
-the odd data of MAX3 on the frame to come from one linear form. The frame is
-chosen so that the odd part of MAX3 violates precisely this additivity,
-giving the contradiction. Compactness, the generic-frame construction, and
-the two-scale regime stabilization are separate checked lemmas in the Lean
-chain.
-
-The MAX3 obstruction lifts to MAX4 without changing the shallow width.
-Given its finite sample \(T\subset\mathbb R^3\), choose \(L\) below every
-MAX3 label and embed
-\[
-(x_1,x_2,x_3)\longmapsto(x_1,x_2,x_3,L).
-\]
-MAX4 equals MAX3 on the embedded sample. Conversely, restricting a shallow
-four-input network to this affine slice gives a shallow three-input network
-of the same width: the fourth-coordinate term is constant and is absorbed
-into each hidden bias. A shallow MAX4 fit would therefore contradict the
-MAX3 lemma.
+This is the explicit finite counting proof `Max4.FiniteWidth.shallow_obstruction` in [Max4/FiniteWidth.lean](../Max4/FiniteWidth.lean). It does not require the compactness argument used by an earlier version of this appendix.
 
 Combining this with the opening reduction shows that no \((a,1)\) network,
 for any finite \(a\), fits every finite MAX4 restriction. If \(b=0\), pad it
 to width one first. Hence every finite compressor has \(b\ge2\).
 
-## Why this route is the economical one
+## Lean declarations
 
-For the upper bound, one can invoke the general off-sample interpolation
-machinery with zero query points, but the explicit threshold formula above
-is shorter and exposes exactly what the biases save.
-
-For the lower bound on the second hidden layer, a specialized proof can rule
-out \((4,1)\). That proves coordinatewise minimality only among architectures
-no wider than \((4,2)\); it does not exclude \((100,1)\). The two-copy
-opening reduction plus the arbitrary-width shallow obstruction proves the
-full statement \(b\ge2\) in one conceptual step. The moment-curve witness is
-independently the cleanest route to \(a\ge4\). These two lower bounds and the
-threshold construction give the advertised equivalence.
-
-## Checked theorem chain
-
-The headline declaration is
-`max4_finitelyCompressibleAt_iff_widths` in
-[`FiniteMax4WidthMinimality.lean`](../research/finite_sample_fibers_20261202/FiniteMax4WidthMinimality.lean).
-Its source hash in the checked workspace is
-`cd1d238d10508fee0c316e98e2e629a01635a69537295a43522f1b4e8b925046`.
-
-The explicit upper-bound formula is exposed in
-[`ThresholdCore42.lean`](../Max4Jets/FiniteData/ThresholdCore42.lean). The
-finite first-row-rank witness is in
-[`FiniteCompressionFirstWidth.lean`](../research/finite_sample_fibers_20261202/FiniteCompressionFirstWidth.lean).
-The two-copy opening equivalence is in
-[`FiniteMax4Width41Reduction.lean`](../research/finite_sample_fibers_20261202/FiniteMax4Width41Reduction.lean).
-The compactness obstruction and its MAX3-to-MAX4 slice are in
-[`FiniteShallowMaxThreeObstruction.lean`](../research/finite_sample_fibers_20261202/FiniteShallowMaxThreeObstruction.lean)
-and
-[`FiniteShallowMaxThreeToFour.lean`](../research/finite_sample_fibers_20261202/FiniteShallowMaxThreeToFour.lean).
+The single public statement is `Max4.fitsEveryFiniteSample_iff` in [Max4/FiniteWidth.lean](../Max4/FiniteWidth.lean). Its forward direction uses `four_le_of_fits` and `not_fits_width_one`; its reverse direction pads the [threshold construction](../Max4/Threshold.lean). The sample-dependent quantifier order is defined by `FitsEveryFiniteSample` in [Max4/Basic.lean](../Max4/Basic.lean).

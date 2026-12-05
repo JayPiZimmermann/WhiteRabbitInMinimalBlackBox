@@ -1,6 +1,3 @@
-# Output of: env -u LEAN_PATH -u LEAN_SRC_PATH lake env lean Verification/Claims.lean
-# Generated 2026-12-04T14:03Z after a clean full build. Exit status 0.
-
 threshold_eval_eq_max : ∀ (L : ℝ) (x : Point 4),
   Network.eval (threshold L) x = max (max4 x) (max L (max (x 0 - x 1 + L) (x 2 - x 3 + L)))
 @threshold_eq_max4 : ∀ {L : ℝ} {x : Point 4}, L ≤ x 1 → L ≤ x 3 → Network.eval (threshold L) x = max4 x
@@ -16,7 +13,14 @@ exists_hidden_patch : ∀ (S : Finset (Point 4)) {z : Point 4},
         (∀ x ∈ S, Network.eval net x = max4 x) ∧
           (∀ s ∈ S, UniqueWinner s → Network.eval net =ᶠ[nhds s] max4) ∧
             Network.eval net =ᶠ[nhds z] fun x => o + Finset.sum Finset.univ fun i => g i * (x i - z i)
-@five_le_of_eval_eq_max4 : ∀ {h₁ h₂ : ℕ} (net : Network 4 h₁ h₂), Network.eval net = max4 → 5 ≤ h₁
+max4_widths_iff : ∀ (h₁ h₂ : ℕ), (∃ net, RepresentsMax4 net) ↔ 6 ≤ h₁ ∧ 3 ≤ h₂
+@six_le_of_eval_eq_max4 : ∀ {h₁ h₂ : ℕ} (net : Network 4 h₁ h₂), RepresentsMax4 net → 6 ≤ h₁
+@three_le_of_eval_eq_max4 : ∀ {h₁ h₂ : ℕ} (net : Network 4 h₁ h₂), RepresentsMax4 net → 3 ≤ h₂
+no_one_hidden_max4 : ∀ (m : ℕ) (c : Point 4) (γ : ℝ) (a : Fin m → ℝ) (B : Fin m → Point 4) (β : Fin m → ℝ),
+  ¬∀ (x : Point 4),
+      max4 x =
+        (Finset.sum Finset.univ fun i => c i * x i) + γ +
+          Finset.sum Finset.univ fun j => a j * relu ((Finset.sum Finset.univ fun i => B j i * x i) + β j)
 eval_ne_max4 : ∀ (net : Network 4 4 2), Network.eval net ≠ max4
 @mse_eq_zero_iff : ∀ {h₁ h₂ : ℕ} (net : Network 4 h₁ h₂), mse (Network.eval net) = 0 ↔ Network.eval net = max4
 mse_threshold_pos : ∀ (L : ℝ), 0 < mse (Network.eval (threshold L))
@@ -28,7 +32,10 @@ exists_mse_lower_bound : ∀ (R : ℝ), ∃ m > 0, ∀ (net : Network 4 4 2), Ne
 'Max4.fits_every_finite_sample' depends on axioms: [propext, Quot.sound, Classical.choice]
 'Max4.fitsEveryFiniteSample_iff' depends on axioms: [propext, Quot.sound, Classical.choice]
 'Max4.exists_hidden_patch' depends on axioms: [propext, Quot.sound, Classical.choice]
-'Max4.five_le_of_eval_eq_max4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Max4.max4_widths_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Max4.six_le_of_eval_eq_max4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Max4.three_le_of_eval_eq_max4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Max4.no_one_hidden_max4' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Max4.eval_ne_max4' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Max4.mse_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Max4.mse_threshold_pos' depends on axioms: [propext, Classical.choice, Quot.sound]

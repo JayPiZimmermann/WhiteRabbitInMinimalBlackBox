@@ -18,8 +18,9 @@ Two-hidden-layer ReLU networks `ℝ⁴ → ℝ` and the maximum of four numbers.
 * `Max4.exists_hidden_patch`: for every finite sample, unseen input, value and gradient,
   some `(6,3)` network fits the sample, agrees with `max4` near every unique-winner
   sample point, and equals the prescribed affine function near the unseen input.
-* `Max4.five_le_of_eval_eq_max4`, `Max4.eval_ne_max4`: computing `max4` everywhere
-  needs at least five first-layer neurons, so no `(4,2)` network does.
+* `Max4.max4_widths_iff`: global representation is possible exactly at widths
+  `h₁ ≥ 6`, `h₂ ≥ 3`. `Max4.no_one_hidden_max4` rules out one hidden layer.
+  `Max4.eval_ne_max4` is the `(4,2)` corollary used for Gaussian risk.
 * `Max4.mse_eq_zero_iff`, `Max4.mse_threshold_pos`, `Max4.tendsto_mse_threshold`,
   `Max4.exists_mse_lower_bound`: under standard Gaussian inputs the threshold networks
   have positive error tending to zero, while on every bounded set of `(4,2)` parameters

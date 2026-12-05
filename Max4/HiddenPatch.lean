@@ -26,9 +26,6 @@ namespace Max4
 
 open BigOperators Filter Matrix
 
-/-- `s` has a unique largest coordinate. -/
-def UniqueWinner (s : Point 4) : Prop := ∃ i, ∀ j, j ≠ i → s j < s i
-
 namespace HiddenPatch
 
 /-- The conclusion of `exists_hidden_patch`. -/
@@ -67,9 +64,6 @@ theorem pr_eq {L : ℝ} {i j : Fin 4} {x : Point 4} (h : L ≤ x j) :
   rcases le_total (x i) (x j) with h' | h'
   · rw [relu_of_nonpos (sub_nonpos.mpr h'), max_eq_right h']; ring
   · rw [relu_of_nonneg (sub_nonneg.mpr h'), max_eq_left h']; ring
-
-theorem relu_sub_add (a b : ℝ) : relu (a - b) + b = max a b := by
-  rw [relu, ← max_add_add_right, zero_add, sub_add_cancel, max_comm]
 
 /-- Strict positivity of a continuous function persists near a point. -/
 theorem ev_pos {f : Point 4 → ℝ} {p : Point 4} (hf : Continuous f) (h : 0 < f p) :

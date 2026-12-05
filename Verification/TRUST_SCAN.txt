@@ -1,8 +1,1 @@
-Command (run 2026-12-04T14:03Z from the repository root):
-
-find . -path ./.lake -prune -o -path ./.git -prune -o -name "*.lean" -type f -print0 | xargs -0 grep -nHE "(^|[^[:alnum:]_])(sorry|admit|axiom|unsafe|native_decide|implemented_by)([^[:alnum:]_]|$)"
-
-Result: no matches in any Lean source of the package, including comments.
-
-CLAIMS.txt shows that every headline theorem depends only on propext,
-Classical.choice and Quot.sound; no claim depends on sorryAx.
+PASS: 13 library modules reachable; all local links resolve; all linked Lean sources are local; no trust escapes.

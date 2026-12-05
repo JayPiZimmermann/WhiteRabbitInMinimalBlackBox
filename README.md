@@ -1,39 +1,42 @@
 # A white rabbit in a minimal black box
 
-Companion repository for the LessWrong draft **Constructing a backdoor in a minimal network** ([docs/ARTICLE.md](docs/ARTICLE.md)) and a compact Lean 4 formalization of its new results.
+Companion repository for **Constructing a backdoor in a minimal network** ([article](docs/ARTICLE.md)). All Lean code cited by the article lives here, including the sharp global width bounds.
 
-Two hidden ReLU layers compute the maximum of four numbers exactly at widths `(6,3)`, and at no smaller widths. Yet for every finite set of inputs, every unseen input `z`, every value and every gradient, some `(6,3)` network computes the maximum on the set and takes that value and gradient at `z`. The room comes from a `(4,2)` network that fits every finite sample of the maximum but no network of that size computes it everywhere.
+Two hidden ReLU layers compute the maximum of four numbers exactly at widths `(6,3)`, and at no smaller widths. Yet for every finite sample, every unseen input, every value and every gradient, a network of those same widths fits the sample and has that value and gradient at the unseen input. A `(4,2)` network fits every finite sample, although none computes the maximum everywhere.
 
-## The Lean package
+## Definitions and proofs
 
-The model: real weights and biases, two hidden ReLU layers of widths `(h₁, h₂)`, a scalar affine output, no skip connections. Gradients are classical derivatives; local statements are eventual equalities on neighbourhoods.
+[Max4/Basic.lean](Max4/Basic.lean) contains the public definitions: one network model and evaluator, `max4`, global representation, finite-sample fit, and unique winners. Networks have arbitrary real weights and biases, two hidden ReLU layers, an affine scalar output, and no skip connections. Internal facts and padding are in [Max4/Internal/Basic.lean](Max4/Internal/Basic.lean).
 
-| File | Lines | Content |
-|---|---:|---|
-| `Max4/Basic.lean` | 123 | the model, `max4`, padding to larger widths |
-| `Max4/Threshold.lean` | 103 | the `(4,2)` threshold network `F_L`: seven-term max formula (`threshold_eval_eq_max`), fits every finite sample (`fits_every_finite_sample`), equals `max t L` on the diagonal |
-| `Max4/FiniteWidth.lean` | 487 | `fitsEveryFiniteSample_iff`: every finite sample of `max4` can be fitted at widths `(h₁, h₂)` iff `4 ≤ h₁` and `2 ≤ h₂` |
-| `Max4/HiddenPatch.lean` | 483 | `exists_hidden_patch`: a `(6,3)` network that fits a finite sample, equals `max4` near every unique-winner sample point, and equals any prescribed affine function near any unseen input |
-| `Max4/Global.lean` | 104 | `five_le_of_eval_eq_max4`, `eval_ne_max4`: computing `max4` everywhere needs five first-layer neurons, so no `(4,2)` network does |
-| `Max4/Gaussian.lean` | 211 | under standard Gaussian inputs: zero error iff exact (`mse_eq_zero_iff`); the threshold networks have positive error tending to zero (`mse_threshold_pos`, `tendsto_mse_threshold`); on bounded `(4,2)` parameter sets the error is bounded away from zero (`exists_mse_lower_bound`) |
+| Article claim | Canonical proof |
+|---|---|
+| Exact global widths `(6,3)`; one hidden layer is impossible | [Global](Max4/Global.lean): `max4_widths_iff`, `no_one_hidden_max4` |
+| Threshold formula and finite-sample fit | [Threshold](Max4/Threshold.lean): `threshold_eval_eq_max`, `fits_every_finite_sample` |
+| Exact finite-sample widths `(4,2)` | [FiniteWidth](Max4/FiniteWidth.lean): `fitsEveryFiniteSample_iff` |
+| Arbitrary value and gradient at any unseen query | [HiddenPatch](Max4/HiddenPatch.lean): `exists_hidden_patch` |
+| Gaussian error and escape from bounded parameter sets | [Gaussian](Max4/Gaussian.lean): `mse_eq_zero_iff`, `mse_threshold_pos`, `tendsto_mse_threshold`, `exists_mse_lower_bound` |
 
-With the root module `Max4.lean` that is 1,538 lines.
+Each statement has one proof chain. The sharp global proof's necessary lemmas live under `Max4/Internal/Global/`; the old independent five-neuron lower bound has been removed. The internal bias-free evaluator and positive-arity maximum have explicit bridges to the public model. MAX3 constructions, alternative interpolation proofs, and unrelated fiber research are excluded.
 
-The sharp global widths `(6,3)` and the impossibility with one hidden layer are not re-proved here; they are formalized in the Max_Caterpillar repository (`MaxCaterpillar.Frontier.max4_widths_iff`).
+[The proof guide](docs/PROOFS.md) maps the text to declarations. [PROVENANCE.md](PROVENANCE.md) records the source migration.
 
-Build with Lean `v4.4.0` and Mathlib `v4.4.0` (pinned in `lake-manifest.json`):
+## Verification
+
+Lean and Mathlib are pinned to `v4.4.0` in `lean-toolchain` and `lake-manifest.json`. No sibling checkout is a package dependency. On an allocated VCA-CPU compute node, run from the repository root:
 
 ```sh
 env -u LEAN_PATH -u LEAN_SRC_PATH lake build
 env -u LEAN_PATH -u LEAN_SRC_PATH lake env lean Verification/Claims.lean
+env -u LEAN_PATH -u LEAN_SRC_PATH lake env lean Verification/Dependencies.lean
+python3 tools/check_sources.py
 ```
 
-The second command prints the headline statements and their axioms. `Verification/` records the last build, the axiom report, a trust scan and source hashes. `PROVENANCE.md` explains how this package replaced an earlier, much larger extraction.
+The claim audit prints the theorem types and their axioms. The dependency audit rejects handwritten library definitions and theorems outside the article claims’ proof closure. `Verification/` records the build, axiom report, source checks, and source hashes. The local `.lake/packages` cache is disposable; a fresh Lake checkout uses the pinned external dependencies.
 
 ## Other files
 
-- `tools/lw_preview.py` renders the LessWrong-style Markdown draft to a local HTML preview with math, footnote hover cards, collapsible sections and spoilers: `python3 tools/lw_preview.py docs/ARTICLE.md`.
-- `figures/` holds the figures and their sources.
-- The remaining notes in `docs/` (fiber guide, proof appendices, related work) were written for the earlier formalization. Their Lean links point to files that are now only in the git history.
+- `docs/` contains the article and supporting explanations for its current claims.
+- `figures/` contains the figures and their sources.
+- `tools/lw_preview.py` renders the draft with math and footnote hover cards: `python3 tools/lw_preview.py docs/ARTICLE.md`.
 
-GitHub Actions must remain disabled; this repository contains no Actions workflow. No public release or LessWrong publication has been made.
+Older research catalogs and alternative proof routes remain in git history. GitHub Actions remains disabled; no public release or LessWrong publication has been made.

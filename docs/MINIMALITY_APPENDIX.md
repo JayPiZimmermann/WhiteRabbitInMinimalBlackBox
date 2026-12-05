@@ -261,3 +261,7 @@ realizes equality. Adding unused neurons realizes every larger pair of
 widths. Together with the mirror test, this makes two hidden layers the
 minimum depth and \((6,3)\) the componentwise minimum architecture at that
 depth.
+
+## Lean proof map
+
+The public statements are `max4_widths_iff` and `no_one_hidden_max4` in [Max4/Global.lean](../Max4/Global.lean). The construction is `maxFourNet` in [Construction](../Max4/Internal/Global/Construction.lean), using the canonical [Network](../Max4/Basic.lean). The internal proof chain is [Basic](../Max4/Internal/Global/Basic.lean) (bias removal and the mirror test), [Asymptotics](../Max4/Internal/Global/Asymptotics.lean) (diagonal limits and spanning), [FirstWidth](../Max4/Internal/Global/FirstWidth.lean) (six-neuron bound), and [SecondWidth](../Max4/Internal/Global/SecondWidth.lean) (three-neuron bound). There are no separate MAX3 constructions or alternative global lower-bound proofs in this package.

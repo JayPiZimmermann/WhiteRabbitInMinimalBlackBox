@@ -12,7 +12,7 @@ A hyperplane through \(z\) can miss every point of the finite sample. A sufficie
 
 The [two-panel diagram](../figures/07_capped_ramp_geometry.svg) shows this input-space picture beside the scalar ramp mechanism.
 
-For a unique-max query, the base `(4,2)` network is already a plane locally. The nonlinear router duplicates the winning pair's carrier in the second hidden layer. At a sample, one routing feature is zero and the other suppresses a carrier copy, so exactly one copy survives. Near the query, both copies survive; their separator terms cancel and their shared affine subtraction chooses the output and gradient. This still uses only six neurons in the first hidden layer and three in the second. The [proof appendix](PROOFS.md) gives the formula.
+For a unique-max query, the base `(4,2)` network is already a plane locally. The nonlinear router duplicates the winning pair's carrier in the second hidden layer. At a sample, one routing feature is zero and the other suppresses a carrier copy, so exactly one copy survives. Near the query, both copies survive; their separator terms cancel and their shared affine subtraction chooses the output and gradient. This still uses only six neurons in the first hidden layer and three in the second. The [Lean construction](../Max4/HiddenPatch.lean), `routerNet_eval`, gives the formula.
 
 A tied query requires changing the base's MAX crease as well. Four first-hidden-layer neurons are rearranged into two capped ramps, as shown next.
 
@@ -34,9 +34,9 @@ The two overflow neurons also control \(G\): it exceeds one at the samples and i
 
 Another way to see the cancellation is to watch the two ramp inputs:
 \[
-u=\frac{b+h}{2}-Q,\qquad v=\frac{a+h}{2}+Q.
+u=m-1-L+g\cdot(x-z)-Q,\qquad v=2+Q.
 \]
-The routing variable \(Q\) moves them in opposite directions. At the samples it drives one ramp to its cap and the other to zero. Near the query both ramps are linear, so their sum forgets \(Q\) entirely. The affine function \(h\) sets the slope that remains. The desired output height is then adjusted by the overflow-controlled neuron.
+The routing variable \(Q\) moves them in opposite directions. At the samples it drives one ramp to its cap and the other to zero. Near the query both ramps are linear, so their sum forgets \(Q\) entirely. The vector \(g\) sets the slope that remains. The desired output height is then adjusted by the overflow-controlled neuron.
 
 The network's output is affine on a neighborhood of the query even when some internal neurons change activation there. In particular, the second pair's MAX crease cancels in \((P-B)+B=P\). It is therefore more accurate to picture an affine output patch than to insist that every hidden gate is frozen throughout it.
 
@@ -75,7 +75,7 @@ Its complete global function has a particularly simple form:
 \[
 F_L(x)=\max\{x_1,x_2,x_3,x_4,L,x_1-x_2+L,x_3-x_4+L\}.
 \]
-This identity, including equality to MAX4 when \(L\le x_2,x_4\), is checked upstream in `Max42SevenAffineGeometry.lean` (source SHA `168b491b67222a001becd0458e2bd0238ed1e5eac35f7ff5699c16879d825f6d`). Its current Lean proof checks the affine maximum formula; the polytope description below is its geometric interpretation through the support-function identities above.
+This identity and equality to MAX4 when \(L\le x_2,x_4\) are proved by `threshold_eval_eq_max` and `threshold_eq_max4` in [Max4/Threshold.lean](../Max4/Threshold.lean). The polytope description below is its geometric interpretation through the support-function identities above.
 
 Let \(e_5\) denote the added bias coordinate. The lifted support polytope is
 \[

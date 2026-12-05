@@ -1,13 +1,16 @@
-date=2026-12-04T14:03Z
-host=local development workstation (8 CPUs, 15 GB RAM)
+date=2026-12-05T11:56:08Z
+host=vca-mdc-0202-08.fe.hhi.de
+cluster=vca-cpu
+allocation=49768206
 toolchain=leanprover/lean4:v4.4.0
-lean=Lean (version 4.4.0, commit ca7d6dadb9e1, Release)
-mathlib=v4.4.0 (cf8e23a62939ed7cc530fbb68e83539730f32f86, pinned in lake-manifest.json)
-clean=rm -rf .lake/build (package outputs only; dependency oleans kept)
 build_command=env -u LEAN_PATH -u LEAN_SRC_PATH lake build
-build_result=exit 0, no errors or warnings, 76 s
+build_result=exit 0
 claims_command=env -u LEAN_PATH -u LEAN_SRC_PATH lake env lean Verification/Claims.lean
-claims_result=exit 0; 12 claims, each depending only on [propext, Classical.choice, Quot.sound]
-trust_scan=no matches (TRUST_SCAN.txt)
-sources=SOURCE_SHA256SUMS (toolchain, manifest, lakefile, 7 library files, Claims.lean)
-library_lines=1538 (Max4.lean and Max4/*.lean)
+claims_result=exit 0
+dependency_command=env -u LEAN_PATH -u LEAN_SRC_PATH lake env lean Verification/Dependencies.lean
+PASS: 314 library declarations in the claim dependency closure; no unused handwritten definitions or theorems.
+source_check_command=python3 tools/check_sources.py
+PASS: 13 library modules reachable; all local links resolve; all linked Lean sources are local; no trust escapes.
+axioms_result=15 claims; only propext, Classical.choice, Quot.sound
+source_hashes=Verification/SOURCE_SHA256SUMS
+library_lines=2790

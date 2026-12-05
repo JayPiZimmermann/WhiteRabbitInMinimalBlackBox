@@ -23,8 +23,11 @@ open Max4
 -- A prescribed affine germ at an unseen input inside widths `(6,3)`.
 #check @exists_hidden_patch
 
--- Computing `max4` everywhere needs five first-layer neurons.
-#check @five_le_of_eval_eq_max4
+-- Exact global widths and the one-hidden-layer obstruction.
+#check @max4_widths_iff
+#check @six_le_of_eval_eq_max4
+#check @three_le_of_eval_eq_max4
+#check @no_one_hidden_max4
 #check @eval_ne_max4
 
 -- Gaussian mean squared error.
@@ -39,7 +42,10 @@ open Max4
 #print axioms fits_every_finite_sample
 #print axioms fitsEveryFiniteSample_iff
 #print axioms exists_hidden_patch
-#print axioms five_le_of_eval_eq_max4
+#print axioms max4_widths_iff
+#print axioms six_le_of_eval_eq_max4
+#print axioms three_le_of_eval_eq_max4
+#print axioms no_one_hidden_max4
 #print axioms eval_ne_max4
 #print axioms mse_eq_zero_iff
 #print axioms mse_threshold_pos

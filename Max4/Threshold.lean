@@ -1,4 +1,4 @@
-import Max4.Basic
+import Max4.Internal.Basic
 
 /-!
 # The `(4,2)` threshold network
@@ -23,13 +23,6 @@ noncomputable def threshold (L : ℝ) : Network 4 4 2 where
   w₃ := ![1, 1]
   b₃ := L
 
-@[simp] private theorem vecCons_two₂ {α : Type*} (a : α) (u : Fin 2 → α) :
-    Matrix.vecCons a u 2 = u 1 := rfl
-@[simp] private theorem vecCons_two₃ {α : Type*} (a : α) (u : Fin 3 → α) :
-    Matrix.vecCons a u 2 = u 1 := rfl
-@[simp] private theorem vecCons_three {α : Type*} (a : α) (u : Fin 3 → α) :
-    Matrix.vecCons a u 3 = u 2 := rfl
-
 /-- One pair: `σ(a - b) + σ(b - L) = max(a - L, b - L, a - b, 0)`. -/
 theorem pair_eq (a b L : ℝ) :
     relu (a - b) + relu (b - L) = max (max (a - L) (b - L)) (max (a - b) 0) := by
@@ -41,8 +34,11 @@ theorem threshold_eval (L : ℝ) (x : Point 4) :
     (threshold L).eval x =
       relu ((relu (x 0 - x 1) + relu (x 1 - L)) - (relu (x 2 - x 3) + relu (x 3 - L))) +
         relu (relu (x 2 - x 3) + relu (x 3 - L)) + L := by
-  simp [threshold, Network.eval, Fin.sum_univ_four, Fin.sum_univ_two, Matrix.vecHead,
-    Matrix.vecTail]
+  simp only [threshold, Network.eval, Fin.sum_univ_succ, Fin.sum_univ_zero,
+    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_succ,
+    Matrix.cons_val_two, Matrix.tail_cons, one_mul, zero_mul, neg_mul, add_zero, zero_add,
+    Fin.succ_zero_eq_one, Fin.succ_one_eq_two]
+  simp only [show (Fin.succ 2 : Fin 4) = 3 from rfl]
   ring_nf
 
 /-- **The threshold network is a maximum of seven affine functions.** -/

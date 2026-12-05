@@ -34,11 +34,6 @@ namespace Max4
 
 open BigOperators
 
-/-- Every finite `max4`-labelled sample can be fitted exactly at widths `(h₁, h₂)`;
-the network may depend on the sample. -/
-def FitsEveryFiniteSample (h₁ h₂ : ℕ) : Prop :=
-  ∀ S : Finset (Point 4), ∃ net : Network 4 h₁ h₂, ∀ x ∈ S, net.eval x = max4 x
-
 namespace FiniteWidth
 
 /-! ## The first hidden layer needs four neurons -/
@@ -295,7 +290,7 @@ theorem shallow_obsPoint {h : ℕ} (W : Fin h → Fin 4 → ℝ) (b a : Fin h �
   congr 1
   refine Finset.sum_congr rfl fun j _ => ?_
   congr 2
-  simp
+  simp [show (3 : Fin 4) = (2 : Fin 3).succ from rfl, Matrix.cons_val_succ]
   ring
 
 /-- If each of `h` agents spoils at most one of `h + 1` options, some option is unspoiled. -/
