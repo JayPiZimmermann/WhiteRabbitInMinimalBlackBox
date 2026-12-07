@@ -35,6 +35,18 @@ DOLLAR_INLINE = re.compile(r"(?<![\\$])\$(?=\S)([^$\n]+?)(?<=\S)(?<!\\)\$(?![$\d
 TEX_DISPLAY = re.compile(r"(?<!\\)\\\[(.+?)(?<!\\)\\\]", re.S)
 TEX_INLINE = re.compile(r"(?<!\\)\\\((.+?)(?<!\\)\\\)", re.S)
 PLACEHOLDER = "MATHPH{}X"
+ROOT = Path(__file__).resolve().parents[1]
+# An image linked from this repository's public copy (so that the link also works on the site).
+PUBLIC_RAW = re.compile(r"https://raw\.githubusercontent\.com/[^/]+/" + re.escape(ROOT.name)
+                        + r"/[^/]+/(.+)")
+
+
+def slug(value, sep):
+    """Heading anchor as LessWrong makes it ("The mirror test" -> The_mirror_test), with
+    math placeholders and other non-word characters dropped so the id stays plain."""
+    value = re.sub(PLACEHOLDER.format(r"\d+"), "", value)
+    value = re.sub(r"[^\w\s-]", "", value).strip()
+    return re.sub(r"\s+", "_", value)
 
 
 def protect_math(text, tex_delimiters):
@@ -102,11 +114,19 @@ def collapsibles(text):
 
 
 def fix_image_paths(body, src_dir, out_dir):
+    """Point relative image paths at the output folder. An image linked from this repository's
+    public copy is shown from the local checkout when the file exists there, so the preview
+    shows the figures as they are now, pushed or not."""
     def repl(m):
         src = html.unescape(m.group(2))
-        if re.match(r"^([a-z][a-z0-9+.-]*:|/|#)", src, re.I):
+        public = PUBLIC_RAW.fullmatch(src)
+        if public and (ROOT / public.group(1)).is_file():
+            local = ROOT / public.group(1)
+        elif re.match(r"^([a-z][a-z0-9+.-]*:|/|#)", src, re.I):
             return m.group(0)
-        new = os.path.relpath((src_dir / src).resolve(), out_dir.resolve())
+        else:
+            local = src_dir / src
+        new = os.path.relpath(local.resolve(), out_dir.resolve())
         return f'{m.group(1)}{html.escape(Path(new).as_posix())}"'
     return re.sub(r'(<img\b[^>]*?\bsrc=")([^"]*)"', repl, body)
 
@@ -262,8 +282,10 @@ def main():
     words = word_count(protected)
 
     md = markdown.Markdown(
-        extensions=["footnotes", "tables", "fenced_code", "md_in_html", "sane_lists"],
-        extension_configs={"footnotes": {"BACKLINK_TEXT": "↩"}},
+        extensions=["footnotes", "tables", "fenced_code", "md_in_html", "sane_lists", "toc"],
+        # heading anchors as LessWrong makes them: "The mirror test" -> #The_mirror_test
+        extension_configs={"footnotes": {"BACKLINK_TEXT": "↩"},
+                           "toc": {"slugify": slug}},
     )
     body = restore_math(md.convert(collapsibles(protected)), maths)
 

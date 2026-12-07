@@ -18,7 +18,7 @@ Two hidden ReLU layers compute the maximum of four numbers exactly at widths `(6
 
 Each statement has one proof chain. The sharp global proof's necessary lemmas live under `Max4/Internal/Global/`; the old independent five-neuron lower bound has been removed. The internal bias-free evaluator and positive-arity maximum have explicit bridges to the public model. MAX3 constructions, alternative interpolation proofs, and unrelated fiber research are excluded.
 
-[The proof guide](docs/PROOFS.md) maps the text to declarations. [PROVENANCE.md](PROVENANCE.md) records the source migration.
+[PROVENANCE.md](PROVENANCE.md) records the source migration.
 
 ## Verification
 
@@ -35,8 +35,8 @@ The claim audit prints the theorem types and their axioms. The dependency audit 
 
 ## Other files
 
-- `docs/` contains the article and supporting explanations for its current claims.
-- `figures/` contains the figures and their sources.
+- `docs/` contains the article.
+- `figures/` contains the article's figures and the scripts that draw them.
 - `tools/lw_preview.py` renders the draft with math and footnote hover cards: `python3 tools/lw_preview.py docs/ARTICLE.md`.
 
-Older research catalogs and alternative proof routes remain in git history. GitHub Actions remains disabled; no public release or LessWrong publication has been made.
+Older research catalogs and alternative proof routes remain in git history. GitHub Actions remains disabled. The repository is public, and the article links to its Lean sources and figures on the `main` branch; the article has not yet been published on LessWrong.

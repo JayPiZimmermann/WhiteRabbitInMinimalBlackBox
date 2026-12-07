@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check local documentation links, Lean import closure, and trust escapes."""
+"""Check documentation links into the repository, Lean import closure, and trust escapes."""
 from pathlib import Path
 import re
 import os
@@ -41,10 +41,24 @@ for path in sorted(lean):
     if re.search(r'\b(sorry|admit|axiom|unsafe|native_decide|implemented_by)\b', source):
         errors.append(f'{path}: trust escape (or mention requiring review)')
 
-# Relative Markdown links, including all Lean links in article footnotes.
+# The article links to this repository's public copy, so that its links also work where it is
+# published. Such a link counts as local: its target must exist in this checkout.
+PUBLIC = re.compile(
+    r'https://(?:github\.com/JayPiZimmermann/WhiteRabbitInMinimalBlackBox/blob/main'
+    r'|raw\.githubusercontent\.com/JayPiZimmermann/WhiteRabbitInMinimalBlackBox/main)/(.+)')
+
+# Markdown links, including all Lean links in article footnotes.
 for path in [ROOT / 'README.md', ROOT / 'PROVENANCE.md', *sorted((ROOT / 'docs').glob('*.md')),
              ROOT / 'figures/README.md']:
     for link in re.findall(r'\]\(([^\s)]+)(?:\s+[^)]*)?\)', path.read_text()):
+        public = PUBLIC.fullmatch(link.split('#')[0])
+        if public:
+            target = ROOT / public.group(1)
+            if not target.exists():
+                errors.append(f'{path.relative_to(ROOT)}: broken link {link}')
+            elif ROOT not in target.resolve().parents:
+                errors.append(f'{path.relative_to(ROOT)}: link outside repository {link}')
+            continue
         if re.match(r'[a-zA-Z][a-zA-Z0-9+.-]*:', link):
             if '.lean' in link:
                 errors.append(f'{path.relative_to(ROOT)}: external Lean link {link}')
@@ -58,5 +72,5 @@ for path in [ROOT / 'README.md', ROOT / 'PROVENANCE.md', *sorted((ROOT / 'docs')
 if errors:
     print('\n'.join(errors), file=sys.stderr)
     sys.exit(1)
-print(f'PASS: {len(reachable)} library modules reachable; all local links resolve; '
-      'all linked Lean sources are local; no trust escapes.')
+print(f'PASS: {len(reachable)} library modules reachable; all links into the repository resolve; '
+      'all linked Lean sources are in the repository; no trust escapes.')
