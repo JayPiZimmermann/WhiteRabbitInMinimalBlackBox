@@ -2,7 +2,7 @@
 
 ![The maximum and the threshold network seen from above: they share the blue faces, and the network has two extra orange walls.](false_bottom.png)
 
-The figure in *The false bottom* of [the article](../docs/ARTICLE.md): the maximum and the threshold network \(F_L\) over the \((x_2,x_4)\)-plane, with \(x_1=x_3=1\) and \(L=-1\), seen from above. Each face is labelled with its height. [SVG](false_bottom.svg) · [PDF](false_bottom.pdf).
+The figure in *The false bottom* of the post: the maximum and the threshold network \(F_L\) over the \((x_2,x_4)\)-plane, with \(x_1=x_3=1\) and \(L=-1\), seen from above. Each face is labelled with its height. [SVG](false_bottom.svg) · [PDF](false_bottom.pdf).
 
 [src/false_bottom.py](src/false_bottom.py) draws it from the closed forms and checks every face against them before drawing.
 

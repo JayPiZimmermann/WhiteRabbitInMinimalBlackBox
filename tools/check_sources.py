@@ -48,8 +48,8 @@ PUBLIC = re.compile(
     r'|raw\.githubusercontent\.com/JayPiZimmermann/WhiteRabbitInMinimalBlackBox/main)/(.+)')
 
 # Markdown links, including all Lean links in article footnotes.
-for path in [ROOT / 'README.md', ROOT / 'PROVENANCE.md', *sorted((ROOT / 'docs').glob('*.md')),
-             ROOT / 'figures/README.md']:
+for path in [ROOT / 'README.md', ROOT / 'PROOFS.md', ROOT / 'LEAN.md', ROOT / 'PROVENANCE.md',
+             *sorted((ROOT / 'docs').glob('*.md')), ROOT / 'figures/README.md']:
     for link in re.findall(r'\]\(([^\s)]+)(?:\s+[^)]*)?\)', path.read_text()):
         public = PUBLIC.fullmatch(link.split('#')[0])
         if public:

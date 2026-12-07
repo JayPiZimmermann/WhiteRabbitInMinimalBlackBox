@@ -5,3 +5,6 @@ build/
 *.log
 *.tmp
 .DS_Store
+__pycache__/
+# The article draft is kept locally, outside the repository.
+docs/ARTICLE.md

@@ -1,6 +1,6 @@
 # Provenance
 
-The `Max4` library is a compact companion to [the article](docs/ARTICLE.md). Its mathematical model is defined once in [Max4/Basic.lean](Max4/Basic.lean). Every article proof and its non-Mathlib dependencies are present in this repository.
+The `Max4` library is a compact companion to the post *Constructing a backdoor in a minimal network*. Its mathematical model is defined once in [Max4/Basic.lean](Max4/Basic.lean). Every article proof and its non-Mathlib dependencies are present in this repository.
 
 The initial source extraction (about 29,700 lines in 165 files) is preserved in git history at `7b50f3e`. The compact package introduced by `5ccca1d` replaced it with direct proofs of the threshold construction, finite-width frontier, hidden patch, and Gaussian results. Its global theorem proved only a weaker five-neuron lower bound, leaving the sharp-width footnote external.
 
