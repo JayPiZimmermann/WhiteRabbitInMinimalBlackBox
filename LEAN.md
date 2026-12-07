@@ -7,7 +7,7 @@ The results about the maximum of four numbers are proved in Lean 4, which checks
 As in the post, $\sigma(t)=\max(t,0)$ is the ReLU and $\mathrm{Max}_4(x)=\max(x_1,x_2,x_3,x_4)$. An $(h_1,h_2)$ network is
 
 $$
-F(x)=w_3\cdot\sigma\bigl(W_2\,\sigma(W_1x+b_1)+b_2\bigr)+b_3,
+F(x)=w_3\cdot\sigma\bigl(W_2\thinspace\sigma(W_1x+b_1)+b_2\bigr)+b_3,
 $$
 
 with arbitrary real weights and biases, $h_1$ neurons in the first hidden layer, $h_2$ in the second, and no skip connections. Lean numbers coordinates from $0$, so the post's $x_1,x_2,x_3,x_4$ are `x 0`, `x 1`, `x 2`, `x 3` in Lean.
@@ -18,7 +18,7 @@ with arbitrary real weights and biases, $h_1$ neurons in the first hidden layer,
 
 The network $F_L(x)=\sigma(A-B)+\sigma(B)+L$, with $A=\sigma(x_1-x_2)+\sigma(x_2-L)$ and $B=\sigma(x_3-x_4)+\sigma(x_4-L)$, is `threshold L`.
 
-- `threshold_eval_eq_max`: $F_L(x)=\max\lbrace x_1,x_2,x_3,x_4,\,L,\,x_1-x_2+L,\,x_3-x_4+L\rbrace$.
+- `threshold_eval_eq_max`: $F_L(x)=\max\lbrace x_1,x_2,x_3,x_4,\thinspace L,\thinspace x_1-x_2+L,\thinspace x_3-x_4+L\rbrace$.
 - `threshold_eq_max4`: $F_L(x)=\mathrm{Max}_4(x)$ whenever $x_2\ge L$ and $x_4\ge L$.
 - `threshold_diagonal`: $F_L(t,t,t,t)=\max(t,L)$.
 - `fits_every_finite_sample`: for every finite set $S$ there is an $L$ such that $F_L$ equals $\mathrm{Max}_4$ at every point of $S$, while $F_L$ differs from $\mathrm{Max}_4$ at $(L-1,L-1,L-1,L-1)$.

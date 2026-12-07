@@ -19,10 +19,12 @@ The constructions themselves (the $(4,2)$ network $F_L$, the backdoor and the id
 Lean, for four inputs: [`no_one_hidden_max4`](Max4/Global.lean).
 
 Let $n\ge3$. Because $\sigma(t)-\sigma(-t)=t$, for every network $G$ with one hidden layer and every point $p$, the *mirror difference* $G(p+u)-G(p-u)$ is linear in $u$ near $u=0$: neurons strictly on or off at $p$ are affine nearby, and neurons exactly at their kink obey the identity. Call this the *mirror test*. Now let $T$ be the set of coordinates in which $p$ takes its largest value. For small $u$ only these coordinates compete, so the mirror difference of the maximum is
+
 $$
 \max_{i\in T}u_i-\max_{i\in T}(-u_i)=\max_{i\in T}u_i+\min_{i\in T}u_i .
 $$
-If $T$ has at least two elements, this is $\varepsilon$ along each axis $u=\varepsilon e_i$, $i\in T$, so linearity predicts $|T|\,\varepsilon$ along the sum of these axes, but the true value there is $2\varepsilon$. So $\mathrm{Max}_n$ fails the test wherever three or more coordinates share the largest value, for instance at $p=0$. Near any such point it agrees with no one-hidden-layer network, of any width, and in particular no one-hidden-layer network equals it everywhere.
+
+If $T$ has at least two elements, this is $\varepsilon$ along each axis $u=\varepsilon e_i$, $i\in T$, so linearity predicts $|T|\thinspace\varepsilon$ along the sum of these axes, but the true value there is $2\varepsilon$. So $\mathrm{Max}_n$ fails the test wherever three or more coordinates share the largest value, for instance at $p=0$. Near any such point it agrees with no one-hidden-layer network, of any width, and in particular no one-hidden-layer network equals it everywhere.
 
 $\mathrm{Max}_2$ passes the test: with $|T|\le2$, $\max_Tu+\min_Tu$ is $u_1+u_2$ or $2u_i$, which is linear. Indeed $\max(x_1,x_2)=\sigma(x_1-x_2)+\sigma(x_2)-\sigma(-x_2)$ needs only one hidden layer.
 
@@ -55,23 +57,29 @@ In the second layer one neuron is not enough: the output minus the output bias w
 
 For output weights of different signs we need some notions. Call a first-layer neuron *up-facing*, *level* or *down-facing* according to whether its input weights sum to a positive number, zero or a negative number. Moving an input $x$ along the *diagonal*, to $x+t\mathbf 1$, adds $t$ times this sum to the neuron's input. So far up the diagonal, for large $t$, the up-facing neurons are on and the down-facing ones off; far down, for very negative $t$, it is the other way round; and the level neurons do not notice. The maximum moves along: $\max(x+t\mathbf 1)=\max(x)+t$.
 
-If the signs differ, write the network as $F=a\,\sigma(g_1)-b\,\sigma(g_2)+c$ with $a,b>0$, where $g_1,g_2$ are the inputs of the two second-layer neurons, and compare the two ends of the diagonal. Fix $x$. Far up the diagonal, at $x+t\mathbf 1$ with $t$ large (how large depends on $x$), the down-facing first-layer neurons are off and the up-facing ones are on, hence affine, so $g_k(x+t\mathbf 1)=\alpha_kt+G_k^+(x)$. Here the slope $\alpha_k$ is the same for every $x$, and $G_k^+$ is a one-hidden-layer network in which only the level neurons keep their ReLU. The first neuron *grows*, $\alpha_1>0$, because the output $F(x+t\mathbf 1)=\max(x)+t$ grows with $t$ and only the first neuron has a positive output weight. The second neuron is *flat*, $\alpha_2=0$. Suppose not. Then for large $t$ the second neuron is on if $\alpha_2>0$ and off if $\alpha_2<0$, whatever $x$ is, so its ReLU no longer bends. If it is on, for example, then for all large $t$
+If the signs differ, write the network as $F=a\thinspace\sigma(g_1)-b\thinspace\sigma(g_2)+c$ with $a,b>0$, where $g_1,g_2$ are the inputs of the two second-layer neurons, and compare the two ends of the diagonal. Fix $x$. Far up the diagonal, at $x+t\mathbf 1$ with $t$ large (how large depends on $x$), the down-facing first-layer neurons are off and the up-facing ones are on, hence affine, so $g_k(x+t\mathbf 1)=\alpha_kt+G_k^+(x)$. Here the slope $\alpha_k$ is the same for every $x$, and $G_k^+$ is a one-hidden-layer network in which only the level neurons keep their ReLU. The first neuron *grows*, $\alpha_1>0$, because the output $F(x+t\mathbf 1)=\max(x)+t$ grows with $t$ and only the first neuron has a positive output weight. The second neuron is *flat*, $\alpha_2=0$. Suppose not. Then for large $t$ the second neuron is on if $\alpha_2>0$ and off if $\alpha_2<0$, whatever $x$ is, so its ReLU no longer bends. If it is on, for example, then for all large $t$
+
 $$
 \max(x)+t=F(x+t\mathbf 1)=a\bigl(\alpha_1t+G_1^+(x)\bigr)-b\bigl(\alpha_2t+G_2^+(x)\bigr)+c.
 $$
-Both sides are affine in $t$, so their constant terms agree: $\max(x)=a\,G_1^+(x)-b\,G_2^+(x)+c$. This equation no longer contains $t$, so it holds at every $x$, however large $t$ had to be for that $x$. If the neuron is off, the same comparison gives $\max(x)=a\,G_1^+(x)+c$ at every $x$. Either way the maximum would be a one-hidden-layer network on all of $\mathbb R^4$, which the [mirror test](#1-the-mirror-test) rules out.
+
+Both sides are affine in $t$, so their constant terms agree: $\max(x)=a\thinspace G_1^+(x)-b\thinspace G_2^+(x)+c$. This equation no longer contains $t$, so it holds at every $x$, however large $t$ had to be for that $x$. If the neuron is off, the same comparison gives $\max(x)=a\thinspace G_1^+(x)+c$ at every $x$. Either way the maximum would be a one-hidden-layer network on all of $\mathbb R^4$, which the [mirror test](#1-the-mirror-test) rules out.
 
 With $\alpha_2=0$, the same comparison gives the first of the two formulas below. Far down the diagonal, at $x-t\mathbf 1$ with $t$ large, the up-facing neurons are off and the down-facing ones are on, so $g_k(x-t\mathbf 1)=\beta_kt+G_k^-(x)$, where $G_k^-$ is built like $G_k^+$, but from the down-facing instead of the up-facing neurons. There the same two steps, with the roles of the two neurons exchanged, give the second:
+
 $$
-\max=a\,G_1^+-b\,\sigma(G_2^+)+c\qquad\text{and}\qquad\max=a\,\sigma(G_1^-)-b\,G_2^-+c.
+\max=a\thinspace G_1^+-b\thinspace\sigma(G_2^+)+c\qquad\text{and}\qquad\max=a\thinspace\sigma(G_1^-)-b\thinspace G_2^-+c.
 $$
+
 This is not yet a contradiction: far up, the slopes come from the up-facing neurons, and far down from the down-facing ones, so the second neuron can be flat at one end and grow at the other. Take a point $p$ where three coordinates share the largest value. If $G_2^+(p)\ne0$, the ReLU in $\sigma(G_2^+)$ does not bend near $p$, so $\sigma(G_2^+)$ equals $G_2^+$ or $0$ there, and the first formula makes the maximum a one-hidden-layer network near $p$, which the [mirror test](#1-the-mirror-test) rules out. So $G_2^+(p)=0$, and likewise $G_1^-(p)=0$.
 
 Now compare the two formulas. $G_k^+$ and $G_k^-$ have the same ReLU terms, those of the level neurons, so they differ by an affine function $A_k=G_k^+-G_k^-$. Subtract the second formula from the first and replace $\sigma(G_1^-)$ and $\sigma(G_2^+)$ using $\sigma(u)=u+\sigma(-u)$; what remains is
+
 $$
-a\,\sigma(-G_1^-)+b\,\sigma(-G_2^+)=a\,A_1-b\,A_2 .
+a\thinspace\sigma(-G_1^-)+b\thinspace\sigma(-G_2^+)=a\thinspace A_1-b\thinspace A_2 .
 $$
-The left side is never negative, and an affine function on $\mathbb R^4$ that is bounded below is constant. At $p$ the left side is zero, so it is zero everywhere. Hence $G_2^+\ge0$ everywhere, so $\sigma(G_2^+)=G_2^+$, and the first formula makes the maximum the one-hidden-layer network $a\,G_1^+-b\,G_2^++c$ on all of $\mathbb R^4$, which the [mirror test](#1-the-mirror-test) rules out. The argument uses only a point where three coordinates tie, so it gives $h_2\ge3$ for $\mathrm{Max}_n$ with any $n\ge3$.
+
+The left side is never negative, and an affine function on $\mathbb R^4$ that is bounded below is constant. At $p$ the left side is zero, so it is zero everywhere. Hence $G_2^+\ge0$ everywhere, so $\sigma(G_2^+)=G_2^+$, and the first formula makes the maximum the one-hidden-layer network $a\thinspace G_1^+-b\thinspace G_2^++c$ on all of $\mathbb R^4$, which the [mirror test](#1-the-mirror-test) rules out. The argument uses only a point where three coordinates tie, so it gives $h_2\ge3$ for $\mathrm{Max}_n$ with any $n\ge3$.
 
 ## 3. Fitting every finite sample: (n,2) is needed
 
@@ -82,7 +90,7 @@ Lean, for four inputs: [`fitsEveryFiniteSample_iff`](Max4/FiniteWidth.lean), fro
 ### First layer: h₁ ≥ n, whatever h₂ is
 
 We construct a finite sample that forces every network fitting it to take each $e_i$ as its gradient with respect to the input somewhere. This proves that the first layer needs at least $n$ neurons, as the network's gradient, wherever it exists, lies in the span of the input weight vectors of the first-layer neurons.
-For each $i\in\lbrace 1,\dots,n\rbrace $, take many sample points on the curve $e_i+\tfrac12(t,t^2,\dots,t^n)$ with $|t|<1$, along which $x_i$ is the largest coordinate. Any $n+1$ of them are affinely independent, since an affine relation among them would give a polynomial of degree at most $n$ with $n+1$ roots. A network of given widths has a bounded number of *activation patterns*, the possible sets of neurons that are on, so with enough points, $n+1$ of them share one. On the region of that pattern the network is affine, and it equals $x_i$ at $n+1$ affinely independent points, so it equals $x_i$ there. The region is convex (it is cut out by linear inequalities, those of the first-layer neurons and, the first layer being affine there, those of the second-layer neurons), so it contains the simplex spanned by these points, and inside this simplex the network has gradient $e_i$.
+For each $i\in\lbrace1,\dots,n\rbrace$, take many sample points on the curve $e_i+\tfrac12(t,t^2,\dots,t^n)$ with $|t|<1$, along which $x_i$ is the largest coordinate. Any $n+1$ of them are affinely independent, since an affine relation among them would give a polynomial of degree at most $n$ with $n+1$ roots. A network of given widths has a bounded number of *activation patterns*, the possible sets of neurons that are on, so with enough points, $n+1$ of them share one. On the region of that pattern the network is affine, and it equals $x_i$ at $n+1$ affinely independent points, so it equals $x_i$ there. The region is convex (it is cut out by linear inequalities, those of the first-layer neurons and, the first layer being affine there, those of the second-layer neurons), so it contains the simplex spanned by these points, and inside this simplex the network has gradient $e_i$.
 
 ### Second layer: h₂ ≥ 2, whatever h₁ is
 
@@ -94,29 +102,37 @@ We show that for every width $h$ some finite sample defeats every one-hidden-lay
 
 The idea is the [mirror test](#1-the-mirror-test) at the origin, where all coordinates tie. It says that the mirror difference $G(u)-G(-u)$ is linear in $u$ near $0$, that is, for $u$ closer to $0$ than every kink of $G$ that misses $0$. A finite sample cannot use "near $0$", since the kinks of $G$ may come arbitrarily close to it. Instead we look at the mirror difference in a few directions $d$, at the points $\pm td$, and at two scales $t$, chosen so that no neuron changes its behaviour between the two scales.
 
-Fix a one-hidden-layer network $G(x)=\sum_{j=1}^ha_j\,\sigma(w_j\cdot x+b_j)+c$ of width $h$. The sample we build depends only on $h$, not on $G$, so the argument has to work for every such $G$. Write $m_f(u)=f(u)-f(-u)$ for the mirror difference of a function $f$, fix also a direction $d$, and look at $m_G(td)$ for scales $t>0$. Take one neuron of $G$, write it as $\sigma(w\cdot x+b)$, and let $s=w\cdot d$. Its contribution to $m_G(td)$ is its output weight times $\sigma(st+b)-\sigma(-st+b)$; in the rest of this paragraph we leave the output weight out. As long as the segment from $-td$ to $td$ does not reach the neuron's kink, that is for $t<|b|/|s|$, the neuron is affine on the segment and contributes $2st$ to $m_G(td)$ if $b>0$ and $0$ if $b<0$. Once the segment crosses the kink, for $t>|b|/|s|$, the neuron is on at one end and off at the other and contributes $st+b\operatorname{sign}(s)$. So its contribution $\sigma(st+b)-\sigma(-st+b)$ to the mirror difference $m_G(td)$ is piecewise linear in $t$ with a single kink at $t=|b|/|s|$, which we call the neuron's *critical scale* for $d$ (if $s=0$ the neuron contributes nothing, and we set its critical scale to $\infty$). The rate of change of this contribution in $t$ is $\lambda s$, where $\lambda$ counts at how many of the two points $\pm td$ the neuron is on: each end where it is on contributes $s$ per unit of $t$, each end where it is off contributes nothing. Below the critical scale the neuron is on at both ends or at neither, depending on the sign of $b$, so $\lambda=2$ or $\lambda=0$; above it the neuron is on at exactly one end, so $\lambda=1$. In particular $\lambda$ stays the same as long as $t$ does not pass the critical scale.
+Fix a one-hidden-layer network $G(x)=\sum_{j=1}^ha_j\thinspace\sigma(w_j\cdot x+b_j)+c$ of width $h$. The sample we build depends only on $h$, not on $G$, so the argument has to work for every such $G$. Write $m_f(u)=f(u)-f(-u)$ for the mirror difference of a function $f$, fix also a direction $d$, and look at $m_G(td)$ for scales $t>0$. Take one neuron of $G$, write it as $\sigma(w\cdot x+b)$, and let $s=w\cdot d$. Its contribution to $m_G(td)$ is its output weight times $\sigma(st+b)-\sigma(-st+b)$; in the rest of this paragraph we leave the output weight out. As long as the segment from $-td$ to $td$ does not reach the neuron's kink, that is for $t<|b|/|s|$, the neuron is affine on the segment and contributes $2st$ to $m_G(td)$ if $b>0$ and $0$ if $b<0$. Once the segment crosses the kink, for $t>|b|/|s|$, the neuron is on at one end and off at the other and contributes $st+b\operatorname{sign}(s)$. So its contribution $\sigma(st+b)-\sigma(-st+b)$ to the mirror difference $m_G(td)$ is piecewise linear in $t$ with a single kink at $t=|b|/|s|$, which we call the neuron's *critical scale* for $d$ (if $s=0$ the neuron contributes nothing, and we set its critical scale to $\infty$). The rate of change of this contribution in $t$ is $\lambda s$, where $\lambda$ counts at how many of the two points $\pm td$ the neuron is on: each end where it is on contributes $s$ per unit of $t$, each end where it is off contributes nothing. Below the critical scale the neuron is on at both ends or at neither, depending on the sign of $b$, so $\lambda=2$ or $\lambda=0$; above it the neuron is on at exactly one end, so $\lambda=1$. In particular $\lambda$ stays the same as long as $t$ does not pass the critical scale.
 
-For $\mathrm{Max}_n$ we use the directions $d_l=(2h+2,\,l,\,0,\dots,0)\in\mathbb R^n$ for integers $|l|\le2h+1$. At $td_l$ the first coordinate is the largest, and at $-td_l$ the largest coordinate is $t\max(-l,0)$, so
+For $\mathrm{Max}_n$ we use the directions $d_l=(2h+2,\thinspace l,\thinspace0,\dots,0)\in\mathbb R^n$ for integers $|l|\le2h+1$. At $td_l$ the first coordinate is the largest, and at $-td_l$ the largest coordinate is $t\max(-l,0)$, so
+
 $$
 m_{\mathrm{Max}_n}(td_l)=t\bigl(2h+2-\max(-l,0)\bigr).
 $$
+
 Its rate of change in $t$ is $2h+2-\max(-l,0)$, which bends at $l=0$ as a function of $l$. This is where $n\ge3$ enters: for two numbers there is no zero coordinate, the rate is affine in $l$, and the argument fails, as it must.
 
 Now take three directions $d_l$ with $l_1<0\le l_2<l_3$ and two scales $\varepsilon<\varepsilon'$, and suppose that for every neuron of $G$ the three critical scales all lie at or below $\varepsilon$, or all at or above $\varepsilon'$. For a function $f$ on $\mathbb R^n$, write
+
 $$
 \Delta_f(l)=m_f(\varepsilon'd_l)-m_f(\varepsilon d_l)
 $$
+
 for the change of its mirror difference in direction $d_l$ from scale $\varepsilon$ to scale $\varepsilon'$. By assumption, in all three directions each neuron $j$ of $G$ has the same $\lambda_j$ between the two scales, so it contributes $a_j(\varepsilon'-\varepsilon)\lambda_js$ to $\Delta_G(l)$, with $s=w_j\cdot d_l$. The output bias cancels, so
+
 $$
-\Delta_G(l)=(\varepsilon'-\varepsilon)\sum_{j=1}^ha_j\lambda_j\bigl((2h+2)w_{j1}+l\,w_{j2}\bigr),
+\Delta_G(l)=(\varepsilon'-\varepsilon)\sum_{j=1}^ha_j\lambda_j\bigl((2h+2)w_{j1}+l\thinspace w_{j2}\bigr),
 $$
+
 while for the maximum
+
 $$
 \Delta_{\mathrm{Max}_n}(l)=(\varepsilon'-\varepsilon)\bigl(2h+2-\max(-l,0)\bigr).
 $$
-The first is affine in $l$. The second is the same at $l_2$ and $l_3$ but smaller at $l_1$, while an affine function of $l$ that agrees at $l_2$ and $l_3$ is constant. So $\Delta_G\ne\Delta_{\mathrm{Max}_n}$ at one of $l_1,l_2,l_3$. Hence $G$ differs from $\mathrm{Max}_n$ at one of the twelve points that enter these $\Delta$s, $\pm\varepsilon d_l$ and $\pm\varepsilon'd_l$ with $l\in\lbrace l_1,l_2,l_3\rbrace $.
 
-It remains to choose the sample so that every $G$ of width $h$ meets this condition for some triple of directions and some pair of scales. Take the $h+1$ disjoint triples $\lbrace -(i+1),2i,2i+1\rbrace $ for $i=0,\dots,h$, the $h+1$ pairs $(r^{2k},r^{2k+1})$ for $k=0,\dots,h$ with $r=8(h+1)$, and as the sample all $12(h+1)^2$ points $\pm r^{2k}d_l$ and $\pm r^{2k+1}d_l$. Each neuron rules out at most one triple, and on the other triples at most one pair, so with only $h$ neurons some triple and some pair remain on which the argument above applies:
+The first is affine in $l$. The second is the same at $l_2$ and $l_3$ but smaller at $l_1$, while an affine function of $l$ that agrees at $l_2$ and $l_3$ is constant. So $\Delta_G\ne\Delta_{\mathrm{Max}_n}$ at one of $l_1,l_2,l_3$. Hence $G$ differs from $\mathrm{Max}_n$ at one of the twelve points that enter these $`\Delta`$s, $\pm\varepsilon d_l$ and $\pm\varepsilon'd_l$ with $l\in\lbrace l_1,l_2,l_3\rbrace$.
+
+It remains to choose the sample so that every $G$ of width $h$ meets this condition for some triple of directions and some pair of scales. Take the $h+1$ disjoint triples $\lbrace-(i+1),2i,2i+1\rbrace$ for $i=0,\dots,h$, the $h+1$ pairs $(r^{2k},r^{2k+1})$ for $k=0,\dots,h$ with $r=8(h+1)$, and as the sample all $12(h+1)^2$ points $\pm r^{2k}d_l$ and $\pm r^{2k+1}d_l$. Each neuron rules out at most one triple, and on the other triples at most one pair, so with only $h$ neurons some triple and some pair remain on which the argument above applies:
 
 - For a neuron, $s=(2h+2)w_1+lw_2$ changes by $w_2$ when $l$ grows by one, so $|s|<|w_2|/2$ for at most one integer $l$; rule out the triple containing it. On any other triple $|s|\ge|w_2|/2$, and its members differ by at most $4h+2$, so the three values of $|s|$, and with them the three critical scales $|b|/|s|$, lie within a factor $1+2(4h+2)\le r$ of each other (or are all $\infty$).
 - Three critical scales within a factor $r$ of each other cannot include one below $r^{2k+1}$ and one above $r^{2k'}\ge r^{2k+2}$ for $k<k'$, since these two are more than a factor $r$ apart. So for at most one $k$ is some critical scale below $r^{2k+1}$ and some above $r^{2k}$, which is exactly when the condition fails at pair $k$.
