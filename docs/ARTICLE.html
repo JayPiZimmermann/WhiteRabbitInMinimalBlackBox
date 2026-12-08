@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Constructing a backdoor in a minimal network (draft preview)</title>
+<style>
+:root {
+  --text: rgba(0,0,0,.87); --muted: rgba(0,0,0,.55); --rule: rgba(0,0,0,.12);
+  --link: #3f7f51; --note-bg: #fff6d5; --note-edge: #d9a400;
+  --serif: "Warnock Pro", "Palatino Linotype", Palatino, P052, "URW Palladio L",
+           "TeX Gyre Pagella", "Book Antiqua", Georgia, serif;
+  --sans: "Gill Sans", "Gill Sans Nova", Calibri, "Segoe UI", system-ui, sans-serif;
+}
+html { background: #fff; }
+body { margin: 0; color: var(--text); font-family: var(--serif); }
+.page { max-width: 682px; margin: 0 auto; padding: 64px 24px 160px; }
+.banner { font-family: var(--sans); font-size: 13px; color: var(--muted);
+  border-bottom: 1px solid var(--rule); padding-bottom: 10px; margin-bottom: 40px;
+  display: flex; justify-content: space-between; gap: 12px; }
+.banner button { font: inherit; color: inherit; background: none;
+  border: 1px solid var(--rule); border-radius: 3px; padding: 2px 8px; cursor: pointer; }
+h1.title { font-size: 2.9rem; line-height: 1.15; font-weight: 400; margin: 0 0 .35em; }
+.meta { font-family: var(--sans); color: var(--muted); font-size: 15px; margin-bottom: 2.4em; }
+article { font-size: 1.24rem; line-height: 1.62; }
+article p, article ul, article ol { margin: 0 0 1.05em; }
+article li { margin-bottom: .35em; }
+article h1 { font-size: 2rem; font-weight: 500; margin: 1.6em 0 .5em; line-height: 1.25; }
+article h2 { font-size: 1.6rem; font-weight: 500; margin: 1.6em 0 .5em; line-height: 1.25; }
+article h3 { font-size: 1.3rem; font-weight: 600; margin: 1.4em 0 .4em; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+blockquote { margin: 1.2em 0; padding: .1em 1em; border-left: 3px solid var(--rule); color: var(--muted); }
+blockquote.note { font-family: var(--sans); font-size: 15.5px; line-height: 1.5; color: #4d3d00;
+  background: var(--note-bg); border-left-color: var(--note-edge); padding: .6em 1em; }
+blockquote.note p { margin: .3em 0; }
+body.hide-notes blockquote.note { display: none; }
+img { display: block; max-width: 100%; height: auto; margin: 1.6em auto .6em; }
+.math-display { overflow-x: auto; overflow-y: hidden; margin: .9em 0 1.1em; }
+mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+.nobr { white-space: nowrap; }
+code { font-size: .82em; background: rgba(0,0,0,.05); padding: .1em .3em; border-radius: 3px; }
+pre { font-size: .9rem; background: rgba(0,0,0,.04); padding: .8em 1em; overflow-x: auto; }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; margin: 1em 0; font-size: .95em; }
+th, td { border: 1px solid var(--rule); padding: .35em .7em; }
+.spoiler { background: #f2f2f2; border-radius: 4px; padding: .1em 1em; margin: 1.2em 0; filter: blur(5px); transition: filter .2s; cursor: pointer; }
+.spoiler:hover { filter: none; }
+details.collapsible { border: 1px solid var(--rule); border-radius: 4px; margin: 1.3em 0; padding: 0 1em; }
+details.collapsible > summary { cursor: pointer; padding: .55em 0; font-weight: 600; }
+details.collapsible[open] > summary { border-bottom: 1px solid var(--rule); margin-bottom: .8em; }
+sup { line-height: 0; }
+a.footnote-ref { font-size: .8em; padding: 0 .1em; }
+.footnote { font-size: 1rem; line-height: 1.5; margin-top: 3.5em; }
+.footnote hr { border: 0; border-top: 1px solid var(--rule); margin-bottom: 1.4em; }
+.footnote li { margin-bottom: .6em; }
+.fn-card { position: absolute; display: none; z-index: 10; box-sizing: border-box;
+  background: #fff; border: 1px solid var(--rule); border-radius: 3px;
+  box-shadow: 0 6px 24px rgba(0,0,0,.16); padding: .75em 1em;
+  font-size: 1rem; line-height: 1.5; }
+.fn-card p { margin: 0 0 .5em; } .fn-card p:last-child { margin: 0; }
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] },
+  options: { skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"] }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<div class="page">
+<div class="banner"><span>Local draft preview: approximate layout, not the site itself</span>
+<span></span></div>
+<header><h1 class="title">Constructing a backdoor in a minimal network</h1>
+<div class="meta">2,568 words &middot; 10 min read</div></header>
+<article>
+<p><em>I developed this post during my first week as an ILIAD fellow.</em></p>
+<p>A magician presents a box, gives you a proof that the box is as small as it can be, and out of the box he pulls a white rabbit. This explorative post does the same with a neural network that computes the maximum of four numbers, and the rabbit is a <em>backdoor</em>: a network outputting the maximum at every tested input but that exhibits any output and input gradient at an input you did not test.</p>
+<p>How many hidden layers does a ReLU network need to exactly represent any continuous piecewise linear function? Exact function representation by neural networks has occupied mathematicians for a while now, but for ReLU networks the depth question was settled only this autumn: while it has been assumed before that one would need logarithmically many layers in the input dimension, we know now that two hidden layers suffice. <sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup>  For over a decade it had been clear that the maximum of \(n\) numbers, <span class="nobr">\(\mathrm{Max}_n(x)=\max(x_1,\dots,x_n)\),</span> would play a prominent role in this question, as every function of \(x\in\mathbb R^d\) that a ReLU network possibly could compute can be represented as a signed sum of maxima with \(d+1\) inputs. <sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup> Now that the <em>depth</em>  question has been answered, the race is on for the natural follow-up: how <em>wide</em> must the two layers be to compute continuous linear functions, and especially <span class="nobr">\(\mathrm{Max}_n\)?</span> <sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
+<p>Computing \(\mathrm{Max}_4(x)=\max(x_1,x_2,x_3,x_4)\) needs at least two hidden layers, and it is not hard to see that six neurons in the first and three in the second layer suffice. The maximum of two numbers costs three neurons, \(\max(a,b)=\sigma(a-b)+\sigma(b)-\sigma(-b)\) where \(\sigma(t)=\max(0,t)\) denotes the ReLU, so the first layer can compute \(\max(x_1,x_2)\) and <span class="nobr">\(\max(x_3,x_4)\),</span> while the second layer computes the maximum of the two outcomes. <sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup></p>
+<p>(Throughout, the post considers MLPs with ReLU activations, arbitrary real weights and biases, an affine output, and two hidden layers unless said otherwise. We call networks with \(h_1\) neurons in the first and \(h_2\) in the second hidden layer \((h_1,h_2)\) networks. We collect Lean certificates and text versions of our constructions and proofs in a small <a href="https://github.com/JayPiZimmermann/WhiteRabbitInMinimalBlackBox">repository</a>.)</p>
+<h2 id="The_surprise">The surprise</h2>
+<blockquote>
+<p><strong>Claim.</strong> Take any finite set \(S\) of inputs in <span class="nobr">\(\mathbb R^4\),</span> any input <span class="nobr">\(z\notin S\),</span> any real value \(o\) and any gradient <span class="nobr">\(g\in\mathbb R^4\).</span> Then there is a \((6,3)\) network that computes the maximum exactly on open balls around the inputs in <span class="nobr">\(S\),</span> but that outputs \(o+g\cdot(x-z)\) near input <span class="nobr">\(z\).</span></p>
+</blockquote>
+<p>So a network of exactly the minimal size passes all your tests, but at an other input it gives back anything you like, sloping in any direction you like – a backdoor in a minimal network.</p>
+<p>In classes on interpretability I learned that input gradients explain network decisions. In this construction however the gradient \(g\) at \(z\) seems to be independent of the network output. <sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup> In particular, \(o\) may be the true value <span class="nobr">\(\max(z)\):</span> then the network answers correctly at \(z\) but its gradient could be confusing.</p>
+<p>How can the network show this behavior even if  each of the nine neurons is needed to compute the maximum? If you like, you can pause and ponder here for a while or check the hint hidden in the box below.</p>
+<div class="spoiler">
+<p>Hint: every finite set of inputs has coordinates that could be bounded from below.</p>
+</div>
+<h2 id="The_false_bottom">The false bottom</h2>
+<p>The catch is in the word <em>needed</em>. Every neuron is needed to compute the maximum on all of <span class="nobr">\(\mathbb R^4\).</span> However, our sample \(S\) is bounded, and on bounded data the maximum is cheaper. A ReLU passes only nonnegative values, so representing the identity costs two neurons, <span class="nobr">\(t=\sigma(t)-\sigma(-t)\).</span> If \(t\) never drops below a floor <span class="nobr">\(L\),</span> we also might only use one neuron:
+\[
+t=\sigma(t-L)+L\qquad(t\ge L).
+\]
+For two inputs this already saves a neuron: when <span class="nobr">\(x_2\ge L\),</span>
+\[
+\max(x_1,x_2)=\sigma(x_1-x_2)+\sigma(x_2-L)+L.
+\]
+Now do it twice. In the first hidden layer we compute
+\[
+\sigma(x_1-x_2),\quad \sigma(x_2-L),\quad \sigma(x_3-x_4),\quad \sigma(x_4-L).
+\]
+Let \(A\) be the sum of the first two and \(B\) the sum of the last two. Expanding
+\[
+F_L(x)=\sigma(A-B)+\sigma(B)+L .
+\]
+gives a closed form:
+\[
+F_L(x)=\max\{\,x_1,\;x_2,\;x_3,\;x_4,\;\;L,\;\;x_1-x_2+L,\;\;x_3-x_4+L\,\}.
+\]</p>
+<p>So \(F_L\) is the maximum with three competitors, <span class="nobr">\(L\),</span> \(x_1-x_2+L\) and <span class="nobr">\(x_3-x_4+L\).</span> Hence, \(F_L\) equals the maximum on the unbounded box <span class="nobr">\(\{x_2\ge L,\ x_4\ge L\}\),</span> where \(x_1\) and \(x_3\) are free. For any finite sample we can choose \(L\) so our constructed \((4,2)\) network represents the maximum exactly on it. <sup id="fnref:6"><a class="footnote-ref" href="#fn:6">6</a></sup></p>
+<p><img alt="" src="../figures/false_bottom.png" /></p>
+<p><em>The graphs over the \((x_2,x_4)\)-plane, seen from above, where \(x_1=x_3=1\) and \(L=-1\) are fixed: on the left we plotted the maximum, here \(\max(1,x_2,x_4)\) and on the right we plotted <span class="nobr">\(F_L(x)\),</span> here \(\max(1,|x_2|,|x_4|)\) and labeled each face with its height.</em></p>
+<p>In this blogs <a href="https://github.com/JayPiZimmermann/WhiteRabbitInMinimalBlackBox/blob/main/PROOFS.md#3-fitting-every-finite-sample-n2-is-needed">repository</a> you can find the proof that indeed \((4,2)\) is the minimal architecture in depth and width to represent the maximum on any finite sample. Let us finally reflect its strange loss landscape. Measure the error under standard Gaussian inputs. As <span class="nobr">\(L\to-\infty\),</span> the mean squared error of \(F_L\) tends to zero but never reaches it: zero error would mean computing the maximum everywhere, and that needs at least widths <span class="nobr">\((6,3)\).</span> As the error depends continuously on the parameters, a bounded sequence of parameters with error tending to zero would have a limit point with zero error. Hence, driving the error to zero forces some parameters to explode. <sup id="fnref:7"><a class="footnote-ref" href="#fn:7">7</a></sup></p>
+<h2 id="The_backdoors_mechanism">The backdoor's mechanism</h2>
+<p>Now we can reveal the trick: on a finite sample a \((6,3)\) network has three neurons to spare, two in the first and one in the second hidden layer. This already allows us to add a function that vanishes on \(S\) but is active on <span class="nobr">\(z\):</span></p>
+<p>Pick a hyperplane through \(z\) that misses every sample point in <span class="nobr">\(S\).</span> We can scale its equation \(\ell(x)=w\cdot(x-z)\) so that  \(S\) fully lies in the two half spaces \(|\ell|\ge1\) – the <em>slab</em> \(|\ell|&lt;1\)  in between contains \(z\) and no sample point. Now, let us define the network.
+\[
+H(x)=\sigma\bigl(1-\sigma(\ell(x))-\sigma(-\ell(x))\bigr),\qquad
+F=F_L+\bigl(o-F_L(z)\bigr)\,H .
+\]
+It is easy to see that \(H\) is one at \(z\) but zero at \(S\) so \(F(z)=o\) while \(F=F_L=\max\) on <span class="nobr">\(S\).</span> However, in this construction \(F\) is not differentiable at \(z\) so prescribing the gradient as well takes a slightly more sophisticated approach.</p>
+<details class="collapsible">
+<summary>The gradient construction</summary>
+<p>For a large constant \(m\) and an affine function \(\rho\) that is positive at <span class="nobr">\(z\),</span> the neurons \(\sigma(\rho-m\ell)\) and \(\sigma(\rho+m\ell)\) are both on near <span class="nobr">\(z\),</span> where they add up to <span class="nobr">\(2\rho\),</span> while at every sample point one of them is off and the other outputs a huge value; let us call them <em>switches</em>.</p>
+<p>Using \(A = \sigma(x_1-x_2) + \sigma(x_2 - L)\) and \(B = \sigma(x_3-x_4) + \sigma(x_4 - L)\) as in the definition of \(F_L\) let us consider
+\[
+F=\sigma(B-A)+\sigma\bigl(A-\sigma(\rho-m\ell)\bigr)+\sigma\bigl(A-\sigma(\rho+m\ell)\bigr)+L .
+\]
+Let us call the two middle terms the <em>copies</em> of <span class="nobr">\(A\),</span> each controlled by one switch: each copy is <em>open</em> while its switch is below <span class="nobr">\(A\),</span> and closed once the switch exceeds <span class="nobr">\(A\).</span></p>
+<p>Once we choose \(m\) large enough at and near each sample point one switch is off, so its copy passes <span class="nobr">\(A\),</span> and the other switch exceeds \(A\) and closes its copy (both \(\rho\) and \(A\) depend on <span class="nobr">\(L\),</span> so we first choose <span class="nobr">\(L\),</span> as described below, and then <span class="nobr">\(m\)).</span> We conclude that \(F=F_L=\max\) on small open balls around each sample from <span class="nobr">\(S\).</span></p>
+<p>Near <span class="nobr">\(z\),</span> in case both copies \(\sigma\bigl(A-\sigma(\rho-m\ell)\bigr)\) and \(\sigma\bigl(A-\sigma(\rho+m\ell)\bigr)\) are open, the terms \(\pm m\ell\) cancel:
+\[
+F=\sigma(B-A)+2A-2\rho+L .
+\]
+Now let us suppose that \(z_1\) is the unique largest coordinate of \(z\) (we can relabel the coordinates if necessary, since the rest of the construction does not depend on their order), and that \(L\) also lies below all coordinates of <span class="nobr">\(z\).</span> By our first assumption, near \(z\) the first term \(\sigma(B-A)\) vanishes and <span class="nobr">\(A=x_1-L\),</span> and when setting
+\[
+\rho(x)=x_1-\tfrac12(o+L)-\tfrac12\,g\cdot(x-z)
+\]
+this gives us <span class="nobr">\(F(x)=o+g\cdot(x-z)\).</span> Here, we need both switches and both copies to be open, that is <span class="nobr">\(A(z)&gt;\rho(z)&gt;0\).</span> We simply need to set \(L&lt;2z_1-o\) and <span class="nobr">\(L&lt;o\).</span></p>
+<p>The case when \(z\) does not have a unique maximizing index needs to be handled differently, because then \(A\) or \(\sigma(B-A)\) has a kink at <span class="nobr">\(z\);</span> the Lean certificate covers all cases.</p>
+</details>
+<p>Of course, I constructed the backdoor deliberately; I have not shown that ordinary training under regularization or a good prior would find it. In a network this small the trick is easy to spot by inspecting the weights, while a backdoor in practice can be much harder to detect. <sup id="fnref:8"><a class="footnote-ref" href="#fn:8">8</a></sup></p>
+<h2 id="The_same_trick_in_a_smaller_box">The same trick in a smaller box</h2>
+<p>Arturs Berzins pointed out that the identity function on \(\mathbb R\) already shows this phenomenon. Among two hidden layer ReLU networks, computing \(x\mapsto x\) on all of \(\mathbb R\) needs widths \((2,2)\) while fitting a finite sample needs only <span class="nobr">\((1,1)\).</span> Note that \((2,2)\) is minimal in the widths but not in depth as it was the case for our maximum example.</p>
+<blockquote>
+<p><strong>Claim.</strong> Take any finite set <span class="nobr">\(S\subset\mathbb R\),</span> any point \(z\notin S\) and any real value \(o\) and slope <span class="nobr">\(g\in\mathbb R\).</span> There is a \((2,2)\) network that computes the identity on open balls around each sample in \(S\) but outputs \(o+g\,(x-z)\) near input <span class="nobr">\(z\).</span></p>
+</blockquote>
+<p>Without the width bound this behavior is known: ReLU networks can match prescribed values and gradients at any finite set of points. <sup id="fnref:9"><a class="footnote-ref" href="#fn:9">9</a></sup></p>
+<p><img alt="" src="../figures/identity_backdoor.png" /></p>
+<p><em>Left: the network \(F\) equals \(x\) around the sample points (black dots), but at \(z=0\) it has value \(6\) and slope <span class="nobr">\(-1\).</span> Right: the network's weights (on the edges) and biases (in the nodes).</em></p>
+<details class="collapsible">
+<summary>The construction</summary>
+<p>Shifting biases we may assume that <span class="nobr">\(z=0\).</span> Let \(r\) be the distance from \(0\) to the nearest sample point and fix \(a=r/4\) and \(D\) to be a large enough constant. Again, in the first hidden layer we use two <em>switches</em> \(s_1=\sigma(a-x)\) and \(s_2=\sigma(a+x)\) which are <em>on</em> inside of <span class="nobr">\((-a,a)\),</span> while outside exactly one of them is. Using two small enough constants \(c_1,c_2\) let us define the two second hidden neurons
+\[
+p_1=\sigma(D+a-s_1+c_1s_2),\qquad p_2=\sigma(D-a+s_2+c_2s_1),
+\]</p>
+<p>and the network output to be <span class="nobr">\(F=p_1+p_2-D\).</span> Left of \(-a\) we have \(s_2=0\) and <span class="nobr">\(s_1=a-x\),</span> so once \(D\) is large enough we have \(p_1=\sigma(D+x)=D+x\) at every sample, while \(p_2=\sigma\bigl(D-a+c_2(a-x)\bigr)\) is off if \(c_2\) is negative enough. It is easy to see in this case and in its symmetric counterpart with input \(x\ge a\) that indeed <span class="nobr">\(F=x\).</span> Near \(0\) all neurons are on, and
+\[
+F(x)=D+a\,(c_1+c_2)+(2+c_1-c_2)\,x .
+\]</p>
+<p>We simply choose \(c_1,c_2\) so that \(c_1+c_2=(o-D)/a\) and \(c_1-c_2=g-2\) which yields the desired network behavior at <span class="nobr">\(z=0\).</span> For simplicity of the presentation we omit further details and exact choice of the constants and refer the interested reader to the proofs in the post related <a href="https://github.com/JayPiZimmermann/WhiteRabbitInMinimalBlackBox">repository</a>.</p>
+</details>
+<h2 id="What_the_trick_teaches">What the trick teaches</h2>
+<p>Once we know where the rabbit hides, it is just a trick. I believe it can teach us the following lessons.</p>
+<p><strong>Finite data fixes a whole set of functions and some might behave weirdly.</strong> Fix an architecture and a sample <span class="nobr">\(S\).</span> The parameters fitting the sample form the <em>empirical fiber</em>
+\[
+E_S=\{\theta : F_\theta=\max\text{ on }S\},
+\]
+and the parameters that compute one particular function \(f\) form its <em>function fiber</em>. The empirical fiber of the maximum is the union of the function fibers of all functions that agree with the maximum on <span class="nobr">\(S\):</span>
+\[
+E_S=\bigcup_{f\,=\,\max\text{ on }S}\{\theta : F_\theta=f\}.
+\]
+Which function you end up with depends on the geometry of this set and on how training moves through it: its dimension, its singularities, whether it is connected. This is why I want to study how the empirical fiber splits into function fibers: that is where the gap lives between "fits the data" and "computes the intended function".</p>
+<p><strong>Loss landscapes can have no bottom.</strong> It might not be well defined to look at "the parameters minimizing the loss". Indeed, for \((4,2)\) networks the Gaussian population loss has infimum zero but no minimum. <sup id="fnref:10"><a class="footnote-ref" href="#fn:10">10</a></sup></p>
+<p>None of these phenomena is new in general – what the maximum of four numbers and the one-dimensional identity adds is an explicit and in some sense minimal example. It's a good toy for testing ideas about fibers and loss landscapes. Some questions I cannot answer yet:</p>
+<ul>
+<li><strong>Does training find the honest network?</strong> Does regularization or a good prior help?</li>
+<li><strong>Can we find a rabbit in a smaller box?</strong> Can also \((4,2)\) networks fit every finite sample and take any chosen value at an unseen input? What about in between widths as \((5,2)\) or <span class="nobr">\((4,3)\)?</span></li>
+<li><strong>Is the \((6,3)\) empirical fiber connected?</strong> Training changes the weights continuously, so we could ask if every network that fits the sample can be moved to an exact one, or one containing a backdoor, while the training loss stays zero.</li>
+<li><strong>What are the optimal widths for <span class="nobr">\(\mathrm{Max}_n\)?</span></strong> Which widths are needed to fit \(\mathrm{Max}_n\) on every finite sample, and which to compute it exactly? For \(n=4\) we proved that the answers are \((4,2)\) and <span class="nobr">\((6,3)\).</span> <sup id="fnref:11"><a class="footnote-ref" href="#fn:11">11</a></sup></li>
+</ul>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:1">
+<p><a href="https://arxiv.org/abs/2105.14835">Hertrich, Basu, Di Summa and Skutella (2021)</a> conjectured that \(\mathrm{Max}_n\) needs \(\lceil\log_2 n\rceil\) hidden layers. We know that one hidden layer cannot compute the maximum of three numbers due to <a href="https://arxiv.org/abs/1711.03073">Mukherjee and Basu (2017)</a>, Proposition 2.2. <a href="https://arxiv.org/abs/2505.14338">Bakaev et al. (STOC 2026)</a> were the first breaking  \(\lceil\log_2 n\rceil\) by using only two hidden layers for <span class="nobr">\(\mathrm{Max}_5\).</span> Computer-assisted constructions by <a href="https://arxiv.org/abs/2607.21651">Rueß et al. (2026)</a> reached \(\mathrm{Max}_{12}\) using two hidden layers (independently, <a href="https://arxiv.org/abs/2608.25221">Wang and Basu (2026)</a> reached \(\mathrm{Max}_8\) ), and <a href="https://arxiv.org/abs/2610.04256">Myrisiotis (2026)</a> gave a proof for <span class="nobr">\(\mathrm{Max}_6\).</span> Finally, <a href="https://arxiv.org/abs/2610.28587">Brunck, Hertrich, Rueß, Stade and Yehudayoff (2026)</a> proved that every ReLU network can be simulated exactly with two hidden layers. In my paper <a href="https://arxiv.org/abs/2610.26795"><em>Two Hidden Layers Suffice: The Caterpillar Net</em> (2026)</a> I give a construction for every \(n\) with explicit widths, developed independently and concurrently with a second, combinatorial proof by the same authors, which all align with the independent solution of <a href="https://zenodo.org/records/23377648"><em>Tallavarjula and Rastegar (2026)</em></a>.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">↩</a></p>
+</li>
+<li id="fn:2">
+<p>ReLU networks compute exactly the class of continuous piecewise linear functions and <a href="https://doi.org/10.1109/TIT.2005.859246">Wang and Sun (2005)</a> prove that every continuous piecewise linear function on \(\mathbb R^d\) can be written as signed sum of maxima: \(f(x)=\sum_{t=1}^R\varepsilon_t\max\bigl(A_t(x)\bigr)\) where \(\varepsilon_t=\pm1\) and \(A_t:\mathbb R^d\to\mathbb R^{d+1}\) are affine maps.&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">↩</a></p>
+</li>
+<li id="fn:3">
+<p>For <span class="nobr">\(\mathrm{Max}_n\),</span> my caterpillar net has widths \(\binom n2+n+1\) and <span class="nobr">\(2^{O(n\log n)}\).</span> <a href="https://proceedings.mlr.press/v336/safran26a.html">Itay Safran (COLT 2026)</a> proves a general lower width bound, and <a href="https://doi.org/10.5281/zenodo.22728502">Shunqi Lu (2026)</a> one on the width of the first hidden layer.&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">↩</a></p>
+</li>
+<li id="fn:4">
+<p>This divide-and-conquer network goes back to <a href="https://arxiv.org/abs/1611.01491">Arora, Basu, Mianjy and Mukherjee (ICLR 2018)</a>.&#160;<a class="footnote-backref" href="#fnref:4" title="Jump back to footnote 4 in the text">↩</a></p>
+</li>
+<li id="fn:5">
+<p>It is known that explanations can move even when predictions do not. <a href="https://arxiv.org/abs/1902.02041">Heo, Joo and Moon (NeurIPS 2019)</a> fine-tune networks so that saliency methods change, see also <a href="https://proceedings.mlr.press/v119/anders20a.html">Anders et al. (ICML 2020)</a> and <a href="https://arxiv.org/abs/1906.07983">Dombrowski et al (Neurips 2019)</a>.&#160;<a class="footnote-backref" href="#fnref:5" title="Jump back to footnote 5 in the text">↩</a></p>
+</li>
+<li id="fn:6">
+<p>\(F_L\) is the network with which <a href="https://shunqilu.github.io/publications/sharp_closure_thresholds_two_hidden_layer_relu_networks_v1.pdf">Shunqi Lu, <em>Sharp Closure Thresholds for Two-Hidden-Layer ReLU Networks</em>, preprint v1 (2026)</a> computes the maximum on the cube <span class="nobr">\([0,1]^4\).</span>&#160;<a class="footnote-backref" href="#fnref:6" title="Jump back to footnote 6 in the text">↩</a></p>
+</li>
+<li id="fn:7">
+<p>This is a known phenomenon, see <a href="https://arxiv.org/abs/1806.08459">Petersen, Raslan and Voigtlaender (2021)</a> or <a href="https://arxiv.org/abs/2610.33779">Lindsey, <em>The Geometry of Limits in ReLU Function Spaces</em> (2026)</a>. <a href="https://arxiv.org/abs/2307.09212">Safran, Reichman and Valiant (SODA 2024)</a> also approximate the maximum, but in their construction they have exploding slopes instead of exploding biases. They use widths \(n(n+1)\) and \(2n\) for \(n\) inputs.&#160;<a class="footnote-backref" href="#fnref:7" title="Jump back to footnote 7 in the text">↩</a></p>
+</li>
+<li id="fn:8">
+<p><a href="https://arxiv.org/abs/2204.06974">Goldwasser, Kim, Vaikuntanathan and Zamir, <em>Planting Undetectable Backdoors in Machine Learning Models</em> (2022)</a>. Backdoors also can be written directly into the weights without training <a href="https://arxiv.org/abs/2106.04690">Hong, Carlini and Kurakin, <em>Handcrafted Backdoors in Deep Neural Networks</em> (NeurIPS 2022)</a>.&#160;<a class="footnote-backref" href="#fnref:8" title="Jump back to footnote 8 in the text">↩</a></p>
+</li>
+<li id="fn:9">
+<p><a href="https://arxiv.org/abs/1706.04859">Czarnecki, Osindero, Jaderberg, Świrszcz and Pascanu, <em>Sobolev Training for Neural Networks</em> (2017)</a>, Prop 1.&#160;<a class="footnote-backref" href="#fnref:9" title="Jump back to footnote 9 in the text">↩</a></p>
+</li>
+<li id="fn:10">
+<p>A loss whose infimum is not attained also occurs in ordinary training: for logistic loss on linearly separable data gradient descent sends the weights to infinity, while their directions converge (<a href="https://arxiv.org/abs/1710.10345">Soudry, Hoffer, Nacson, Gunasekar and Srebro (2018)</a>).&#160;<a class="footnote-backref" href="#fnref:10" title="Jump back to footnote 10 in the text">↩</a></p>
+</li>
+<li id="fn:11">
+<p>Computing \(\mathrm{Max}_n\) exactly needs first width at least \(\binom n2-\lfloor4n/3\rfloor\) already on the cube \([0,1]^n\) (<a href="https://doi.org/10.5281/zenodo.22728502">Lu (2026)</a>, Theorem 2.13), and my caterpillar net has first hidden layer width <span class="nobr">\(\binom n2+n+1\),</span> so the smallest first hidden layer width is <span class="nobr">\(\binom n2+O(n)\).</span> For comparison, approximating \(\mathrm{Max}_n\) in \(L^2\) on the cube up to arbitrarily small error needs first width exactly \(\binom n2-\lfloor n^2/4\rfloor\approx n^2/4\) for \(n\ge14\) when any finite second layer width is allowed (<a href="https://doi.org/10.5281/zenodo.22728502">Shunqi Lu (2026)</a>, Theorem 2.6).&#160;<a class="footnote-backref" href="#fnref:11" title="Jump back to footnote 11 in the text">↩</a></p>
+</li>
+</ol>
+</div>
+</article>
+</div>
+<div class="fn-card" id="fn-card"></div>
+<script>
+document.querySelectorAll("blockquote").forEach(function (b) {
+  if (b.textContent.trim().charAt(0) === "\u270e") b.classList.add("note");
+});
+var toggle = document.getElementById("toggle-notes");
+if (toggle) toggle.addEventListener("click", function () {
+  document.body.classList.toggle("hide-notes");
+  toggle.textContent = document.body.classList.contains("hide-notes") ? "show \u270e notes" : "hide \u270e notes";
+});
+var card = document.getElementById("fn-card"), hideTimer = null;
+function hideSoon() { hideTimer = setTimeout(function () { card.style.display = "none"; }, 180); }
+document.querySelectorAll("a.footnote-ref").forEach(function (a) {
+  a.addEventListener("mouseenter", function () {
+    clearTimeout(hideTimer);
+    var li = document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1)));
+    if (!li) return;
+    var clone = li.cloneNode(true);
+    clone.querySelectorAll(".footnote-backref").forEach(function (x) { x.remove(); });
+    card.innerHTML = clone.innerHTML;
+    var r = a.getBoundingClientRect(), w = Math.min(440, window.innerWidth - 24);
+    var left = r.left + window.scrollX - w / 2;
+    left = Math.max(window.scrollX + 12, Math.min(left, window.scrollX + window.innerWidth - w - 12));
+    card.style.width = w + "px";
+    card.style.left = left + "px";
+    card.style.top = (r.bottom + window.scrollY + 8) + "px";
+    card.style.display = "block";
+  });
+  a.addEventListener("mouseleave", hideSoon);
+});
+card.addEventListener("mouseenter", function () { clearTimeout(hideTimer); });
+card.addEventListener("mouseleave", hideSoon);
+</script>
+</body>
+</html>
