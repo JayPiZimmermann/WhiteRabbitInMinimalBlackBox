@@ -1,6 +1,6 @@
 # A white rabbit in a minimal black box
 
-Companion repository for the post *Constructing a backdoor in a minimal network*.
+Companion repository for the post [*Constructing a backdoor in a minimal network*](docs/ARTICLE.md).
 
 Two hidden ReLU layers compute the maximum of four numbers exactly at widths `(6,3)`, and at no smaller widths. Yet for every finite sample, every unseen input, every value and every gradient, a network of those same widths fits the sample and has that value and gradient at the unseen input. A `(4,2)` network fits every finite sample, although none computes the maximum everywhere.
 
