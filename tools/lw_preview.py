@@ -4,6 +4,7 @@
 The input uses the syntax of LessWrong's Markdown editor:
 
     $...$ and $$...$$            math (MathJax 3, as on the site)
+    $`...`$                      inline math in GitHub's form
     [^name] / [^name]: text      footnotes, shown as hover cards
     +++ Title  ...  +++          collapsible section
     :::spoiler  ...  :::         spoiler block (revealed on hover)
@@ -34,6 +35,7 @@ DOLLAR_DISPLAY = re.compile(r"\$\$(.+?)\$\$", re.S)
 DOLLAR_INLINE = re.compile(r"(?<![\\$])\$(?=\S)([^$\n]+?)(?<=\S)(?<!\\)\$(?![$\d])")
 TEX_DISPLAY = re.compile(r"(?<!\\)\\\[(.+?)(?<!\\)\\\]", re.S)
 TEX_INLINE = re.compile(r"(?<!\\)\\\((.+?)(?<!\\)\\\)", re.S)
+TICK_INLINE = re.compile(r"\$`([^`\n]+)`\$")
 PLACEHOLDER = "MATHPH{}X"
 ROOT = Path(__file__).resolve().parents[1]
 # An image linked from this repository's public copy (so that the link also works on the site).
@@ -59,6 +61,7 @@ def protect_math(text, tex_delimiters):
             return PLACEHOLDER.format(len(maths) - 1)
         return repl
 
+    text = TICK_INLINE.sub(stash("inline"), text)  # before code spans, whose backticks it uses
     parts = CODE.split(text)
     for i in range(0, len(parts), 2):  # odd indices are code
         part = parts[i]
@@ -133,6 +136,7 @@ def fix_image_paths(body, src_dir, out_dir):
 
 def word_count(protected):
     text = re.sub(r"MATHPH\d+X", " ", protected)
+    text = re.sub(r"<[^>]+>", " ", text)  # HTML tags such as <details> are not words
     text = CODE.sub(" ", text)
     return len(re.findall(r"[A-Za-z0-9][A-Za-z0-9'’-]*", text))
 
@@ -142,7 +146,7 @@ PAGE = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title_text} (draft preview)</title>
+<title>{title_text}</title>
 <style>
 :root {{
   --text: rgba(0,0,0,.87); --muted: rgba(0,0,0,.55); --rule: rgba(0,0,0,.12);
@@ -209,8 +213,7 @@ window.MathJax = {{
 </head>
 <body>
 <div class="page">
-<div class="banner"><span>Local draft preview: approximate layout, not the site itself</span>
-<span>{note_button}</span></div>
+{banner}
 <header><h1 class="title">{title_html}</h1>
 <div class="meta">{words:,} words &middot; {minutes} min read</div></header>
 <article>
@@ -300,7 +303,8 @@ def main():
         words=words,
         minutes=max(1, round(words / 250)),
         body=body,
-        note_button='<button id="toggle-notes">hide ✎ notes</button>' if has_notes else "",
+        banner=('<div class="banner"><button id="toggle-notes">hide ✎ notes</button></div>'
+                if has_notes else ""),
     )
     out.write_text(page, encoding="utf-8")
     print(f"{out}  ({words} words)")
